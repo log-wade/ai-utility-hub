@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Center Industry Landscape 2026 | NextGen Mission Critical</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg-primary: #0a0d14;
+            --bg-elevated: #0f131c;
+            --bg-surface: #161b28;
+            --bg-hover: #1e2536;
+            --bg-card: #131825;
+            --border: rgba(255,255,255,0.08);
+            --border-hover: rgba(255,255,255,0.15);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255,255,255,0.72);
+            --text-muted: rgba(255,255,255,0.45);
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --green: #10b981;
+            --red: #ef4444;
+            --amber: #f59e0b;
+            --purple: #8b5cf6;
+            --cyan: #06b6d4;
+            --pink: #ec4899;
+            --orange: #f97316;
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(135deg, #0f131c 0%, #1a1f33 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 2rem 2rem 1.5rem;
+        }
+        .header-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 0.5rem;
+        }
+        .brand-icon {
+            width: 40px; height: 40px;
+            background: linear-gradient(135deg, var(--accent), var(--purple));
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 18px; color: #fff;
+        }
+        .brand h1 {
+            font-size: 1.5rem; font-weight: 700;
+            background: linear-gradient(135deg, #fff, rgba(255,255,255,0.7));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .header-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+        .header-meta {
+            display: flex; gap: 1.5rem; flex-wrap: wrap;
+            font-size: 0.8rem; color: var(--text-muted);
+        }
+        .header-meta span { display: flex; align-items: center; gap: 4px; }
+
+        /* STATS BAR */
+        .stats-bar {
+            max-width: 1400px; margin: -1rem auto 1.5rem;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+        }
+        .stat-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.25rem;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 1.5rem; font-weight: 800;
+            background: linear-gradient(135deg, var(--accent), var(--cyan));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .stat-label { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+        /* SEARCH & FILTER */
+        .controls {
+            max-width: 1400px; margin: 0 auto 1.5rem;
+            padding: 0 2rem;
+            display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;
+        }
+        .search-box {
+            flex: 1; min-width: 250px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 0.75rem 1rem;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .search-box:focus { border-color: var(--accent); }
+        .search-box::placeholder { color: var(--text-muted); }
+
+        /* TABS */
+        .tabs {
+            max-width: 1400px; margin: 0 auto 1.5rem;
+            padding: 0 2rem;
+            display: flex; gap: 0.5rem; flex-wrap: wrap;
+        }
+        .tab {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 0.5rem 1.25rem;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+        .tab:hover { background: var(--bg-hover); border-color: var(--border-hover); color: var(--text-primary); }
+        .tab.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+            font-weight: 600;
+        }
+        .tab .count {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            border-radius: 999px;
+            padding: 0 6px;
+            font-size: 0.7rem;
+            margin-left: 4px;
+        }
+        .tab.active .count { background: rgba(255,255,255,0.25); }
+
+        /* MAIN CONTENT */
+        .main { max-width: 1400px; margin: 0 auto; padding: 0 2rem 3rem; }
+
+        /* SECTION */
+        .section { display: none; }
+        .section.active { display: block; }
+
+        /* COMPANY GRID */
+        .company-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1rem;
+        }
+
+        /* COMPANY CARD */
+        .company-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            transition: all 0.25s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .company-card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        .company-card.expanded {
+            grid-column: 1 / -1;
+        }
+        .card-header {
+            display: flex; justify-content: space-between; align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+        .card-title { font-size: 1.1rem; font-weight: 700; }
+        .card-badge {
+            font-size: 0.65rem;
+            padding: 3px 8px;
+            border-radius: 999px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+        .badge-aec { background: rgba(139,92,246,0.15); color: var(--purple); }
+        .badge-operator { background: rgba(59,130,246,0.15); color: var(--accent); }
+        .badge-equipment { background: rgba(16,185,129,0.15); color: var(--green); }
+        .badge-edge { background: rgba(6,182,212,0.15); color: var(--cyan); }
+        .badge-consulting { background: rgba(249,115,22,0.15); color: var(--orange); }
+        .badge-hyperscaler { background: rgba(236,72,153,0.15); color: var(--pink); }
+        .badge-colo { background: rgba(245,158,11,0.15); color: var(--amber); }
+
+        .card-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+        .card-tags {
+            display: flex; flex-wrap: wrap; gap: 6px;
+            margin-bottom: 1rem;
+        }
+        .tag {
+            font-size: 0.7rem;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 6px;
+            padding: 2px 8px;
+            color: var(--text-muted);
+        }
+        .card-details {
+            display: none;
+            border-top: 1px solid var(--border);
+            padding-top: 1rem;
+            margin-top: 0.5rem;
+        }
+        .company-card.expanded .card-details { display: block; }
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .detail-section h4 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+        .detail-section p, .detail-section li {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        .detail-section ul { list-style: none; padding: 0; }
+        .detail-section li::before { content: "→ "; color: var(--accent); }
+        .relevance-bar {
+            display: flex; gap: 0.5rem; align-items: center;
+            margin-top: 0.75rem;
+        }
+        .relevance-label {
+            font-size: 0.7rem; color: var(--text-muted);
+            text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .relevance-track {
+            flex: 1; height: 4px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .relevance-fill {
+            height: 100%;
+            border-radius: 2px;
+            transition: width 0.5s;
+        }
+        .relevance-high { background: var(--green); }
+        .relevance-med { background: var(--amber); }
+        .relevance-low { background: var(--accent); }
+
+        /* COMPARISON TABLE */
+        .comparison-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 0.85rem;
+        }
+        .comparison-table th {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            padding: 0.75rem 1rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+        .comparison-table td {
+            border: 1px solid var(--border);
+            padding: 0.75rem 1rem;
+            color: var(--text-secondary);
+            background: var(--bg-card);
+        }
+        .comparison-table tr:hover td { background: var(--bg-hover); }
+        .comparison-table .company-name { font-weight: 600; color: var(--text-primary); }
+
+        /* EXPAND/COLLAPSE ICON */
+        .expand-icon {
+            position: absolute;
+            top: 1.25rem; right: 1.25rem;
+            width: 24px; height: 24px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            transition: transform 0.2s;
+        }
+        .company-card.expanded .expand-icon { transform: rotate(45deg); }
+
+        /* FOOTER */
+        .footer {
+            max-width: 1400px; margin: 0 auto;
+            padding: 2rem;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+        .footer a { color: var(--accent); text-decoration: none; }
+        .footer a:hover { text-decoration: underline; }
+
+        /* CTA BANNER */
+        .cta-banner {
+            background: linear-gradient(135deg, rgba(59,130,246,0.12), rgba(139,92,246,0.12));
+            border: 1px solid rgba(59,130,246,0.2);
+            border-radius: var(--radius);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        .cta-banner h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+        .cta-banner p { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem; }
+        .cta-btn {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            padding: 0.75rem 2rem;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .cta-btn:hover { background: var(--accent-hover); }
+
+        @media (max-width: 768px) {
+            .company-grid { grid-template-columns: 1fr; }
+            .detail-grid { grid-template-columns: 1fr; }
+            .stats-bar { grid-template-columns: repeat(2, 1fr); }
+            .header { padding: 1.5rem 1rem; }
+            .tabs, .controls, .main { padding-left: 1rem; padding-right: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="header-inner">
+        <div class="brand">
+            <div class="brand-icon">NG</div>
+            <h1>Data Center Industry Landscape 2026</h1>
+        </div>
+        <p class="header-subtitle">
+            Comprehensive competitive intelligence across the data center ecosystem — AI/Edge compute, AEC firms, equipment vendors, colocation providers, and consulting firms.
+        </p>
+        <div class="header-meta">
+            <span>Compiled: February 2026</span>
+            <span>|</span>
+            <span>NextGen Mission Critical</span>
+            <span>|</span>
+            <span>50+ Companies Profiled</span>
+        </div>
+    </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+    <div class="stat-card">
+        <div class="stat-value">$600B+</div>
+        <div class="stat-label">Hyperscaler CapEx (2026)</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">$280B</div>
+        <div class="stat-label">DC Construction Pipeline</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">66.5 GW</div>
+        <div class="stat-label">Global Live IT Capacity</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">$143B</div>
+        <div class="stat-label">Edge AI Market by 2034</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">$54B</div>
+        <div class="stat-label">DC Cooling Market by 2034</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-value">$15-20M</div>
+        <div class="stat-label">Cost/MW (AI-Ready)</div>
+    </div>
+</div>
+
+<!-- SEARCH & FILTER -->
+<div class="controls">
+    <input type="text" class="search-box" id="searchBox" placeholder="Search companies, services, capabilities...">
+</div>
+
+<!-- TABS -->
+<div class="tabs" id="tabNav">
+    <button class="tab active" data-tab="all">All Companies <span class="count" id="countAll">0</span></button>
+    <button class="tab" data-tab="hyperscaler">Hyperscalers <span class="count" id="countHyperscaler">0</span></button>
+    <button class="tab" data-tab="colo">Colocation <span class="count" id="countColo">0</span></button>
+    <button class="tab" data-tab="edge">Edge / Modular <span class="count" id="countEdge">0</span></button>
+    <button class="tab" data-tab="aec">Architecture / Engineering <span class="count" id="countAec">0</span></button>
+    <button class="tab" data-tab="contractor">General Contractors <span class="count" id="countContractor">0</span></button>
+    <button class="tab" data-tab="equipment">Equipment Vendors <span class="count" id="countEquipment">0</span></button>
+    <button class="tab" data-tab="consulting">Consulting / Owner's Rep <span class="count" id="countConsulting">0</span></button>
+    <button class="tab" data-tab="matrix">Comparison Matrix</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+    <!-- COMPANY CARDS SECTION -->
+    <div class="section active" id="section-cards">
+        <div class="company-grid" id="companyGrid"></div>
+    </div>
+
+    <!-- MATRIX SECTION -->
+    <div class="section" id="section-matrix">
+        <div style="overflow-x:auto;">
+            <table class="comparison-table" id="matrixTable">
+                <thead>
+                    <tr>
+                        <th>Company</th>
+                        <th>Category</th>
+                        <th>DC Specialization</th>
+                        <th>AI/Edge Focus</th>
+                        <th>Sub-5MW Relevance</th>
+                        <th>Key Differentiator</th>
+                    </tr>
+                </thead>
+                <tbody id="matrixBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-banner">
+        <h3>Need an Owner's Representative for Your Data Center Project?</h3>
+        <p>NextGen Mission Critical provides full-lifecycle Owner's Rep services for data centers under 5MW — from site selection through commissioning.</p>
+        <a href="mailto:loganwadebryant@gmail.com" class="cta-btn">Get In Touch</a>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <p>Data Center Industry Landscape 2026 — Compiled by <strong>NextGen Mission Critical</strong></p>
+    <p style="margin-top:0.5rem;">Sources include Building Design+Construction Giants 400, Data Center Knowledge, Data Centre Magazine, Fortune Business Insights, and public filings.</p>
+</div>
+
+<script>
+// ===================== COMPANY DATA =====================
+const companies = [
+    // ===== HYPERSCALERS =====
+    {
+        name: "Amazon Web Services (AWS)",
+        category: "hyperscaler",
+        badge: "Hyperscaler",
+        badgeClass: "badge-hyperscaler",
+        desc: "World's largest cloud provider with extensive data center footprint. Custom silicon (Trainium, Inferentia) for AI workloads. Massive global infrastructure across 30+ regions.",
+        tags: ["Cloud", "AI/ML", "Custom Silicon", "Global"],
+        aiEdge: "High",
+        sub5mw: "Low",
+        differentiator: "Custom AI chips (Trainium/Inferentia), largest cloud market share",
+        details: {
+            services: ["Cloud computing", "AI/ML infrastructure", "Custom silicon design", "Edge services (Outposts, Local Zones)"],
+            relevance: ["AWS Outposts brings cloud to edge in sub-5MW deployments", "Local Zones create demand for smaller facilities", "Trainium chips reducing power per inference"]
+        }
+    },
+    {
+        name: "Microsoft Azure",
+        category: "hyperscaler",
+        badge: "Hyperscaler",
+        badgeClass: "badge-hyperscaler",
+        desc: "Deploying Azure Maia 100 AI accelerators and Cobalt 100 CPUs. 120,000 miles of dedicated fiber. Major investor in OpenAI driving massive capacity expansion.",
+        tags: ["Cloud", "AI/ML", "OpenAI", "Azure"],
+        aiEdge: "High",
+        sub5mw: "Low",
+        differentiator: "OpenAI partnership, Azure Maia custom AI silicon, Azure Stack Edge",
+        details: {
+            services: ["Azure cloud platform", "AI infrastructure", "Azure Stack Edge", "Custom silicon (Maia, Cobalt)"],
+            relevance: ["Azure Stack Edge enables sub-5MW deployments", "Azure Modular Datacenter for remote/tactical", "Strong edge computing portfolio"]
+        }
+    },
+    {
+        name: "Google Cloud",
+        category: "hyperscaler",
+        badge: "Hyperscaler",
+        badgeClass: "badge-hyperscaler",
+        desc: "Expanded to 42 regions / 127 availability zones. Custom TPU chips for AI. Aggressive global expansion across Sweden, South Africa, Mexico, Kuwait, Malaysia, Thailand.",
+        tags: ["Cloud", "TPU", "AI/ML", "Global"],
+        aiEdge: "High",
+        sub5mw: "Low",
+        differentiator: "Tensor Processing Units (TPUs), Gemini AI models, Distributed Cloud Edge",
+        details: {
+            services: ["Google Cloud Platform", "TPU AI accelerators", "Google Distributed Cloud Edge", "Anthos multi-cloud"],
+            relevance: ["Google Distributed Cloud Edge for sub-5MW", "Demand for smaller inference facilities", "Sustainability-focused designs"]
+        }
+    },
+    {
+        name: "Meta Platforms",
+        category: "hyperscaler",
+        badge: "Hyperscaler",
+        badgeClass: "badge-hyperscaler",
+        desc: "Massive AI infrastructure buildout including $10B+ Louisiana campus with Turner/DPR/Mortenson. Hyperion mega-campus in Kansas City. Custom AI training infrastructure.",
+        tags: ["AI Training", "Open Source", "Llama", "Mega-Campus"],
+        aiEdge: "High",
+        sub5mw: "Low",
+        differentiator: "Open-source Llama AI models, largest AI training clusters",
+        details: {
+            services: ["AI training infrastructure", "Custom MTIA chips", "Open-source AI models"],
+            relevance: ["Driving massive demand for AEC/GC firms", "Sets benchmark for AI-ready cooling", "Inference push may drive smaller facilities"]
+        }
+    },
+    {
+        name: "Oracle Cloud (OCI)",
+        category: "hyperscaler",
+        badge: "Hyperscaler",
+        badgeClass: "badge-hyperscaler",
+        desc: "Rapidly expanding cloud infrastructure with focus on enterprise AI. Multi-cloud partnerships. Aggressive data center buildout to compete with AWS/Azure/GCP.",
+        tags: ["Cloud", "Enterprise", "AI", "Database"],
+        aiEdge: "Medium",
+        sub5mw: "Medium",
+        differentiator: "Enterprise database integration, competitive AI pricing, Dedicated Region",
+        details: {
+            services: ["OCI Cloud", "Autonomous Database", "Oracle Dedicated Region Cloud@Customer"],
+            relevance: ["Dedicated Region can be sub-5MW", "Enterprise edge deployments", "Growing demand for smaller Oracle facilities"]
+        }
+    },
+
+    // ===== COLOCATION =====
+    {
+        name: "Equinix",
+        category: "colo",
+        badge: "Colocation",
+        badgeClass: "badge-colo",
+        desc: "Global leader with 260+ IBX data centers across 33 countries. Carrier-neutral interconnection fabric (ECX Fabric). 96% renewable energy. Pursuing 1GW nuclear power deals.",
+        tags: ["Interconnection", "Global", "Sustainability", "Liquid Cooling"],
+        aiEdge: "High",
+        sub5mw: "Medium",
+        differentiator: "Largest interconnection ecosystem, 3,000+ cloud/network providers",
+        details: {
+            services: ["Colocation", "Interconnection (ECX Fabric)", "Metal (bare metal)", "Sustainability solutions"],
+            relevance: ["Many facilities in 1-5MW range", "xScale program for hyperscale", "Edge locations create sub-5MW opportunities"]
+        }
+    },
+    {
+        name: "Digital Realty",
+        category: "colo",
+        badge: "Colocation",
+        badgeClass: "badge-colo",
+        desc: "300+ data centers across 47 markets in 25 countries. PlatformDIGITAL ecosystem. 2/3 of new leases AI-related. Launched first Quantum-AI data center with Nvidia/OQC.",
+        tags: ["PlatformDIGITAL", "AI-Ready", "Quantum", "Global"],
+        aiEdge: "High",
+        sub5mw: "Medium",
+        differentiator: "PlatformDIGITAL, first Quantum-AI DC, $7B Blackstone JV",
+        details: {
+            services: ["Colocation", "Interconnection", "Build-to-suit", "AI-ready data halls"],
+            relevance: ["Modular builds in 1-5MW increments", "AI-ready cooling and power", "Partner ecosystem for smaller deployments"]
+        }
+    },
+    {
+        name: "CyrusOne",
+        category: "colo",
+        badge: "Colocation",
+        badgeClass: "badge-colo",
+        desc: "Enterprise-grade colocation with Intelliscale AI-ready facilities. Acquired by KKR/GIP for ~$15B. Expanding globally including first Spain facility (MAD1, 18MW).",
+        tags: ["Intelliscale", "AI-Ready", "Enterprise", "Global Expansion"],
+        aiEdge: "High",
+        sub5mw: "Medium",
+        differentiator: "Intelliscale AI-purpose-built infrastructure, KKR/GIP backing",
+        details: {
+            services: ["Enterprise colocation", "Intelliscale AI facilities", "Hybrid cloud", "Compliance solutions"],
+            relevance: ["Smaller enterprise deployments common", "Flexible power options", "Multi-density support"]
+        }
+    },
+    {
+        name: "QTS Data Centers",
+        category: "colo",
+        badge: "Colocation",
+        badgeClass: "badge-colo",
+        desc: "Secure, scalable colocation and hybrid cloud facilities. 3,000+ acres portfolio. Advanced digital management platform. Multi-tenancy and single-tenancy options.",
+        tags: ["Compliance", "Hybrid Cloud", "Digital Platform", "Scalable"],
+        aiEdge: "Medium",
+        sub5mw: "Medium",
+        differentiator: "Digital customer portal, compliance/security focus, 3,000+ acre portfolio",
+        details: {
+            services: ["Colocation", "Hybrid cloud", "Managed hosting", "Compliance solutions"],
+            relevance: ["Enterprise sub-5MW deployments", "Government/defense compliance", "Scalable from small to hyperscale"]
+        }
+    },
+    {
+        name: "STACK Infrastructure",
+        category: "colo",
+        badge: "Colocation",
+        badgeClass: "badge-colo",
+        desc: "Provides wholesale, build-to-suit, and powered shell data center solutions. Focused on hyperscale and enterprise deployments across the Americas, EMEA, and APAC.",
+        tags: ["Wholesale", "Build-to-Suit", "Powered Shell", "Hyperscale"],
+        aiEdge: "Medium",
+        sub5mw: "Low",
+        differentiator: "Flexible deployment models from powered shell to turnkey",
+        details: {
+            services: ["Wholesale colocation", "Build-to-suit", "Powered shell", "Campus development"],
+            relevance: ["Powered shell model could apply to sub-5MW", "Pre-fabricated modular options", "Flexible power commitments"]
+        }
+    },
+    {
+        name: "Aligned Data Centers",
+        category: "colo",
+        badge: "Colocation",
+        badgeClass: "badge-colo",
+        desc: "Patented Delta3 cooling technology reduces energy and water consumption. AI-ready infrastructure with adaptive cooling. Rapidly expanding U.S. footprint.",
+        tags: ["Delta3 Cooling", "Sustainability", "AI-Ready", "Adaptive"],
+        aiEdge: "High",
+        sub5mw: "Medium",
+        differentiator: "Patented Delta3 adaptive cooling, sustainability leader",
+        details: {
+            services: ["Colocation", "Build-to-scale", "Delta3 cooling", "Sustainability consulting"],
+            relevance: ["Cooling technology applicable to sub-5MW", "Adaptive infrastructure scales with load", "Lower PUE reduces operating costs"]
+        }
+    },
+
+    // ===== EDGE / MODULAR =====
+    {
+        name: "EdgeCore Digital Infrastructure",
+        category: "edge",
+        badge: "Edge / Modular",
+        badgeClass: "badge-edge",
+        desc: "Delivers campuses designed for density and built for AI in power-abundant, strategic markets (AZ, VA, CA, NV). $1.9B Mesa, AZ campus built by Holder Construction.",
+        tags: ["AI-Ready", "High Density", "Power-Abundant", "Campus"],
+        aiEdge: "High",
+        sub5mw: "Medium",
+        differentiator: "AI-density-first campus design in power-abundant markets",
+        details: {
+            services: ["AI-ready data center campuses", "Build-to-suit", "Wholesale colocation"],
+            relevance: ["Campus approach includes smaller builds", "Power-first site selection model", "Modular expansion in MW increments"]
+        }
+    },
+    {
+        name: "EdgeMicro",
+        category: "edge",
+        badge: "Edge / Modular",
+        badgeClass: "badge-edge",
+        desc: "Specializes in rapid deployment micro data centers. Custom-designed facilities in 16 weeks ground-up, modular units in 8 weeks. Scalable 64kW to 1MW.",
+        tags: ["Micro DC", "Rapid Deploy", "64kW-1MW", "Modular"],
+        aiEdge: "High",
+        sub5mw: "High",
+        differentiator: "8-16 week deployment, purpose-built for edge AI inference",
+        details: {
+            services: ["Micro data centers", "Modular edge facilities", "Custom design", "Rapid deployment"],
+            relevance: ["Direct competitor/partner in sub-5MW space", "Edge AI inference deployments", "Ideal for Owner's Rep oversight"]
+        }
+    },
+    {
+        name: "Vertiv (Modular Solutions)",
+        category: "edge",
+        badge: "Edge / Modular",
+        badgeClass: "badge-edge",
+        desc: "SmartMod (up to 10 racks, 100kW) and MegaMod (0.5-1MW) prefabricated solutions. Complete with IT, power, cooling, racks, monitoring, and fire protection.",
+        tags: ["SmartMod", "MegaMod", "Prefab", "100kW-1MW"],
+        aiEdge: "High",
+        sub5mw: "High",
+        differentiator: "End-to-end prefab modular solutions from micro to multi-MW",
+        details: {
+            services: ["SmartMod micro DC", "MegaMod data centers", "Prefabricated power rooms", "Thermal management"],
+            relevance: ["Core sub-5MW solutions provider", "Turnkey modular deployments", "Key equipment vendor for Owner's Rep projects"]
+        }
+    },
+    {
+        name: "Sequitor Edge",
+        category: "edge",
+        badge: "Edge / Modular",
+        badgeClass: "badge-edge",
+        desc: "New entrant building 30,000 sq ft modular data center in Black Hills Industrial Center (Rapid City). Focused on modular, scalable edge deployments.",
+        tags: ["New Entrant", "Modular", "Edge", "2026 Build"],
+        aiEdge: "High",
+        sub5mw: "High",
+        differentiator: "New modular edge player targeting underserved markets",
+        details: {
+            services: ["Modular data centers", "Edge deployments", "Scalable infrastructure"],
+            relevance: ["Direct sub-5MW market participant", "Underserved market focus", "Potential Owner's Rep client"]
+        }
+    },
+    {
+        name: "Northstar Enterprise + Defence",
+        category: "edge",
+        badge: "Edge / Modular",
+        badgeClass: "badge-edge",
+        desc: "Turnkey modular and mobile solutions for AI/ML, enterprise, telecoms, defense, and government. Rapid deployment capabilities for mission-critical environments.",
+        tags: ["Defense", "Mobile", "Turnkey", "Government"],
+        aiEdge: "High",
+        sub5mw: "High",
+        differentiator: "Defense/government-grade modular and mobile data centers",
+        details: {
+            services: ["Modular data centers", "Mobile deployments", "Defense/govt solutions", "AI/ML infrastructure"],
+            relevance: ["Sub-5MW defense and govt projects", "Rapid deployment expertise", "High-security requirements"]
+        }
+    },
+
+    // ===== ARCHITECTURE / ENGINEERING =====
+    {
+        name: "Corgan",
+        category: "aec",
+        badge: "Architecture",
+        badgeClass: "badge-aec",
+        desc: "Ranked #1 Data Center Architecture Firm by BD+C (2024-2025). Global leader in mission-critical facility design with deep specialization in hyperscale and enterprise data centers.",
+        tags: ["#1 DC Architect", "Mission Critical", "Hyperscale", "Design"],
+        aiEdge: "High",
+        sub5mw: "Medium",
+        differentiator: "#1 ranked DC architecture firm, decades of mission-critical expertise",
+        details: {
+            services: ["Data center architecture", "Mission-critical design", "Master planning", "Interior design"],
+            relevance: ["Design expertise applicable to sub-5MW", "Potential design partner for clients", "Industry thought leadership"]
+        }
+    },
+    {
+        name: "HDR",
+        category: "aec",
+        badge: "Architecture / Engineering",
+        badgeClass: "badge-aec",
+        desc: "Consistently top-ranked DC architecture/AE firm. Global design firm with deep data center expertise across hyperscale, enterprise, and colocation facilities.",
+        tags: ["Top AE Firm", "Global", "Design Excellence", "Sustainability"],
+        aiEdge: "Medium",
+        sub5mw: "Medium",
+        differentiator: "Integrated architecture + engineering under one roof, global scale",
+        details: {
+            services: ["Architecture", "Engineering", "Planning", "Sustainability consulting"],
+            relevance: ["Full AE services for sub-5MW projects", "Sustainability and energy efficiency", "Master planning capabilities"]
+        }
+    },
+    {
+        name: "Gensler",
+        category: "aec",
+        badge: "Architecture",
+        badgeClass: "badge-aec",
+        desc: "World's largest architecture firm with strong data center practice. Top-5 ranked DC architecture firm. Expertise in campus master planning and mission-critical design.",
+        tags: ["Largest Architect", "Campus Planning", "Mission Critical", "Global"],
+        aiEdge: "Medium",
+        sub5mw: "Medium",
+        differentiator: "World's largest architecture firm with deep DC specialization",
+        details: {
+            services: ["Data center architecture", "Campus master planning", "Workplace strategy", "Mission-critical design"],
+            relevance: ["Campus planning for multi-MW sites", "Interior/workplace for operations", "Brand and experience design"]
+        }
+    },
+    {
+        name: "Burns & McDonnell",
+        category: "aec",
+        badge: "Engineering",
+        badgeClass: "badge-aec",
+        desc: "Top-ranked DC engineering firm (BD+C #1 Engineering 2025). Full-service engineering, consulting, and design-build for mission-critical and data center facilities worldwide.",
+        tags: ["#1 DC Engineering", "Design-Build", "Turnkey", "Power"],
+        aiEdge: "High",
+        sub5mw: "High",
+        differentiator: "#1 ranked DC engineering firm, design-build turnkey delivery",
+        details: {
+            services: ["Engineering design", "Design-build", "Site selection", "Power infrastructure", "Consulting"],
+            relevance: ["Full-service for sub-5MW projects", "Power infrastructure expertise", "Turnkey design-build competitor/partner"]
+        }
+    },
+    {
+        name: "Jacobs",
+        category: "aec",
+        badge: "Engineering",
+        badgeClass: "badge-aec",
+        desc: "Top-ranked DC engineering firm. Global engineering giant with deep technical capabilities in mission-critical infrastructure, data centers, and advanced technology facilities.",
+        tags: ["Global Engineering", "Technical Excellence", "Mission Critical", "Infrastructure"],
+        aiEdge: "High",
+        sub5mw: "Medium",
+        differentiator: "Global scale engineering with advanced technical capabilities",
+        details: {
+            services: ["Engineering", "Consulting", "Program management", "Technical services"],
+            relevance: ["Program management for multi-site rollouts", "Engineering partner for complex projects", "Consulting and advisory"]
+        }
+    },
+    {
+        name: "WSP (kW Mission Critical)",
+        category: "aec",
+        badge: "Engineering",
+        badgeClass: "badge-aec",
+        desc: "1,000+ worldwide data center projects completed. Specializes in on-site power solutions including gas turbine plants. Deep mission-critical MEP engineering expertise.",
+        tags: ["1000+ DC Projects", "Power Solutions", "MEP", "Global"],
+        aiEdge: "Medium",
+        sub5mw: "Medium",
+        differentiator: "1,000+ DC projects completed, on-site power specialization",
+        details: {
+            services: ["MEP engineering", "On-site power", "Mission-critical consulting", "Sustainability"],
+            relevance: ["Extensive sub-5MW project experience", "On-site power for edge sites", "Commissioning expertise"]
+        }
+    },
+    {
+        name: "AECOM",
+        category: "aec",
+        badge: "Engineering / Construction Mgmt",
+        badgeClass: "badge-aec",
+        desc: "Delivers hyperscale data centers, semiconductor fabs, and critical infrastructure. Full-service AE, consulting, and CM firm. Standalone power systems and liquid cooling expertise.",
+        tags: ["Full-Service", "Hyperscale", "CM", "Power Systems"],
+        aiEdge: "High",
+        sub5mw: "Medium",
+        differentiator: "Full-service AE + CM, standalone power and liquid cooling",
+        details: {
+            services: ["Architecture", "Engineering", "Construction management", "Program management"],
+            relevance: ["CM services complement Owner's Rep", "Liquid cooling engineering for AI", "Power infrastructure design"]
+        }
+    },
+    {
+        name: "Kimley-Horn",
+        category: "aec",
+        badge: "Engineering / Planning",
+        badgeClass: "badge-aec",
+        desc: "Campus planning, site assessments, and multidisciplinary engineering for data centers. Evaluates location, accessibility, environmental impact, and utility infrastructure.",
+        tags: ["Site Assessment", "Campus Planning", "Civil", "Utilities"],
+        aiEdge: "Medium",
+        sub5mw: "High",
+        differentiator: "Site selection and civil engineering specialization for DC campuses",
+        details: {
+            services: ["Campus planning", "Site assessment", "Civil engineering", "Utility infrastructure", "Environmental"],
+            relevance: ["Site selection for sub-5MW facilities", "Permitting and entitlements", "Utility coordination — critical for smaller sites"]
+        }
+    },
+    {
+        name: "Introba",
+        category: "aec",
+        badge: "Engineering / Consulting",
+        badgeClass: "badge-aec",
+        desc: "30+ years of data center design and consulting. Optimizes CapEx, OpEx, and resiliency while minimizing environmental impact. Carbon-neutral design specialization.",
+        tags: ["30+ Years", "Carbon Neutral", "CapEx Optimization", "Resiliency"],
+        aiEdge: "Medium",
+        sub5mw: "Medium",
+        differentiator: "Carbon-neutral DC design, whole-life carbon analysis",
+        details: {
+            services: ["MEP engineering", "Sustainability consulting", "Carbon-neutral design", "Commissioning"],
+            relevance: ["CapEx/OpEx optimization for sub-5MW", "Sustainability requirements", "Lifecycle cost analysis"]
+        }
+    },
+    {
+        name: "HKS Architects",
+        category: "aec",
+        badge: "Architecture",
+        badgeClass: "badge-aec",
+        desc: "Top-ranked DC architecture firm. Mission-critical designs in 31 states. CEO cites AI as driving exponential demand for mission-critical facilities.",
+        tags: ["Mission Critical", "31 States", "AI Demand", "Architecture"],
+        aiEdge: "High",
+        sub5mw: "Medium",
+        differentiator: "Nationwide mission-critical practice spanning 31 states",
+        details: {
+            services: ["Architecture", "Mission-critical design", "Interior design", "Master planning"],
+            relevance: ["Nationwide reach for distributed deployments", "AI-driven facility design", "Scalable design solutions"]
+        }
+    },
+
+    // ===== GENERAL CONTRACTORS =====
+    {
+        name: "DPR Construction",
+        category: "contractor",
+        badge: "General Contractor",
+        badgeClass: "badge-aec",
+        desc: "Top-ranked DC contractor. Tech-focused delivery methods with advanced building practices. Known for speed on complex mission-critical projects. Partner on Meta's Louisiana campus.",
+        tags: ["Tech-Forward", "Fast Track", "Mission Critical", "Meta Partner"],
+        aiEdge: "High",
+        sub5mw: "Medium",
+        differentiator: "Technology-driven construction, fast-track delivery for complex DC projects",
+        details: {
+            services: ["General contracting", "Construction management", "Design-build", "Preconstruction"],
+            relevance: ["Fast-track sub-5MW builds", "Technical construction expertise", "Owner's Rep coordination partner"]
+        }
+    },
+    {
+        name: "Turner Construction",
+        category: "contractor",
+        badge: "General Contractor",
+        badgeClass: "badge-aec",
+        desc: "Largest general contractor in the U.S. Selected by Meta for $800M Indiana campus and $10B+ Louisiana campus. Deep mission-critical portfolio.",
+        tags: ["Largest US GC", "Meta Partner", "Mission Critical", "National"],
+        aiEdge: "High",
+        sub5mw: "Low",
+        differentiator: "Largest U.S. general contractor, mega-project expertise",
+        details: {
+            services: ["General contracting", "Construction management", "Green building", "Preconstruction"],
+            relevance: ["National reach for multi-site programs", "Subcontractor relationships", "Large project management"]
+        }
+    },
+    {
+        name: "Whiting-Turner",
+        category: "contractor",
+        badge: "General Contractor",
+        badgeClass: "badge-aec",
+        desc: "Baltimore-based major DC contractor. Built $600M Google Oregon data center. One of the largest U.S. contractors with strong project management infrastructure.",
+        tags: ["Google Partner", "Project Mgmt", "Reliable Delivery", "National"],
+        aiEdge: "Medium",
+        sub5mw: "Medium",
+        differentiator: "Dependable delivery, strong project management for hyperscale clients",
+        details: {
+            services: ["General contracting", "Construction management", "Design-build"],
+            relevance: ["Reliable mid-size project delivery", "Sub-5MW facility experience", "Owner's Rep coordination"]
+        }
+    },
+    {
+        name: "Holder Construction",
+        category: "contractor",
+        badge: "General Contractor",
+        badgeClass: "badge-aec",
+        desc: "Atlanta-based DC specialist. #1 ranked DC contractor (BD+C 2024). Built EdgeCore's $1.9B Mesa AZ campus. On-time, on-budget delivery track record.",
+        tags: ["#1 DC Contractor", "EdgeCore Partner", "On-Budget", "Specialist"],
+        aiEdge: "High",
+        sub5mw: "Medium",
+        differentiator: "#1 ranked DC contractor, on-time/on-budget reputation",
+        details: {
+            services: ["General contracting", "Construction management", "Preconstruction", "Mission-critical"],
+            relevance: ["DC-specialist approach applicable to sub-5MW", "Track record of budget accountability", "Owner's Rep alignment"]
+        }
+    },
+    {
+        name: "HITT Contracting",
+        category: "contractor",
+        badge: "General Contractor",
+        badgeClass: "badge-aec",
+        desc: "Top-ranked DC contractor (BD+C 2025 #1). Strong presence in Northern Virginia — the world's largest data center market. Mission-critical specialty.",
+        tags: ["NoVA Market", "Mission Critical", "Top Ranked", "Specialty"],
+        aiEdge: "Medium",
+        sub5mw: "Medium",
+        differentiator: "NoVA data center market dominance, mission-critical focus",
+        details: {
+            services: ["General contracting", "Construction management", "Interiors", "Mission-critical"],
+            relevance: ["NoVA market expertise", "Sub-5MW facility experience", "Regional relationship advantage"]
+        }
+    },
+    {
+        name: "Clayco",
+        category: "contractor",
+        badge: "General Contractor / Design-Build",
+        badgeClass: "badge-aec",
+        desc: "Top-ranked DC design-build firm. Vertically integrated with architecture, engineering, and construction capabilities under one umbrella. Fast-track delivery model.",
+        tags: ["Design-Build", "Vertically Integrated", "Fast Track", "Top Ranked"],
+        aiEdge: "Medium",
+        sub5mw: "Medium",
+        differentiator: "Vertically integrated design-build-develop model",
+        details: {
+            services: ["Design-build", "General contracting", "Real estate development", "Architecture"],
+            relevance: ["Single-source delivery for sub-5MW", "Design-build efficiency", "Integrated project delivery"]
+        }
+    },
+    {
+        name: "Bechtel",
+        category: "contractor",
+        badge: "EPC / Mega-Project",
+        badgeClass: "badge-aec",
+        desc: "Global leader in engineering, procurement, and construction since 1898. Based in Reston, VA. Major player for hyperscale data center campus EPC delivery.",
+        tags: ["EPC", "Global", "Mega-Project", "Since 1898"],
+        aiEdge: "Medium",
+        sub5mw: "Low",
+        differentiator: "Global EPC mega-project expertise, 125+ year track record",
+        details: {
+            services: ["EPC", "Program management", "Engineering", "Procurement"],
+            relevance: ["Program management for multi-site rollouts", "Procurement leverage", "Supply chain management"]
+        }
+    },
+    {
+        name: "Fortis Construction",
+        category: "contractor",
+        badge: "General Contractor",
+        badgeClass: "badge-aec",
+        desc: "Pacific Northwest-based contractor consistently ranked among top DC builders. Known for data center and mission-critical construction expertise.",
+        tags: ["Pacific NW", "Mission Critical", "Top Ranked", "Regional"],
+        aiEdge: "Medium",
+        sub5mw: "Medium",
+        differentiator: "Pacific NW market leader in DC construction",
+        details: {
+            services: ["General contracting", "Construction management", "Mission-critical"],
+            relevance: ["Regional sub-5MW expertise", "Relationship-driven delivery", "Preconstruction services"]
+        }
+    },
+
+    // ===== EQUIPMENT VENDORS =====
+    {
+        name: "Schneider Electric",
+        category: "equipment",
+        badge: "Equipment Vendor",
+        badgeClass: "badge-equipment",
+        desc: "Global leader in power distribution, UPS, cooling, and DCIM. Complete data center electrical and cooling solutions from rack to facility level. EcoStruxure platform.",
+        tags: ["Power", "Cooling", "UPS", "DCIM", "EcoStruxure"],
+        aiEdge: "High",
+        sub5mw: "High",
+        differentiator: "End-to-end DC infrastructure — power, cooling, software, and modular",
+        details: {
+            services: ["UPS systems", "Power distribution", "Cooling", "DCIM (EcoStruxure)", "Modular data centers", "Prefabricated solutions"],
+            relevance: ["Core equipment vendor for sub-5MW builds", "Modular/prefab solutions", "EcoStruxure DCIM platform", "Specification/procurement partner"]
+        }
+    },
+    {
+        name: "Vertiv",
+        category: "equipment",
+        badge: "Equipment Vendor",
+        badgeClass: "badge-equipment",
+        desc: "Critical digital infrastructure leader. UPS, thermal management, power distribution, IT management. SmartMod/MegaMod prefab. Liebert cooling and power brands.",
+        tags: ["Liebert", "Thermal", "UPS", "PDU", "Prefab"],
+        aiEdge: "High",
+        sub5mw: "High",
+        differentiator: "Comprehensive critical infrastructure portfolio + prefab solutions",
+        details: {
+            services: ["UPS (Liebert)", "Thermal management", "Power distribution", "IT management", "Prefabricated data centers"],
+            relevance: ["Primary equipment vendor for sub-5MW", "SmartMod/MegaMod for edge", "Commissioning support", "Long-lead item procurement"]
+        }
+    },
+    {
+        name: "Eaton",
+        category: "equipment",
+        badge: "Equipment Vendor",
+        badgeClass: "badge-equipment",
+        desc: "Major power management company. Acquired Boyd Thermal for $9.5B to add liquid cooling. Pre-engineered modular power rooms. Combined power + liquid cooling from chip to grid.",
+        tags: ["Power Mgmt", "Boyd Thermal", "Liquid Cooling", "Modular"],
+        aiEdge: "High",
+        sub5mw: "High",
+        differentiator: "Power + liquid cooling integration (Boyd acquisition), chip-to-grid",
+        details: {
+            services: ["UPS systems", "Power distribution", "Liquid cooling (Boyd)", "Modular power rooms", "Switchgear"],
+            relevance: ["Integrated power/cooling for sub-5MW", "Modular power room solutions", "AI-ready liquid cooling", "Electrical resilience"]
+        }
+    },
+    {
+        name: "NVIDIA",
+        category: "equipment",
+        badge: "AI Hardware",
+        badgeClass: "badge-equipment",
+        desc: "Dominant AI chip maker. H100/H200/B200 GPUs power most AI training. Fleet Command for edge management. Inference-focused accelerators for distributed edge networks.",
+        tags: ["GPU", "AI Training", "Inference", "Fleet Command"],
+        aiEdge: "High",
+        sub5mw: "High",
+        differentiator: "De facto AI compute standard, GPU + networking + software stack",
+        details: {
+            services: ["AI GPUs (H100, B200)", "DGX systems", "Fleet Command (edge)", "Networking (Spectrum-X)", "CUDA software"],
+            relevance: ["AI hardware drives DC design requirements", "GPU density defines cooling needs", "Edge inference hardware", "Power/cooling specifications"]
+        }
+    },
+    {
+        name: "Johnson Controls (Silent-Aire)",
+        category: "equipment",
+        badge: "Equipment Vendor",
+        badgeClass: "badge-equipment",
+        desc: "Launched Silent-Aire CDU platform spanning 500kW to 10MW+. Custom air handling units and cooling for hyperscale. Major cooling infrastructure provider.",
+        tags: ["CDU", "Cooling", "Silent-Aire", "Custom AHU"],
+        aiEdge: "High",
+        sub5mw: "High",
+        differentiator: "Silent-Aire CDU platform (500kW-10MW+), custom cooling solutions",
+        details: {
+            services: ["Coolant Distribution Units", "Custom air handlers", "Liquid cooling", "Building automation"],
+            relevance: ["CDU platform ideal for sub-5MW AI cooling", "Custom solutions for edge facilities", "Specification and procurement"]
+        }
+    },
+    {
+        name: "Legrand (Raritan / Server Technology)",
+        category: "equipment",
+        badge: "Equipment Vendor",
+        badgeClass: "badge-equipment",
+        desc: "High-density server racks, intelligent PDUs, environmental sensors, and cable management. Bridges physical infrastructure and intelligent operations through Raritan and Server Technology brands.",
+        tags: ["PDU", "Racks", "Sensors", "Cable Mgmt"],
+        aiEdge: "Medium",
+        sub5mw: "High",
+        differentiator: "Intelligent PDU and rack infrastructure, sensor-driven operations",
+        details: {
+            services: ["Intelligent PDUs", "Server racks", "Environmental monitoring", "Cable management", "KVM"],
+            relevance: ["Standard equipment in sub-5MW builds", "Monitoring/sensor infrastructure", "Rack-level power management"]
+        }
+    },
+    {
+        name: "DCX",
+        category: "equipment",
+        badge: "Equipment Vendor",
+        badgeClass: "badge-equipment",
+        desc: "Megawatt-class coolant distribution platforms for AI data centers. Enabling warm-water, chillerless cooling architectures. Moving from row-level CDUs to facility-scale cooling.",
+        tags: ["Liquid Cooling", "CDU", "Megawatt-Class", "Chillerless"],
+        aiEdge: "High",
+        sub5mw: "Medium",
+        differentiator: "Facility-scale liquid cooling for AI, chillerless architectures",
+        details: {
+            services: ["Megawatt-class CDUs", "Facility-scale liquid cooling", "Warm-water cooling"],
+            relevance: ["Next-gen cooling for AI edge facilities", "Reduced water/energy consumption", "Innovative cooling specification"]
+        }
+    },
+    {
+        name: "Trane Technologies",
+        category: "equipment",
+        badge: "Equipment Vendor",
+        badgeClass: "badge-equipment",
+        desc: "Major HVAC and cooling provider. Acquired Stellar Energy Digital for liquid cooling capabilities. Chiller and thermal management solutions for data centers.",
+        tags: ["HVAC", "Chillers", "Liquid Cooling", "Thermal"],
+        aiEdge: "Medium",
+        sub5mw: "High",
+        differentiator: "HVAC/chiller expertise + liquid cooling acquisitions",
+        details: {
+            services: ["Chillers", "HVAC systems", "Liquid cooling (Stellar Energy)", "Thermal management"],
+            relevance: ["Standard cooling vendor for sub-5MW", "Chiller specification", "Mechanical system design partner"]
+        }
+    },
+    {
+        name: "Huawei (FusionModule)",
+        category: "equipment",
+        badge: "Equipment Vendor",
+        badgeClass: "badge-equipment",
+        desc: "FusionModule2100 modular edge DC with integrated IT racks, liquid cooling, power, battery backup, and AI-based management. 2-week rapid deployment.",
+        tags: ["FusionModule", "Modular", "2-Week Deploy", "Integrated"],
+        aiEdge: "High",
+        sub5mw: "High",
+        differentiator: "Fully integrated modular DC with AI management, 2-week deploy",
+        details: {
+            services: ["FusionModule modular DC", "UPS", "Power distribution", "Liquid cooling", "DCIM"],
+            relevance: ["Turnkey modular for sub-5MW", "Rapid deployment capability", "AI-managed operations"]
+        }
+    },
+
+    // ===== CONSULTING / OWNER'S REP =====
+    {
+        name: "Worldwide Mission Critical",
+        category: "consulting",
+        badge: "Owner's Rep / Consulting",
+        badgeClass: "badge-consulting",
+        desc: "Specializes in Owner's Representation, Project Management, and consulting for data center projects. Team of mission-critical industry professionals.",
+        tags: ["Owner's Rep", "Project Mgmt", "Mission Critical", "Consulting"],
+        aiEdge: "Medium",
+        sub5mw: "High",
+        differentiator: "Pure-play Owner's Rep and PM for mission-critical DC projects",
+        details: {
+            services: ["Owner's Representation", "Project management", "Consulting", "Mission-critical advisory"],
+            relevance: ["Direct competitor in Owner's Rep space", "Mission-critical focus aligns with sub-5MW", "Benchmark for service offerings"]
+        }
+    },
+    {
+        name: "Cobalt Mission Critical (Cobalt Built)",
+        category: "consulting",
+        badge: "Owner's Rep / Consulting",
+        badgeClass: "badge-consulting",
+        desc: "Comprehensive owner's rep services: site selection, program/schedule management, contractor selection, budget accountability, procurement, safety, logistics, and data cabling.",
+        tags: ["Owner's Rep", "Site Selection", "Budget", "Procurement"],
+        aiEdge: "Medium",
+        sub5mw: "High",
+        differentiator: "Full-spectrum Owner's Rep from site selection to commissioning",
+        details: {
+            services: ["Owner's Representation", "Site selection", "Program management", "Budget accountability", "Procurement", "Safety management"],
+            relevance: ["Direct competitor — nearly identical service model", "Full lifecycle coverage", "Benchmark for pricing and scope"]
+        }
+    },
+    {
+        name: "NV5",
+        category: "consulting",
+        badge: "Engineering / Consulting",
+        badgeClass: "badge-consulting",
+        desc: "Full spectrum engineering services for data centers and mission-critical. 'Always Reliable, Always Dependable.' Covers site acquisition through operations.",
+        tags: ["Full Spectrum", "Engineering", "Due Diligence", "Commissioning"],
+        aiEdge: "Medium",
+        sub5mw: "High",
+        differentiator: "Full spectrum engineering from site acquisition to operations",
+        details: {
+            services: ["Engineering", "Due diligence", "Planning", "Design", "Commissioning", "Operations support"],
+            relevance: ["Competitor in consulting/engineering space", "Commissioning services overlap", "Due diligence partner potential"]
+        }
+    },
+    {
+        name: "ENERCON",
+        category: "consulting",
+        badge: "Owner's Engineering",
+        badgeClass: "badge-consulting",
+        desc: "Owner's Engineering services since 1983. Strategic partnerships for full turnkey DC solutions. Site evaluation and analysis specialization. Responding to AI technology demands.",
+        tags: ["Owner's Engineering", "Since 1983", "Site Evaluation", "Turnkey"],
+        aiEdge: "Medium",
+        sub5mw: "High",
+        differentiator: "Owner's Engineering heritage since 1983, full turnkey DC solutions",
+        details: {
+            services: ["Owner's Engineering", "Site evaluation", "Analysis studies", "Turnkey solutions", "Strategic partnerships"],
+            relevance: ["Competitor in Owner's Engineering", "Long track record as benchmark", "Partnership model for turnkey delivery"]
+        }
+    },
+    {
+        name: "Ramboll",
+        category: "consulting",
+        badge: "Consulting / Engineering",
+        badgeClass: "badge-consulting",
+        desc: "Full project lifecycle consulting: increase capacity at speed, de-risk delivery, and deliver operational reliability. Future-ready DCs that are efficient, resilient, and scalable.",
+        tags: ["Lifecycle", "De-Risk", "Resilient", "Scalable"],
+        aiEdge: "Medium",
+        sub5mw: "Medium",
+        differentiator: "Risk-focused lifecycle consulting, scalable design approach",
+        details: {
+            services: ["Consulting", "Engineering", "Lifecycle advisory", "Risk management"],
+            relevance: ["De-risk methodology applicable to sub-5MW", "Lifecycle consulting model", "Resilience planning"]
+        }
+    },
+    {
+        name: "Verity Commercial",
+        category: "consulting",
+        badge: "Owner's Rep / Real Estate",
+        badgeClass: "badge-consulting",
+        desc: "Real estate and Owner's Representative firm actively building mission-critical and data center practice. Northern Virginia market focus with growing DC portfolio.",
+        tags: ["Owner's Rep", "Real Estate", "NoVA", "Mission Critical"],
+        aiEdge: "Low",
+        sub5mw: "Medium",
+        differentiator: "Real estate + Owner's Rep combination, NoVA market access",
+        details: {
+            services: ["Owner's Representation", "Real estate advisory", "Construction management", "Mission-critical"],
+            relevance: ["Competitor in NoVA market", "Real estate + OR bundling", "Market positioning reference"]
+        }
+    }
+];
+
+// ===================== RENDER FUNCTIONS =====================
+
+function renderCards(filter = 'all', search = '') {
+    const grid = document.getElementById('companyGrid');
+    const searchLower = search.toLowerCase();
+
+    const filtered = companies.filter(c => {
+        const matchCategory = filter === 'all' || c.category === filter;
+        const matchSearch = !search ||
+            c.name.toLowerCase().includes(searchLower) ||
+            c.desc.toLowerCase().includes(searchLower) ||
+            c.tags.some(t => t.toLowerCase().includes(searchLower)) ||
+            c.badge.toLowerCase().includes(searchLower);
+        return matchCategory && matchSearch;
+    });
+
+    grid.innerHTML = filtered.map((c, i) => `
+        <div class="company-card" onclick="toggleCard(this)" data-index="${i}">
+            <span class="expand-icon">+</span>
+            <div class="card-header">
+                <div class="card-title">${c.name}</div>
+                <span class="card-badge ${c.badgeClass}">${c.badge}</span>
+            </div>
+            <div class="card-desc">${c.desc}</div>
+            <div class="card-tags">
+                ${c.tags.map(t => `<span class="tag">${t}</span>`).join('')}
+            </div>
+            <div class="relevance-bar">
+                <span class="relevance-label">AI/Edge</span>
+                <div class="relevance-track">
+                    <div class="relevance-fill ${c.aiEdge === 'High' ? 'relevance-high' : c.aiEdge === 'Medium' ? 'relevance-med' : 'relevance-low'}"
+                         style="width: ${c.aiEdge === 'High' ? '90%' : c.aiEdge === 'Medium' ? '55%' : '25%'}"></div>
+                </div>
+                <span class="relevance-label">Sub-5MW</span>
+                <div class="relevance-track">
+                    <div class="relevance-fill ${c.sub5mw === 'High' ? 'relevance-high' : c.sub5mw === 'Medium' ? 'relevance-med' : 'relevance-low'}"
+                         style="width: ${c.sub5mw === 'High' ? '90%' : c.sub5mw === 'Medium' ? '55%' : '25%'}"></div>
+                </div>
+            </div>
+            <div class="card-details">
+                <div class="detail-grid">
+                    <div class="detail-section">
+                        <h4>Key Services</h4>
+                        <ul>${(c.details?.services || []).map(s => `<li>${s}</li>`).join('')}</ul>
+                    </div>
+                    <div class="detail-section">
+                        <h4>Sub-5MW Relevance</h4>
+                        <ul>${(c.details?.relevance || []).map(r => `<li>${r}</li>`).join('')}</ul>
+                    </div>
+                </div>
+                <div class="detail-section" style="margin-top:1rem;">
+                    <h4>Key Differentiator</h4>
+                    <p>${c.differentiator}</p>
+                </div>
+            </div>
+        </div>
+    `).join('');
+
+    return filtered.length;
+}
+
+function renderMatrix() {
+    const body = document.getElementById('matrixBody');
+    body.innerHTML = companies.map(c => `
+        <tr>
+            <td class="company-name">${c.name}</td>
+            <td><span class="card-badge ${c.badgeClass}" style="display:inline-block">${c.badge}</span></td>
+            <td>${c.tags.slice(0, 3).join(', ')}</td>
+            <td>${c.aiEdge}</td>
+            <td>${c.sub5mw}</td>
+            <td>${c.differentiator}</td>
+        </tr>
+    `).join('');
+}
+
+function updateCounts() {
+    const cats = { all: 0, hyperscaler: 0, colo: 0, edge: 0, aec: 0, contractor: 0, equipment: 0, consulting: 0 };
+    companies.forEach(c => { cats.all++; cats[c.category]++; });
+    Object.keys(cats).forEach(k => {
+        const el = document.getElementById('count' + k.charAt(0).toUpperCase() + k.slice(1));
+        if (el) el.textContent = cats[k];
+    });
+    document.getElementById('countAll').textContent = cats.all;
+}
+
+// ===================== EVENT HANDLERS =====================
+
+function toggleCard(card) {
+    const wasExpanded = card.classList.contains('expanded');
+    document.querySelectorAll('.company-card.expanded').forEach(c => c.classList.remove('expanded'));
+    if (!wasExpanded) card.classList.add('expanded');
+}
+
+let currentTab = 'all';
+
+document.getElementById('tabNav').addEventListener('click', e => {
+    if (!e.target.classList.contains('tab')) return;
+    const tab = e.target.dataset.tab;
+
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    e.target.classList.add('active');
+
+    if (tab === 'matrix') {
+        document.getElementById('section-cards').classList.remove('active');
+        document.getElementById('section-matrix').classList.add('active');
+        renderMatrix();
+    } else {
+        document.getElementById('section-cards').classList.add('active');
+        document.getElementById('section-matrix').classList.remove('active');
+        currentTab = tab;
+        renderCards(tab, document.getElementById('searchBox').value);
+    }
+});
+
+document.getElementById('searchBox').addEventListener('input', e => {
+    renderCards(currentTab, e.target.value);
+});
+
+// ===================== INIT =====================
+updateCounts();
+renderCards();
+
+</script>
+</body>
+</html>

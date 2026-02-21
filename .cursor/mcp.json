@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "aps-design-automation": {
+      "command": "node",
+      "args": [
+        "mcp-servers/aps-design-automation/dist/index.js"
+      ],
+      "env": {
+        "APS_CLIENT_ID": "YOUR_APS_CLIENT_ID",
+        "APS_CLIENT_SECRET": "YOUR_APS_CLIENT_SECRET"
+      }
+    }
+  }
+}

@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DC Algorithm Suite — Operations Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1" integrity="sha384-jb8JQMbMoBUzgWatfe6COACi2ljcDdZQ2OxczGA3bGNeWe+6DChMTBJemed7ZnvJ" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0" integrity="sha384-cVMg8E3QFwTvGCDuK+ET4PD341jF3W8nO1auiXfuZNQkzbUUiBGLsIQUE+b1mxws" crossorigin="anonymous"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --bg-primary: #0f1117;
+            --bg-card: #1a1d27;
+            --bg-card-hover: #1f2333;
+            --bg-header: #141720;
+            --border: #2a2d3a;
+            --text-primary: #e8eaed;
+            --text-secondary: #8b8fa3;
+            --text-muted: #5a5e72;
+            --accent-blue: #4C8BF5;
+            --accent-green: #34D399;
+            --accent-amber: #FBBF24;
+            --accent-red: #F87171;
+            --accent-purple: #A78BFA;
+            --accent-cyan: #22D3EE;
+            --accent-orange: #FB923C;
+            --positive: #34D399;
+            --negative: #F87171;
+            --warning: #FBBF24;
+            --gap: 16px;
+            --radius: 10px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        .dashboard-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: var(--gap);
+        }
+
+        /* Header */
+        .dashboard-header {
+            background: linear-gradient(135deg, #1a1d27 0%, #1e2235 100%);
+            border: 1px solid var(--border);
+            padding: 20px 28px;
+            border-radius: var(--radius);
+            margin-bottom: var(--gap);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .header-left { display: flex; align-items: center; gap: 16px; }
+
+        .header-logo {
+            width: 42px; height: 42px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 16px; color: #fff;
+        }
+
+        .header-title { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
+        .header-subtitle { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+
+        .filters { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+        .filter-group { display: flex; align-items: center; gap: 6px; }
+        .filter-group label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+        .filter-group select, .filter-group input[type="date"] {
+            padding: 7px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: rgba(255,255,255,0.04);
+            color: var(--text-primary);
+            font-size: 13px;
+            font-family: inherit;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        .filter-group select:hover, .filter-group input[type="date"]:hover { border-color: var(--accent-blue); }
+        .filter-group select option { background: var(--bg-card); color: var(--text-primary); }
+
+        /* Status Badge */
+        .status-badge {
+            display: flex; align-items: center; gap: 6px;
+            padding: 6px 14px; border-radius: 20px;
+            background: rgba(52, 211, 153, 0.1);
+            border: 1px solid rgba(52, 211, 153, 0.2);
+            font-size: 12px; font-weight: 500; color: var(--accent-green);
+        }
+        .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-green); animation: pulse 2s infinite; }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        /* KPI Row */
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: var(--gap);
+            margin-bottom: var(--gap);
+        }
+
+        .kpi-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px 20px;
+            transition: background 0.2s, transform 0.15s;
+            position: relative;
+            overflow: hidden;
+        }
+        .kpi-card:hover { background: var(--bg-card-hover); transform: translateY(-1px); }
+
+        .kpi-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            border-radius: var(--radius) var(--radius) 0 0;
+        }
+
+        .kpi-card:nth-child(1)::before { background: var(--accent-blue); }
+        .kpi-card:nth-child(2)::before { background: var(--accent-green); }
+        .kpi-card:nth-child(3)::before { background: var(--accent-cyan); }
+        .kpi-card:nth-child(4)::before { background: var(--accent-amber); }
+        .kpi-card:nth-child(5)::before { background: var(--accent-purple); }
+        .kpi-card:nth-child(6)::before { background: var(--accent-orange); }
+
+        .kpi-icon { font-size: 18px; margin-bottom: 8px; }
+        .kpi-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px; }
+        .kpi-value { font-size: 26px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 4px; }
+        .kpi-change { font-size: 12px; font-weight: 500; display: flex; align-items: center; gap: 4px; }
+        .kpi-change.positive { color: var(--positive); }
+        .kpi-change.negative { color: var(--negative); }
+        .kpi-change.neutral { color: var(--text-muted); }
+        .kpi-target { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+
+        /* Chart Rows */
+        .chart-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: var(--gap);
+            margin-bottom: var(--gap);
+        }
+
+        .chart-row-equal {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--gap);
+            margin-bottom: var(--gap);
+        }
+
+        .chart-row-thirds {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: var(--gap);
+            margin-bottom: var(--gap);
+        }
+
+        .chart-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .chart-title { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+        .chart-badge {
+            font-size: 10px; font-weight: 600; padding: 3px 8px;
+            border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .badge-pue { background: rgba(76,139,245,0.15); color: var(--accent-blue); }
+        .badge-power { background: rgba(251,191,36,0.15); color: var(--accent-amber); }
+        .badge-cooling { background: rgba(34,211,238,0.15); color: var(--accent-cyan); }
+        .badge-rack { background: rgba(167,139,250,0.15); color: var(--accent-purple); }
+        .badge-capacity { background: rgba(251,146,60,0.15); color: var(--accent-orange); }
+
+        .chart-container canvas { max-height: 280px; }
+
+        /* Thermal Heatmap */
+        .heatmap-grid {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 3px;
+            margin-top: 12px;
+        }
+
+        .heatmap-cell {
+            aspect-ratio: 1;
+            border-radius: 4px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 9px; font-weight: 600; color: rgba(255,255,255,0.85);
+            cursor: default;
+            transition: transform 0.15s;
+            position: relative;
+        }
+        .heatmap-cell:hover { transform: scale(1.15); z-index: 1; }
+
+        .heatmap-legend {
+            display: flex; align-items: center; gap: 8px;
+            margin-top: 12px; font-size: 11px; color: var(--text-secondary);
+        }
+        .legend-gradient {
+            width: 120px; height: 10px; border-radius: 5px;
+            background: linear-gradient(90deg, #22D3EE, #34D399, #FBBF24, #FB923C, #F87171);
+        }
+
+        /* Algorithm Log */
+        .algo-log {
+            max-height: 280px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--border) transparent;
+        }
+
+        .log-entry {
+            display: flex; align-items: flex-start; gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            font-size: 12px;
+        }
+        .log-entry:last-child { border-bottom: none; }
+
+        .log-time { color: var(--text-muted); font-family: 'JetBrains Mono', monospace; white-space: nowrap; min-width: 52px; }
+        .log-badge {
+            padding: 2px 8px; border-radius: 4px;
+            font-size: 10px; font-weight: 600; text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .log-msg { color: var(--text-secondary); flex: 1; }
+        .log-pue { background: rgba(76,139,245,0.15); color: var(--accent-blue); }
+        .log-power { background: rgba(251,191,36,0.15); color: var(--accent-amber); }
+        .log-cool { background: rgba(34,211,238,0.15); color: var(--accent-cyan); }
+        .log-rack { background: rgba(167,139,250,0.15); color: var(--accent-purple); }
+        .log-cap { background: rgba(251,146,60,0.15); color: var(--accent-orange); }
+
+        /* Data Table */
+        .table-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+            overflow-x: auto;
+            margin-bottom: var(--gap);
+        }
+
+        .data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+
+        .data-table thead th {
+            text-align: left; padding: 10px 14px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-muted); font-weight: 600;
+            font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px;
+            white-space: nowrap; user-select: none; cursor: pointer;
+        }
+        .data-table thead th:hover { color: var(--text-primary); }
+
+        .data-table tbody td {
+            padding: 10px 14px;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+            color: var(--text-secondary);
+        }
+        .data-table tbody tr:hover td { background: rgba(255,255,255,0.02); color: var(--text-primary); }
+
+        .table-status {
+            display: inline-flex; align-items: center; gap: 5px;
+            padding: 3px 10px; border-radius: 12px;
+            font-size: 11px; font-weight: 500;
+        }
+        .status-optimal { background: rgba(52,211,153,0.1); color: var(--accent-green); }
+        .status-warning { background: rgba(251,191,36,0.1); color: var(--accent-amber); }
+        .status-critical { background: rgba(248,113,113,0.1); color: var(--accent-red); }
+
+        /* Footer */
+        .dashboard-footer {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 14px 0;
+            font-size: 11px; color: var(--text-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .kpi-row { grid-template-columns: repeat(3, 1fr); }
+            .chart-row, .chart-row-equal { grid-template-columns: 1fr; }
+            .chart-row-thirds { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-header { flex-direction: column; align-items: flex-start; }
+            .kpi-row { grid-template-columns: repeat(2, 1fr); }
+            .chart-row-thirds { grid-template-columns: 1fr; }
+            .filters { flex-direction: column; align-items: flex-start; }
+        }
+
+        @media print {
+            body { background: #fff; color: #111; }
+            .dashboard-container { max-width: none; }
+            .filters { display: none; }
+            .kpi-card, .chart-container, .table-section { border: 1px solid #ddd; box-shadow: none; background: #fff; }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard-container">
+
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="header-left">
+            <div class="header-logo">DC</div>
+            <div>
+                <div class="header-title">DC Algorithm Suite</div>
+                <div class="header-subtitle">Mission-Critical Optimization Engine</div>
+            </div>
+        </div>
+        <div class="filters">
+            <div class="filter-group">
+                <label>Facility</label>
+                <select id="filter-facility" onchange="dashboard.applyFilters()">
+                    <option value="all">All Facilities</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Period</label>
+                <select id="filter-period" onchange="dashboard.applyFilters()">
+                    <option value="24h">Last 24h</option>
+                    <option value="7d" selected>Last 7 Days</option>
+                    <option value="30d">Last 30 Days</option>
+                    <option value="90d">Last 90 Days</option>
+                </select>
+            </div>
+            <div class="status-badge">
+                <span class="status-dot"></span>
+                All Systems Nominal
+            </div>
+        </div>
+    </header>
+
+    <!-- KPI Cards -->
+    <section class="kpi-row">
+        <div class="kpi-card">
+            <div class="kpi-icon">⚡</div>
+            <div class="kpi-label">PUE Score</div>
+            <div class="kpi-value" id="kpi-pue">—</div>
+            <div class="kpi-change" id="kpi-pue-change"></div>
+            <div class="kpi-target">Target: &lt; 1.20</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-icon">🖥️</div>
+            <div class="kpi-label">IT Load</div>
+            <div class="kpi-value" id="kpi-itload">—</div>
+            <div class="kpi-change" id="kpi-itload-change"></div>
+            <div class="kpi-target">Capacity: 12.0 MW</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-icon">❄️</div>
+            <div class="kpi-label">Cooling COP</div>
+            <div class="kpi-value" id="kpi-cop">—</div>
+            <div class="kpi-change" id="kpi-cop-change"></div>
+            <div class="kpi-target">Target: &gt; 5.0</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-icon">🔥</div>
+            <div class="kpi-label">Avg Temp</div>
+            <div class="kpi-value" id="kpi-temp">—</div>
+            <div class="kpi-change" id="kpi-temp-change"></div>
+            <div class="kpi-target">Range: 18–27°C</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-icon">📦</div>
+            <div class="kpi-label">Rack Utilization</div>
+            <div class="kpi-value" id="kpi-rack">—</div>
+            <div class="kpi-change" id="kpi-rack-change"></div>
+            <div class="kpi-target">440 / 500 racks</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-icon">📈</div>
+            <div class="kpi-label">Capacity Headroom</div>
+            <div class="kpi-value" id="kpi-headroom">—</div>
+            <div class="kpi-change" id="kpi-headroom-change"></div>
+            <div class="kpi-target">Growth: 8% YoY</div>
+        </div>
+    </section>
+
+    <!-- Row 1: PUE Trend + Power Breakdown -->
+    <section class="chart-row">
+        <div class="chart-container">
+            <div class="chart-header">
+                <span class="chart-title">PUE Trend — Weekly Average</span>
+                <span class="chart-badge badge-pue">PUE Analyzer</span>
+            </div>
+            <canvas id="chart-pue-trend"></canvas>
+        </div>
+        <div class="chart-container">
+            <div class="chart-header">
+                <span class="chart-title">Power Breakdown (kW)</span>
+                <span class="chart-badge badge-power">Power</span>
+            </div>
+            <canvas id="chart-power-breakdown"></canvas>
+        </div>
+    </section>
+
+    <!-- Row 2: Cooling Efficiency + Thermal Heatmap -->
+    <section class="chart-row-equal">
+        <div class="chart-container">
+            <div class="chart-header">
+                <span class="chart-title">Cooling Efficiency Profile</span>
+                <span class="chart-badge badge-cooling">Cooling</span>
+            </div>
+            <canvas id="chart-cooling"></canvas>
+        </div>
+        <div class="chart-container">
+            <div class="chart-header">
+                <span class="chart-title">Thermal Floor Map</span>
+                <span class="chart-badge badge-rack">Rack Placement</span>
+            </div>
+            <div id="heatmap-container"></div>
+            <div class="heatmap-legend">
+                <span>18°C</span>
+                <div class="legend-gradient"></div>
+                <span>35°C</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Row 3: Capacity Forecast + Rack Density + Algorithm Log -->
+    <section class="chart-row-thirds">
+        <div class="chart-container">
+            <div class="chart-header">
+                <span class="chart-title">Capacity Demand Forecast</span>
+                <span class="chart-badge badge-capacity">Capacity</span>
+            </div>
+            <canvas id="chart-capacity"></canvas>
+        </div>
+        <div class="chart-container">
+            <div class="chart-header">
+                <span class="chart-title">Rack Density Distribution</span>
+                <span class="chart-badge badge-rack">Rack</span>
+            </div>
+            <canvas id="chart-rack-density"></canvas>
+        </div>
+        <div class="chart-container">
+            <div class="chart-header">
+                <span class="chart-title">Algorithm Log</span>
+                <span class="chart-badge" style="background:rgba(255,255,255,0.06);color:var(--text-secondary);">Live</span>
+            </div>
+            <div class="algo-log" id="algo-log"></div>
+        </div>
+    </section>
+
+    <!-- Rack Status Table -->
+    <section class="table-section">
+        <div class="chart-header">
+            <span class="chart-title">Rack Zone Summary</span>
+            <span style="font-size:12px;color:var(--text-muted);" id="table-count"></span>
+        </div>
+        <table class="data-table" id="rack-table">
+            <thead>
+                <tr>
+                    <th onclick="dashboard.sortTable('zone')">Zone</th>
+                    <th onclick="dashboard.sortTable('racks')">Racks</th>
+                    <th onclick="dashboard.sortTable('utilization')">Utilization</th>
+                    <th onclick="dashboard.sortTable('power')">Power (kW)</th>
+                    <th onclick="dashboard.sortTable('temp')">Avg Temp (°C)</th>
+                    <th onclick="dashboard.sortTable('pue')">Zone PUE</th>
+                    <th onclick="dashboard.sortTable('status')">Status</th>
+                </tr>
+            </thead>
+            <tbody id="rack-table-body"></tbody>
+        </table>
+    </section>
+
+    <footer class="dashboard-footer">
+        <span>DC Algorithm Suite — Mission-Critical Optimization Engine</span>
+        <span>Data refreshed: <span id="data-timestamp"></span></span>
+    </footer>
+</div>
+
+<script>
+// ─── Color Palette ──────────────────────────────────────────────
+const COLORS = ['#4C8BF5','#34D399','#FBBF24','#F87171','#A78BFA','#22D3EE','#FB923C','#F472B6'];
+
+// ─── Demo Data Generation ───────────────────────────────────────
+function generateDemoData() {
+    const facilities = ['PHX-01','IAD-02','DFW-03'];
+    const zones = [
+        { zone:'A1 — High Density', racks:80, util:92, power:2400, temp:24.2, pue:1.14 },
+        { zone:'A2 — GPU Cluster', racks:60, util:97, power:3100, temp:26.8, pue:1.18 },
+        { zone:'B1 — General Compute', racks:120, util:78, power:1800, temp:22.1, pue:1.12 },
+        { zone:'B2 — Storage', racks:70, util:65, power:900, temp:21.3, pue:1.10 },
+        { zone:'C1 — Network Core', racks:40, util:58, power:640, temp:20.8, pue:1.09 },
+        { zone:'C2 — Edge / CDN', racks:50, util:84, power:1100, temp:23.5, pue:1.15 },
+        { zone:'D1 — Dev / Staging', racks:20, util:42, power:340, temp:20.2, pue:1.08 },
+    ];
+
+    // Weekly PUE trend (last 12 weeks)
+    const pueWeeks = [];
+    let basePue = 1.22;
+    for (let i = 11; i >= 0; i--) {
+        const d = new Date(); d.setDate(d.getDate() - i * 7);
+        basePue = Math.max(1.06, basePue - 0.005 + (Math.random() - 0.55) * 0.02);
+        pueWeeks.push({
+            label: d.toLocaleDateString('en-US', { month:'short', day:'numeric' }),
+            pue: +basePue.toFixed(3),
+            target: 1.20,
+        });
+    }
+
+    // Power breakdown
+    const powerBreakdown = {
+        labels: ['IT Load','Cooling','UPS Loss','Lighting','Distribution','Other'],
+        data: [8200, 1320, 410, 85, 260, 125],
+    };
+
+    // Cooling COP over hours (last 24h)
+    const coolingHours = [];
+    for (let h = 0; h < 24; h++) {
+        coolingHours.push({
+            hour: `${h.toString().padStart(2,'0')}:00`,
+            cop: +(4.2 + Math.sin(h / 24 * Math.PI * 2) * 1.2 + (Math.random() - 0.5) * 0.4).toFixed(2),
+            ambientTemp: +(18 + Math.sin((h - 6) / 24 * Math.PI * 2) * 8 + (Math.random() - 0.5) * 2).toFixed(1),
+        });
+    }
+
+    // Thermal floor map (10x8 grid)
+    const thermalGrid = [];
+    for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 10; c++) {
+            const base = 21 + (r < 4 ? r * 1.2 : (7 - r) * 1.2);
+            const hotspot = (r >= 2 && r <= 4 && c >= 3 && c <= 6) ? 3.5 : 0;
+            thermalGrid.push(+(base + hotspot + (Math.random() - 0.5) * 2).toFixed(1));
+        }
+    }
+
+    // Capacity forecast (months)
+    const capacityMonths = [];
+    let currentLoad = 8.2;
+    const totalCap = 12.0;
+    for (let m = 0; m < 18; m++) {
+        const d = new Date(); d.setMonth(d.getMonth() + m);
+        const growth = 0.08 / 12;
+        currentLoad *= (1 + growth + (Math.random() - 0.5) * 0.005);
+        capacityMonths.push({
+            label: d.toLocaleDateString('en-US', { month:'short', year:'2-digit' }),
+            demand: +currentLoad.toFixed(2),
+            capacity: totalCap,
+            reserved: totalCap * 0.85,
+        });
+    }
+
+    // Rack density distribution
+    const rackDensity = {
+        labels: ['< 5 kW','5–10 kW','10–15 kW','15–20 kW','20–30 kW','> 30 kW'],
+        data: [35, 120, 145, 85, 40, 15],
+    };
+
+    // Algorithm log
+    const logEntries = [
+        { time:'14:32', type:'pue', msg:'PUE What-If: UPS eco-mode would reduce PUE by 0.03' },
+        { time:'14:28', type:'cool', msg:'Cooling optimizer: free-cooling engaged (ambient 16°C)' },
+        { time:'14:15', type:'rack', msg:'Simulated Annealing: rack A2-R14 relocated for thermal balance' },
+        { time:'14:02', type:'power', msg:'Power balancer: shifted 120 kW from Bus-B to Bus-A' },
+        { time:'13:48', type:'cap', msg:'Monte Carlo forecast: 85% CI demand hits 10.2 MW by Q3 2027' },
+        { time:'13:35', type:'pue', msg:'PUE trend: 7-day avg improved to 1.138 (▼ 0.008)' },
+        { time:'13:20', type:'cool', msg:'Liquid cooling loop COP at 6.2 — exceeds target' },
+        { time:'13:05', type:'rack', msg:'Hot-spot detected: Zone A2 row 3 — deploying blanking panels' },
+        { time:'12:50', type:'power', msg:'UPS efficiency at 96.2% — within optimal range' },
+        { time:'12:38', type:'cap', msg:'Capacity plan: 18-mo runway at current growth rate' },
+        { time:'12:22', type:'cool', msg:'Economizer mode active — 42% cooling energy saved' },
+        { time:'12:10', type:'rack', msg:'Rack density rebalance complete: variance reduced 18%' },
+    ];
+
+    return { facilities, zones, pueWeeks, powerBreakdown, coolingHours, thermalGrid, capacityMonths, rackDensity, logEntries };
+}
+
+// ─── Formatters ─────────────────────────────────────────────────
+function fmt(v, type) {
+    switch(type) {
+        case 'pue': return v.toFixed(3);
+        case 'mw': return v.toFixed(1) + ' MW';
+        case 'kw': return v >= 1000 ? (v/1000).toFixed(1) + ' MW' : v.toLocaleString() + ' kW';
+        case 'pct': return v.toFixed(1) + '%';
+        case 'temp': return v.toFixed(1) + '°C';
+        case 'cop': return v.toFixed(2);
+        default: return v.toLocaleString();
+    }
+}
+
+function changeHTML(curr, prev, invert) {
+    if (!prev) return '<span class="kpi-change neutral">—</span>';
+    const diff = ((curr - prev) / prev * 100);
+    const better = invert ? diff < 0 : diff > 0;
+    const sign = diff >= 0 ? '+' : '';
+    return `<span class="kpi-change ${better ? 'positive' : 'negative'}">${better ? '▲' : '▼'} ${sign}${diff.toFixed(1)}% vs prior</span>`;
+}
+
+// ─── Dashboard Class ────────────────────────────────────────────
+class DCDashboard {
+    constructor() {
+        this.data = generateDemoData();
+        this.charts = {};
+        this.sortCol = null;
+        this.sortDir = 'desc';
+        this.init();
+    }
+
+    init() {
+        this.populateFilters();
+        this.renderKPIs();
+        this.renderCharts();
+        this.renderHeatmap();
+        this.renderAlgoLog();
+        this.renderTable();
+        document.getElementById('data-timestamp').textContent = new Date().toLocaleString();
+    }
+
+    populateFilters() {
+        const sel = document.getElementById('filter-facility');
+        this.data.facilities.forEach(f => {
+            const opt = document.createElement('option');
+            opt.value = f; opt.textContent = f;
+            sel.appendChild(opt);
+        });
+    }
+
+    applyFilters() {
+        // Regenerate with slight randomness to simulate filtered data
+        this.data = generateDemoData();
+        this.renderKPIs();
+        this.updateCharts();
+        this.renderHeatmap();
+        this.renderTable();
+        document.getElementById('data-timestamp').textContent = new Date().toLocaleString();
+    }
+
+    renderKPIs() {
+        const d = this.data;
+        const latestPue = d.pueWeeks[d.pueWeeks.length - 1].pue;
+        const prevPue = d.pueWeeks[d.pueWeeks.length - 2].pue;
+        document.getElementById('kpi-pue').textContent = fmt(latestPue, 'pue');
+        document.getElementById('kpi-pue-change').innerHTML = changeHTML(latestPue, prevPue, true);
+
+        const itLoad = d.powerBreakdown.data[0] / 1000;
+        document.getElementById('kpi-itload').textContent = fmt(itLoad, 'mw');
+        document.getElementById('kpi-itload-change').innerHTML = changeHTML(itLoad, itLoad * 0.97);
+
+        const avgCop = d.coolingHours.reduce((s, h) => s + h.cop, 0) / d.coolingHours.length;
+        document.getElementById('kpi-cop').textContent = fmt(avgCop, 'cop');
+        document.getElementById('kpi-cop-change').innerHTML = changeHTML(avgCop, avgCop * 0.96);
+
+        const avgTemp = d.thermalGrid.reduce((s, t) => s + t, 0) / d.thermalGrid.length;
+        document.getElementById('kpi-temp').textContent = fmt(avgTemp, 'temp');
+        document.getElementById('kpi-temp-change').innerHTML = changeHTML(avgTemp, avgTemp + 0.3, true);
+
+        const totalRacks = d.zones.reduce((s, z) => s + z.racks, 0);
+        const avgUtil = d.zones.reduce((s, z) => s + z.util * z.racks, 0) / totalRacks;
+        document.getElementById('kpi-rack').textContent = fmt(avgUtil, 'pct');
+        document.getElementById('kpi-rack-change').innerHTML = changeHTML(avgUtil, avgUtil * 0.98);
+
+        const headroom = ((12.0 - itLoad) / 12.0 * 100);
+        document.getElementById('kpi-headroom').textContent = fmt(headroom, 'pct');
+        document.getElementById('kpi-headroom-change').innerHTML = changeHTML(headroom, headroom + 1.2, false);
+    }
+
+    renderCharts() {
+        this.renderPueTrend();
+        this.renderPowerBreakdown();
+        this.renderCooling();
+        this.renderCapacity();
+        this.renderRackDensity();
+    }
+
+    renderPueTrend() {
+        const d = this.data.pueWeeks;
+        const ctx = document.getElementById('chart-pue-trend').getContext('2d');
+        this.charts.pue = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: d.map(w => w.label),
+                datasets: [
+                    { label:'PUE', data: d.map(w => w.pue), borderColor:'#4C8BF5', backgroundColor:'rgba(76,139,245,0.08)', borderWidth:2.5, fill:true, tension:0.35, pointRadius:4, pointHoverRadius:7, pointBackgroundColor:'#4C8BF5' },
+                    { label:'Target', data: d.map(w => w.target), borderColor:'rgba(248,113,113,0.5)', borderWidth:1.5, borderDash:[6,4], pointRadius:0, fill:false },
+                ]
+            },
+            options: {
+                responsive:true, maintainAspectRatio:false, interaction:{ mode:'index', intersect:false },
+                plugins: {
+                    legend: { labels: { color:'#8b8fa3', usePointStyle:true, padding:20, font:{size:11} } },
+                    tooltip: { backgroundColor:'#1a1d27', borderColor:'#2a2d3a', borderWidth:1, titleColor:'#e8eaed', bodyColor:'#8b8fa3', padding:12,
+                        callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(3)}` }
+                    }
+                },
+                scales: {
+                    x: { grid:{ display:false }, ticks:{ color:'#5a5e72', font:{size:11} } },
+                    y: { min: 1.05, max: 1.30, grid:{ color:'rgba(255,255,255,0.04)' }, ticks:{ color:'#5a5e72', font:{size:11}, callback: v => v.toFixed(2) } }
+                }
+            }
+        });
+    }
+
+    renderPowerBreakdown() {
+        const d = this.data.powerBreakdown;
+        const ctx = document.getElementById('chart-power-breakdown').getContext('2d');
+        this.charts.power = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: d.labels,
+                datasets: [{ data: d.data, backgroundColor: COLORS.map(c => c + 'CC'), borderColor:'#1a1d27', borderWidth:3 }]
+            },
+            options: {
+                responsive:true, maintainAspectRatio:false, cutout:'62%',
+                plugins: {
+                    legend: { position:'right', labels: { color:'#8b8fa3', usePointStyle:true, padding:12, font:{size:11} } },
+                    tooltip: { backgroundColor:'#1a1d27', borderColor:'#2a2d3a', borderWidth:1, titleColor:'#e8eaed', bodyColor:'#8b8fa3', padding:12,
+                        callbacks: {
+                            label: ctx => {
+                                const total = ctx.dataset.data.reduce((a,b)=>a+b,0);
+                                return `${ctx.label}: ${ctx.parsed.toLocaleString()} kW (${(ctx.parsed/total*100).toFixed(1)}%)`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    renderCooling() {
+        const d = this.data.coolingHours;
+        const ctx = document.getElementById('chart-cooling').getContext('2d');
+        this.charts.cooling = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: d.map(h => h.hour),
+                datasets: [
+                    { label:'COP', data: d.map(h => h.cop), borderColor:'#22D3EE', backgroundColor:'rgba(34,211,238,0.06)', borderWidth:2, fill:true, tension:0.4, pointRadius:2, pointHoverRadius:5, yAxisID:'y' },
+                    { label:'Ambient °C', data: d.map(h => h.ambientTemp), borderColor:'#FB923C', backgroundColor:'rgba(251,146,60,0.06)', borderWidth:2, fill:false, tension:0.4, pointRadius:2, pointHoverRadius:5, borderDash:[4,3], yAxisID:'y1' },
+                ]
+            },
+            options: {
+                responsive:true, maintainAspectRatio:false, interaction:{ mode:'index', intersect:false },
+                plugins: {
+                    legend: { labels: { color:'#8b8fa3', usePointStyle:true, padding:20, font:{size:11} } },
+                    tooltip: { backgroundColor:'#1a1d27', borderColor:'#2a2d3a', borderWidth:1, titleColor:'#e8eaed', bodyColor:'#8b8fa3', padding:12 }
+                },
+                scales: {
+                    x: { grid:{ display:false }, ticks:{ color:'#5a5e72', font:{size:10}, maxTicksLimit:12 } },
+                    y: { position:'left', title:{ display:true, text:'COP', color:'#22D3EE', font:{size:11} }, grid:{ color:'rgba(255,255,255,0.04)' }, ticks:{ color:'#5a5e72', font:{size:11} } },
+                    y1: { position:'right', title:{ display:true, text:'Temp °C', color:'#FB923C', font:{size:11} }, grid:{ display:false }, ticks:{ color:'#5a5e72', font:{size:11} } },
+                }
+            }
+        });
+    }
+
+    renderCapacity() {
+        const d = this.data.capacityMonths;
+        const ctx = document.getElementById('chart-capacity').getContext('2d');
+        this.charts.capacity = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: d.map(m => m.label),
+                datasets: [
+                    { label:'Demand (MW)', data: d.map(m => m.demand), borderColor:'#FB923C', backgroundColor:'rgba(251,146,60,0.08)', borderWidth:2.5, fill:true, tension:0.3, pointRadius:3 },
+                    { label:'Total Capacity', data: d.map(m => m.capacity), borderColor:'rgba(248,113,113,0.5)', borderWidth:1.5, borderDash:[6,4], pointRadius:0, fill:false },
+                    { label:'Reserved (85%)', data: d.map(m => m.reserved), borderColor:'rgba(251,191,36,0.4)', borderWidth:1.5, borderDash:[3,3], pointRadius:0, fill:false },
+                ]
+            },
+            options: {
+                responsive:true, maintainAspectRatio:false, interaction:{ mode:'index', intersect:false },
+                plugins: {
+                    legend: { labels: { color:'#8b8fa3', usePointStyle:true, padding:14, font:{size:10} } },
+                    tooltip: { backgroundColor:'#1a1d27', borderColor:'#2a2d3a', borderWidth:1, titleColor:'#e8eaed', bodyColor:'#8b8fa3', padding:12,
+                        callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(2)} MW` }
+                    }
+                },
+                scales: {
+                    x: { grid:{ display:false }, ticks:{ color:'#5a5e72', font:{size:10}, maxTicksLimit:9 } },
+                    y: { min:7, max:13, grid:{ color:'rgba(255,255,255,0.04)' }, ticks:{ color:'#5a5e72', font:{size:11}, callback: v => v + ' MW' } }
+                }
+            }
+        });
+    }
+
+    renderRackDensity() {
+        const d = this.data.rackDensity;
+        const ctx = document.getElementById('chart-rack-density').getContext('2d');
+        this.charts.rackDensity = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: d.labels,
+                datasets: [{ label:'Racks', data: d.data, backgroundColor: COLORS.map(c => c + 'AA'), borderColor: COLORS, borderWidth:1, borderRadius:5 }]
+            },
+            options: {
+                responsive:true, maintainAspectRatio:false,
+                plugins: {
+                    legend: { display:false },
+                    tooltip: { backgroundColor:'#1a1d27', borderColor:'#2a2d3a', borderWidth:1, titleColor:'#e8eaed', bodyColor:'#8b8fa3', padding:12,
+                        callbacks: { label: ctx => `${ctx.parsed.y} racks` }
+                    }
+                },
+                scales: {
+                    x: { grid:{ display:false }, ticks:{ color:'#5a5e72', font:{size:10} } },
+                    y: { beginAtZero:true, grid:{ color:'rgba(255,255,255,0.04)' }, ticks:{ color:'#5a5e72', font:{size:11} } }
+                }
+            }
+        });
+    }
+
+    updateCharts() {
+        const d = this.data;
+        // PUE
+        this.charts.pue.data.labels = d.pueWeeks.map(w => w.label);
+        this.charts.pue.data.datasets[0].data = d.pueWeeks.map(w => w.pue);
+        this.charts.pue.update('none');
+        // Power
+        this.charts.power.data.datasets[0].data = d.powerBreakdown.data;
+        this.charts.power.update('none');
+        // Cooling
+        this.charts.cooling.data.labels = d.coolingHours.map(h => h.hour);
+        this.charts.cooling.data.datasets[0].data = d.coolingHours.map(h => h.cop);
+        this.charts.cooling.data.datasets[1].data = d.coolingHours.map(h => h.ambientTemp);
+        this.charts.cooling.update('none');
+        // Capacity
+        this.charts.capacity.data.labels = d.capacityMonths.map(m => m.label);
+        this.charts.capacity.data.datasets[0].data = d.capacityMonths.map(m => m.demand);
+        this.charts.capacity.update('none');
+        // Rack Density
+        this.charts.rackDensity.data.datasets[0].data = d.rackDensity.data;
+        this.charts.rackDensity.update('none');
+    }
+
+    renderHeatmap() {
+        const container = document.getElementById('heatmap-container');
+        const grid = this.data.thermalGrid;
+        const min = 18, max = 35;
+        let html = '<div class="heatmap-grid">';
+        grid.forEach(temp => {
+            const pct = Math.min(1, Math.max(0, (temp - min) / (max - min)));
+            let r, g, b;
+            if (pct < 0.25) { r = 34; g = 211; b = 238; }
+            else if (pct < 0.5) { r = 52; g = 211; b = 153; }
+            else if (pct < 0.7) { r = 251; g = 191; b = 36; }
+            else if (pct < 0.85) { r = 251; g = 146; b = 60; }
+            else { r = 248; g = 113; b = 113; }
+            const alpha = 0.5 + pct * 0.5;
+            html += `<div class="heatmap-cell" style="background:rgba(${r},${g},${b},${alpha})" title="${temp}°C">${temp}</div>`;
+        });
+        html += '</div>';
+        container.innerHTML = html;
+    }
+
+    renderAlgoLog() {
+        const container = document.getElementById('algo-log');
+        let html = '';
+        this.data.logEntries.forEach(entry => {
+            html += `<div class="log-entry">
+                <span class="log-time">${entry.time}</span>
+                <span class="log-badge log-${entry.type}">${entry.type}</span>
+                <span class="log-msg">${entry.msg}</span>
+            </div>`;
+        });
+        container.innerHTML = html;
+    }
+
+    renderTable() {
+        const zones = [...this.data.zones];
+        if (this.sortCol) {
+            zones.sort((a, b) => {
+                const av = a[this.sortCol], bv = b[this.sortCol];
+                const cmp = typeof av === 'string' ? av.localeCompare(bv) : av - bv;
+                return this.sortDir === 'asc' ? cmp : -cmp;
+            });
+        }
+
+        const tbody = document.getElementById('rack-table-body');
+        let html = '';
+        zones.forEach(z => {
+            const statusCls = z.util > 90 ? 'critical' : z.util > 75 ? 'warning' : 'optimal';
+            const statusLabel = z.util > 90 ? 'High Load' : z.util > 75 ? 'Moderate' : 'Optimal';
+            html += `<tr>
+                <td style="font-weight:500;color:var(--text-primary)">${z.zone}</td>
+                <td>${z.racks}</td>
+                <td>${z.util}%</td>
+                <td>${z.power.toLocaleString()}</td>
+                <td>${z.temp}</td>
+                <td>${z.pue.toFixed(2)}</td>
+                <td><span class="table-status status-${statusCls}">● ${statusLabel}</span></td>
+            </tr>`;
+        });
+        tbody.innerHTML = html;
+        document.getElementById('table-count').textContent = `${zones.length} zones · ${zones.reduce((s,z) => s + z.racks, 0)} total racks`;
+    }
+
+    sortTable(col) {
+        if (this.sortCol === col) {
+            this.sortDir = this.sortDir === 'asc' ? 'desc' : 'asc';
+        } else {
+            this.sortCol = col;
+            this.sortDir = 'desc';
+        }
+        this.renderTable();
+    }
+}
+
+// ─── Initialize ─────────────────────────────────────────────────
+const dashboard = new DCDashboard();
+</script>
+</body>
+</html>

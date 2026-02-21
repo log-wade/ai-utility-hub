@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NextGen Mission Critical — The Owner's Rep for Sub-5MW Data Centers</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --brand-primary: #00C2FF;
+  --brand-secondary: #0066FF;
+  --brand-accent: #00E5A0;
+  --brand-primary-rgb: 0, 194, 255;
+  --brand-secondary-rgb: 0, 102, 255;
+  --brand-accent-rgb: 0, 229, 160;
+
+  --bg-primary: #06090F;
+  --bg-elevated: #0B1120;
+  --bg-surface: #111827;
+  --bg-hover: #1A2332;
+
+  --text-primary: #F8FAFC;
+  --text-secondary: rgba(248, 250, 252, 0.72);
+  --text-muted: rgba(248, 250, 252, 0.48);
+
+  --border: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(0, 194, 255, 0.3);
+
+  --success: #10B981;
+  --warning: #F59E0B;
+  --error: #EF4444;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== NAVIGATION ===== */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(6, 9, 15, 0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: all 0.3s ease;
+}
+nav.scrolled { background: rgba(6, 9, 15, 0.95); }
+.nav-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+.nav-logo {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.nav-logo .accent { color: var(--brand-primary); }
+.nav-links { display: flex; gap: 0.25rem; }
+.nav-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+.nav-links a:hover, .nav-links a.active {
+  color: var(--text-primary);
+  background: var(--bg-hover);
+}
+.nav-cta {
+  background: var(--brand-primary);
+  color: var(--bg-primary) !important;
+  font-weight: 600 !important;
+  padding: 0.5rem 1.25rem !important;
+  border-radius: 8px !important;
+}
+.nav-cta:hover { background: #33CEFF !important; }
+.mobile-menu { display: none; cursor: pointer; color: var(--text-primary); font-size: 1.5rem; background: none; border: none; }
+
+/* ===== HERO ===== */
+.hero {
+  padding: 10rem 2rem 6rem;
+  max-width: 1280px;
+  margin: 0 auto;
+  position: relative;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 600px;
+  background: radial-gradient(ellipse, rgba(var(--brand-primary-rgb), 0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 1rem;
+  border: 1px solid rgba(var(--brand-accent-rgb), 0.3);
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--brand-accent);
+  margin-bottom: 1.5rem;
+  background: rgba(var(--brand-accent-rgb), 0.06);
+}
+.hero-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--brand-accent); }
+.hero h1 {
+  font-size: clamp(2.5rem, 5.5vw, 4.25rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.5rem;
+  max-width: 800px;
+}
+.hero h1 .highlight {
+  background: linear-gradient(135deg, var(--brand-primary), var(--brand-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero p {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  max-width: 640px;
+  margin-bottom: 2.5rem;
+  line-height: 1.7;
+}
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.75rem;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  border: none;
+}
+.btn-primary {
+  background: var(--brand-primary);
+  color: var(--bg-primary);
+}
+.btn-primary:hover { background: #33CEFF; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(var(--brand-primary-rgb), 0.25); }
+.btn-secondary {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid rgba(255,255,255,0.15);
+}
+.btn-secondary:hover { border-color: var(--brand-primary); background: rgba(var(--brand-primary-rgb), 0.06); }
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  margin-top: 5rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--border);
+}
+.stat-item h3 {
+  font-size: 2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--brand-primary), var(--brand-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.25rem;
+}
+.stat-item p { font-size: 0.85rem; color: var(--text-muted); font-weight: 500; }
+
+/* ===== SECTIONS ===== */
+section { padding: 6rem 2rem; }
+.section-inner { max-width: 1280px; margin: 0 auto; }
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand-primary);
+  margin-bottom: 1rem;
+}
+.section-title {
+  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+  line-height: 1.15;
+}
+.section-subtitle {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  max-width: 640px;
+  line-height: 1.7;
+  margin-bottom: 3.5rem;
+}
+
+/* ===== THE PROBLEM ===== */
+.problem-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.problem-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  transition: all 0.3s ease;
+}
+.problem-card:hover { border-color: var(--border-hover); transform: translateY(-2px); }
+.problem-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  margin-bottom: 1.25rem;
+}
+.problem-icon.red { background: rgba(239, 68, 68, 0.12); }
+.problem-icon.yellow { background: rgba(245, 158, 11, 0.12); }
+.problem-icon.blue { background: rgba(var(--brand-primary-rgb), 0.12); }
+.problem-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.75rem; }
+.problem-card p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.65; }
+
+/* ===== SERVICES TABS ===== */
+.services-tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+}
+.tab-btn {
+  padding: 0.85rem 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  position: relative;
+  transition: color 0.2s ease;
+}
+.tab-btn:hover { color: var(--text-secondary); }
+.tab-btn.active { color: var(--brand-primary); }
+.tab-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--brand-primary);
+  border-radius: 2px 2px 0 0;
+}
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+.service-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+.service-detail h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 1rem; }
+.service-detail p { color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.5rem; }
+.service-checklist { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+.service-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+.service-checklist li::before {
+  content: '✓';
+  color: var(--brand-accent);
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+.service-visual {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.service-visual::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(var(--brand-primary-rgb), 0.08), transparent);
+}
+.phase-timeline { display: flex; flex-direction: column; gap: 1rem; position: relative; }
+.phase-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  position: relative;
+  padding-left: 2rem;
+}
+.phase-item::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 26px;
+  bottom: -1rem;
+  width: 1px;
+  background: var(--border);
+}
+.phase-item:last-child::before { display: none; }
+.phase-dot {
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--brand-primary);
+  flex-shrink: 0;
+}
+.phase-item h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.25rem; }
+.phase-item p { font-size: 0.8rem; color: var(--text-muted); }
+
+/* ===== WHY NEXTGEN ===== */
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+.why-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2.25rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.why-card:hover { border-color: var(--border-hover); }
+.why-card.featured {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, rgba(var(--brand-primary-rgb), 0.06), rgba(var(--brand-accent-rgb), 0.04));
+  border-color: rgba(var(--brand-primary-rgb), 0.2);
+}
+.why-number {
+  font-size: 3rem;
+  font-weight: 800;
+  color: rgba(var(--brand-primary-rgb), 0.12);
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+  line-height: 1;
+}
+.why-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.75rem; }
+.why-card p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.65; }
+
+/* ===== CLIENT SEGMENTS ===== */
+.segments-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+.segment-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+.segment-card:hover { border-color: var(--border-hover); transform: translateY(-3px); }
+.segment-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: rgba(var(--brand-primary-rgb), 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin: 0 auto 1.25rem;
+}
+.segment-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+.segment-card p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.55; }
+
+/* ===== MARKET CONTEXT ===== */
+.market-section { background: var(--bg-elevated); }
+.market-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+.market-metrics { display: flex; flex-direction: column; gap: 1.5rem; }
+.metric-bar {
+  background: var(--bg-surface);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--border);
+}
+.metric-bar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
+.metric-bar-header span { font-size: 0.85rem; font-weight: 500; color: var(--text-secondary); }
+.metric-bar-header strong { font-size: 1.1rem; font-weight: 700; color: var(--brand-primary); }
+.bar-track {
+  height: 6px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--brand-primary), var(--brand-accent));
+  transition: width 1s ease;
+}
+
+/* ===== PROCESS ===== */
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.25rem;
+  position: relative;
+}
+.process-step {
+  text-align: center;
+  position: relative;
+  padding: 2rem 1rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  transition: all 0.3s ease;
+}
+.process-step:hover { border-color: var(--border-hover); }
+.step-number {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(var(--brand-primary-rgb), 0.1);
+  color: var(--brand-primary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+}
+.process-step h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.5rem; }
+.process-step p { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
+
+/* ===== CTA ===== */
+.cta-section {
+  background: linear-gradient(135deg, rgba(var(--brand-primary-rgb), 0.06), rgba(var(--brand-secondary-rgb), 0.04));
+}
+.cta-box {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto;
+}
+.cta-box h2 {
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+}
+.cta-box p { font-size: 1.05rem; color: var(--text-secondary); margin-bottom: 2.5rem; line-height: 1.7; }
+.cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+/* ===== FOOTER ===== */
+footer {
+  padding: 3rem 2rem;
+  border-top: 1px solid var(--border);
+}
+.footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-inner p { font-size: 0.8rem; color: var(--text-muted); }
+.footer-links { display: flex; gap: 1.5rem; }
+.footer-links a { font-size: 0.8rem; color: var(--text-muted); text-decoration: none; }
+.footer-links a:hover { color: var(--brand-primary); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .hero-stats { grid-template-columns: repeat(2, 1fr); }
+  .problem-grid { grid-template-columns: 1fr 1fr; }
+  .segments-grid { grid-template-columns: repeat(2, 1fr); }
+  .process-steps { grid-template-columns: repeat(3, 1fr); }
+  .market-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .mobile-menu { display: block; }
+  .hero { padding: 8rem 1.5rem 4rem; }
+  .hero-stats { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .problem-grid { grid-template-columns: 1fr; }
+  .service-detail { grid-template-columns: 1fr; }
+  .why-grid { grid-template-columns: 1fr; }
+  .segments-grid { grid-template-columns: 1fr; }
+  .process-steps { grid-template-columns: 1fr 1fr; }
+  .footer-inner { flex-direction: column; gap: 1rem; text-align: center; }
+  section { padding: 4rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav id="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="6" fill="url(#g)"/><path d="M8 14h4l2-4 3 8 2-4h3" stroke="#06090F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="g" x1="0" y1="0" x2="28" y2="28"><stop stop-color="#00C2FF"/><stop offset="1" stop-color="#00E5A0"/></linearGradient></defs></svg>
+      <span>NextGen <span class="accent">Mission Critical</span></span>
+    </div>
+    <div class="nav-links">
+      <a href="#why">Why NextGen</a>
+      <a href="#services">Services</a>
+      <a href="#clients">Who We Serve</a>
+      <a href="#process">Our Process</a>
+      <a href="#contact" class="nav-cta">Get Started →</a>
+    </div>
+    <button class="mobile-menu" onclick="document.querySelector('.nav-links').classList.toggle('show')">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Sub-5MW Data Center Specialists</div>
+  <h1>Your Data Center Deserves an Owner's Rep Who <span class="highlight">Actually Specializes</span> in Projects Like Yours.</h1>
+  <p>Most Owner's Rep firms chase hyperscale. We don't. NextGen Mission Critical is purpose-built for data centers under 5MW — delivering the focused expertise that edge, AI, and enterprise deployments demand.</p>
+  <div class="hero-actions">
+    <a href="#contact" class="btn btn-primary">Schedule a Consultation →</a>
+    <a href="#why" class="btn btn-secondary">See Why We're Different</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <h3>&lt;5MW</h3>
+      <p>Our sweet spot — exclusively</p>
+    </div>
+    <div class="stat-item">
+      <h3>$143B</h3>
+      <p>Edge AI market opportunity</p>
+    </div>
+    <div class="stat-item">
+      <h3>100%</h3>
+      <p>Data center focused</p>
+    </div>
+    <div class="stat-item">
+      <h3>Full Cycle</h3>
+      <p>Site selection to turnover</p>
+    </div>
+  </div>
+</section>
+
+<!-- THE PROBLEM -->
+<section id="why">
+  <div class="section-inner">
+    <div class="section-label">The Problem</div>
+    <h2 class="section-title">Sub-5MW Projects Get Treated Like Afterthoughts</h2>
+    <p class="section-subtitle">When your project isn't a 100MW hyperscale campus, the big firms deprioritize you. And the generalists don't understand mission-critical infrastructure. That gap costs you time, money, and risk.</p>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="problem-icon red">⚠️</div>
+        <h3>Big Firms, Wrong Fit</h3>
+        <p>Large engineering consultancies treat sub-5MW projects as small accounts. You get junior teams, slower response times, and pricing built for hyperscale budgets — not yours.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon yellow">🔧</div>
+        <h3>Generalists Miss the Details</h3>
+        <p>Commercial construction firms may know buildings, but mission-critical power, cooling, and commissioning for data centers are a different discipline entirely. Details get missed.</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-icon blue">📐</div>
+        <h3>First-Time Builders Need a Guide</h3>
+        <p>If you're building your first data center or expanding from 1–5MW, you need an advisor who educates and guides — not one who assumes you already know the process.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" style="background: var(--bg-elevated);">
+  <div class="section-inner">
+    <div class="section-label">What We Do</div>
+    <h2 class="section-title">Full-Lifecycle Owner's Representation</h2>
+    <p class="section-subtitle">From the moment you decide to build, through site selection, design, construction, and turnover — we're on your side of the table. Every decision, every dollar, every deadline.</p>
+
+    <div class="services-tabs">
+      <button class="tab-btn active" onclick="switchTab('preconstruction')">Preconstruction</button>
+      <button class="tab-btn" onclick="switchTab('design')">Design Management</button>
+      <button class="tab-btn" onclick="switchTab('construction')">Construction Oversight</button>
+      <button class="tab-btn" onclick="switchTab('commissioning')">Commissioning</button>
+      <button class="tab-btn" onclick="switchTab('budget')">Budget & Schedule</button>
+    </div>
+
+    <div id="tab-preconstruction" class="tab-content active">
+      <div class="service-detail">
+        <div>
+          <h3>Preconstruction & Planning</h3>
+          <p>We lay the groundwork before a single shovel hits dirt. Our preconstruction services ensure your project starts with a clear scope, realistic budget, and vetted team — eliminating the surprises that derail sub-5MW builds.</p>
+          <ul class="service-checklist">
+            <li>Site evaluation and selection criteria specific to sub-5MW requirements</li>
+            <li>Due diligence on power availability, fiber connectivity, and zoning</li>
+            <li>Programming and requirements documentation</li>
+            <li>Contractor and vendor prequalification</li>
+            <li>Budget development with cost-per-MW benchmarking</li>
+            <li>Schedule development with realistic milestone planning</li>
+          </ul>
+        </div>
+        <div class="service-visual">
+          <div class="phase-timeline">
+            <div class="phase-item"><div class="phase-dot"></div><div><h4>Site Analysis</h4><p>Power, connectivity, zoning, environmental</p></div></div>
+            <div class="phase-item"><div class="phase-dot"></div><div><h4>Requirements</h4><p>Capacity, redundancy tier, growth path</p></div></div>
+            <div class="phase-item"><div class="phase-dot"></div><div><h4>Team Assembly</h4><p>Architect, MEP, GC prequalification</p></div></div>
+            <div class="phase-item"><div class="phase-dot"></div><div><h4>Budget Lock</h4><p>Validated estimate with contingency</p></div></div>
+            <div class="phase-item"><div class="phase-dot"></div><div><h4>Schedule Set</h4><p>Critical path with milestone gates</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-design" class="tab-content">
+      <div class="service-detail">
+        <div>
+          <h3>Design Management</h3>
+          <p>We manage your design team to ensure every specification meets your operational requirements — not just code minimums. For sub-5MW facilities, getting the design right the first time is critical to avoiding costly change orders.</p>
+          <ul class="service-checklist">
+            <li>Architect and MEP engineer coordination and oversight</li>
+            <li>Design review at each phase (SD, DD, CD)</li>
+            <li>Constructability review to catch issues before they hit the field</li>
+            <li>Power and cooling design validation for your density requirements</li>
+            <li>Modular vs. traditional build evaluation</li>
+            <li>Value engineering without compromising reliability</li>
+          </ul>
+        </div>
+        <div class="service-visual">
+          <div class="phase-timeline">
+            <div class="phase-item"><div class="phase-dot"></div><div><h4>Schematic Design</h4><p>Concept validation and scope alignment</p></div></div>
+            <div class="phase-item"><div class="phase-dot"></div><div><h4>Design Development</h4><p>Systems detail, equipment spec review</p></div></div>
+            <div class="phase-item"><div class="phase-dot"></div><div><h4>Construction Docs</h4><p>Bid-ready drawings, spec coordination</p></div></div>
+            <div class="phase-item"><div class="phase-dot"></div><div><h4>Permitting</h4><p>Jurisdictional review support</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-construction" class="tab-content">
+      <div class="service-detail">
+        <div>
+          <h3>Construction Oversight</h3>
+          <p>We're on site representing your interests — not the contractor's. Our team monitors quality, manages the schedule, and ensures every installation meets the standard your mission-critical facility demands.</p>
+          <ul class="service-checklist">
+            <li>Daily site presence and progress documentation</li>
+            <li>Quality assurance inspections at every critical milestone</li>
+            <li>RFI and submittal management to prevent design drift</li>
+            <li>Change order review and cost negotiation</li>
+            <li>Safety program oversight</li>
+            <li>Logistics and procurement coordination</li>
+          </ul>
+        </div>
+        <div class="service-visual">
+          <div class="phase-timeline">
+            <div class="phase-item"><div class="phase-dot"></div><div><h4>Mobilization</h4><p>GC onboarding, site logistics setup</p></div></div>
+            <div class="phase-item"><div class="phase-dot"></div><div><h4>Structural</h4><p>Foundation, steel, enclosure QA</p></div></div>
+            <div class="phase-item"><div class="phase-dot"></div><div><h4>MEP Rough-In</h4><p>Power, cooling, fire suppression install</p></div></div>
+            <div class="phase-item"><div class="phase-dot"></div><div><h4>Systems Install</h4><p>UPS, generators, switchgear, HVAC</p></div></div>
+            <div class="phase-item"><div class="phase-dot"></div><div><h4>Finishes & Punchlist</h4><p>Closeout, deficiency resolution</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-commissioning" class="tab-content">
+      <div class="service-detail">
+        <div>
+          <h3>Commissioning & Integrated Testing</h3>
+          <p>Commissioning is where a data center proves it can operate as designed. We manage the entire Cx process — from scripts to integrated systems testing — so you have confidence on day one.</p>
+          <ul class="service-checklist">
+            <li>Commissioning plan development and Cx agent coordination</li>
+            <li>Factory witness testing for critical equipment</li>
+            <li>Individual component startup and verification</li>
+            <li>Integrated systems testing (IST) management</li>
+            <li>Failure scenario testing and redundancy validation</li>
+            <li>Turnover documentation and operations training</li>
+          </ul>
+        </div>
+        <div class="service-visual">
+          <div class="phase-timeline">
+            <div class="phase-item"><div class="phase-dot"></div><div><h4>Cx Planning</h4><p>Script development, agent selection</p></div></div>
+            <div class="phase-item"><div class="phase-dot"></div><div><h4>Component Testing</h4><p>Individual system startup and verification</p></div></div>
+            <div class="phase-item"><div class="phase-dot"></div><div><h4>Integrated Testing</h4><p>Full-facility IST under load</p></div></div>
+            <div class="phase-item"><div class="phase-dot"></div><div><h4>Failure Scenarios</h4><p>Redundancy and failover validation</p></div></div>
+            <div class="phase-item"><div class="phase-dot"></div><div><h4>Turnover</h4><p>Ops training, documentation handoff</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-budget" class="tab-content">
+      <div class="service-detail">
+        <div>
+          <h3>Budget & Schedule Control</h3>
+          <p>Sub-5MW projects have tighter margins and less room for cost overruns. We bring disciplined financial oversight and schedule management so your project delivers on time and on budget.</p>
+          <ul class="service-checklist">
+            <li>Monthly cost reporting with forecast-to-complete analysis</li>
+            <li>Change order evaluation and negotiation</li>
+            <li>Schedule tracking with critical path monitoring</li>
+            <li>Procurement strategy and bid leveling</li>
+            <li>Cost-per-MW benchmarking against industry data</li>
+            <li>Contingency management and risk-adjusted forecasting</li>
+          </ul>
+        </div>
+        <div class="service-visual">
+          <div class="phase-timeline">
+            <div class="phase-item"><div class="phase-dot"></div><div><h4>Budget Baseline</h4><p>Validated estimate with line-item detail</p></div></div>
+            <div class="phase-item"><div class="phase-dot"></div><div><h4>Monthly Tracking</h4><p>Committed vs. spent vs. forecast</p></div></div>
+            <div class="phase-item"><div class="phase-dot"></div><div><h4>Change Management</h4><p>Review, negotiate, approve/reject</p></div></div>
+            <div class="phase-item"><div class="phase-dot"></div><div><h4>Schedule Gates</h4><p>Milestone verification and acceleration</p></div></div>
+            <div class="phase-item"><div class="phase-dot"></div><div><h4>Final Reconciliation</h4><p>Closeout accounting and lessons learned</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY NEXTGEN -->
+<section>
+  <div class="section-inner">
+    <div class="section-label">Why NextGen</div>
+    <h2 class="section-title">What Makes Us Different</h2>
+    <p class="section-subtitle">In a market full of generalists and hyperscale chasers, NextGen is built around one conviction: sub-5MW data centers deserve the same caliber of representation as the biggest builds in the world.</p>
+    <div class="why-grid">
+      <div class="why-card featured">
+        <div class="why-number">01</div>
+        <h3>The Only OR Firm Purpose-Built for Sub-5MW</h3>
+        <p>No other Owner's Representative explicitly focuses on the sub-5MW data center segment. While competitors position for hyperscale or spread across commercial real estate, we've built our entire practice around the unique challenges of edge, enterprise, and AI facilities under 5MW. This isn't a vertical we "also serve" — it's the only thing we do.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-number">02</div>
+        <h3>We Educate, Then Execute</h3>
+        <p>Many of our clients are building their first data center. We believe in transparency — publishing cost benchmarks, timeline guides, and planning frameworks that help you make informed decisions before and during the engagement.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-number">03</div>
+        <h3>Boutique Responsiveness, Enterprise Capability</h3>
+        <p>Big firms give you a proposal team, then hand you off to junior staff. We provide senior-level professionals from day one through turnover — with the speed and responsiveness that sub-5MW timelines demand.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-number">04</div>
+        <h3>AI & Edge Ready</h3>
+        <p>GPU-dense racks, liquid cooling considerations, distributed power architectures — the sub-5MW segment is evolving fast. We stay ahead of the curve so your facility is built for what's next, not just what's now.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-number">05</div>
+        <h3>Always on Your Side of the Table</h3>
+        <p>We don't design. We don't build. We don't sell equipment. Our only allegiance is to you, the owner. That independence means every recommendation is in your best interest — period.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENT SEGMENTS -->
+<section id="clients" style="background: var(--bg-elevated);">
+  <div class="section-inner">
+    <div class="section-label">Who We Serve</div>
+    <h2 class="section-title">Built for the Builders Others Overlook</h2>
+    <p class="section-subtitle">These are the clients that hyperscale-focused firms deprioritize. They're exactly who we serve best.</p>
+    <div class="segments-grid">
+      <div class="segment-card">
+        <div class="segment-icon">🏢</div>
+        <h3>Enterprise IT Teams</h3>
+        <p>Building your first on-premises data center or private facility. Need guidance through a process you haven't done before.</p>
+      </div>
+      <div class="segment-card">
+        <div class="segment-icon">🤖</div>
+        <h3>Edge AI Companies</h3>
+        <p>Deploying distributed inference infrastructure at the edge. GPU-dense, power-hungry, and on a fast timeline.</p>
+      </div>
+      <div class="segment-card">
+        <div class="segment-icon">🏗️</div>
+        <h3>RE Developers & Investors</h3>
+        <p>Diversifying into data center assets. Need mission-critical expertise layered onto your development experience.</p>
+      </div>
+      <div class="segment-card">
+        <div class="segment-icon">📡</div>
+        <h3>Regional Colo Providers</h3>
+        <p>Expanding from 1–5MW with new builds or retrofits. Need a partner who understands your scale and margins.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET CONTEXT -->
+<section class="market-section">
+  <div class="section-inner">
+    <div class="market-grid">
+      <div>
+        <div class="section-label">Market Context</div>
+        <h2 class="section-title">The Sub-5MW Opportunity Is Massive — and Underserved</h2>
+        <p class="section-subtitle" style="margin-bottom: 2rem;">Edge AI, enterprise sovereignty, and distributed computing are driving unprecedented demand for smaller, purpose-built data centers. Yet the consulting market remains fixated on hyperscale.</p>
+        <a href="#contact" class="btn btn-primary">Position Your Project for Success →</a>
+      </div>
+      <div class="market-metrics">
+        <div class="metric-bar">
+          <div class="metric-bar-header">
+            <span>Edge AI Market Size (2026)</span>
+            <strong>$143B+</strong>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width: 85%;"></div></div>
+        </div>
+        <div class="metric-bar">
+          <div class="metric-bar-header">
+            <span>AI-Ready DC Cost / MW</span>
+            <strong>$15–20M</strong>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width: 72%;"></div></div>
+        </div>
+        <div class="metric-bar">
+          <div class="metric-bar-header">
+            <span>Competitors Targeting Sub-5MW</span>
+            <strong>0 firms</strong>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width: 3%;"></div></div>
+        </div>
+        <div class="metric-bar">
+          <div class="metric-bar-header">
+            <span>Sub-5MW Content Available Online</span>
+            <strong>Near Zero</strong>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width: 5%;"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-inner">
+    <div class="section-label">Our Process</div>
+    <h2 class="section-title">From First Call to Facility Turnover</h2>
+    <p class="section-subtitle">A transparent, milestone-driven process designed specifically for the pace and precision that sub-5MW data centers require.</p>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-number">1</div>
+        <h4>Discovery</h4>
+        <p>Understand your requirements, constraints, timeline, and budget parameters.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-number">2</div>
+        <h4>Planning</h4>
+        <p>Site evaluation, programming, team assembly, and budget development.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-number">3</div>
+        <h4>Design</h4>
+        <p>Manage architects and engineers through SD, DD, and CD phases.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-number">4</div>
+        <h4>Construction</h4>
+        <p>On-site oversight, quality control, budget tracking, schedule management.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-number">5</div>
+        <h4>Turnover</h4>
+        <p>Commissioning, integrated testing, documentation, and operations readiness.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="contact" class="cta-section">
+  <div class="section-inner">
+    <div class="cta-box">
+      <h2>Ready to Build With a True Specialist?</h2>
+      <p>Whether you're planning your first sub-5MW facility or expanding an existing footprint, we'd welcome the chance to show you what focused Owner's Representation looks like. No pressure, no pitch — just a conversation about your project.</p>
+      <div class="cta-actions">
+        <a href="mailto:info@nextgenmissioncritical.com" class="btn btn-primary">Schedule a Consultation →</a>
+        <a href="#services" class="btn btn-secondary">Explore Our Services</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <p>&copy; 2026 NextGen Mission Critical. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#services">Services</a>
+      <a href="#clients">Who We Serve</a>
+      <a href="#process">Process</a>
+      <a href="mailto:info@nextgenmissioncritical.com">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Tab switching
+function switchTab(tabId) {
+  document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('tab-' + tabId).classList.add('active');
+}
+
+// Nav scroll effect
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Animate bars on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.bar-fill').forEach(bar => {
+        const width = bar.style.width;
+        bar.style.width = '0%';
+        setTimeout(() => { bar.style.width = width; }, 100);
+      });
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.market-metrics').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

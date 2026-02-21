@@ -1,0 +1,22 @@
+{
+  "name": "aps-design-automation-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for Autodesk Platform Services Design Automation API — submit, poll, download WorkItems",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": { "aps-design-automation-mcp": "dist/index.js" },
+  "scripts": {
+    "build": "tsc",
+    "prepare": "npm run build",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.26.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  },
+  "engines": { "node": ">=18" }
+}

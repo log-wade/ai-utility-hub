@@ -1,0 +1,29 @@
+{
+  "id": "RackLayoutActivity",
+  "engine": "Autodesk.AutoCAD+2024",
+  "commandLine": ["$(engine.path)\\accoreconsole.exe /i \"$(args[input].path)\" /al \"$(appbundles[RackLayoutPlugin].path)\" /s $(settings[script].path)"],
+  "parameters": {
+    "input": {
+      "description": "Input DWG",
+      "localName": "input.dwg",
+      "ondemand": false,
+      "required": true,
+      "verb": "get",
+      "zip": false
+    },
+    "output": {
+      "description": "Output DWG",
+      "localName": "output.dwg",
+      "ondemand": false,
+      "required": true,
+      "verb": "put",
+      "zip": false
+    }
+  },
+  "appbundles": ["YOUR_NICKNAME.RackLayoutPlugin+dev"],
+  "settings": {
+    "script": {
+      "value": "CreateRackLayout\n"
+    }
+  }
+}
