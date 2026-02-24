@@ -1,0 +1,15 @@
+{
+  "name": "client-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NextGen Mission Critical — Client Portal for Sub-5MW Data Center Projects",
+  "scripts": {
+    "dev": "npx serve public -l 3001 --no-clipboard",
+    "build": "mkdir -p dist && cp -r public/* dist/",
+    "start": "npx serve dist -l 3001 --no-clipboard",
+    "clean": "rm -rf dist"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
