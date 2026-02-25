@@ -45,6 +45,13 @@ const services = [
       "Cx plan development, factory witness testing, integrated systems testing, failure scenario validation.",
     phases: ["Cx Planning", "Component Testing", "Integrated Testing", "Failure Scenarios", "Turnover"],
   },
+  {
+    slug: "ai-tools",
+    title: "AI Engineering Tools",
+    description:
+      "8 MCP-powered calculation tools for cooling, power, tier classification, commissioning, GPU cooling, and UPS sizing — plug into any AI client.",
+    phases: ["Cooling", "Power", "Tier", "Commissioning", "GPU Cooling", "UPS Sizing"],
+  },
 ];
 
 export default function ServicesPage() {
