@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@nextgen/database";
+import { notifyNewLead } from "@/lib/notify";
 
 export async function POST(request: Request) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -32,9 +33,13 @@ export async function POST(request: Request) {
   if (!email) {
     return NextResponse.json({ error: "Email is required" }, { status: 400 });
   }
+
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailRegex.test(email)) {
-    return NextResponse.json({ error: "Please enter a valid email address" }, { status: 400 });
+    return NextResponse.json(
+      { error: "Please enter a valid email address" },
+      { status: 400 }
+    );
   }
 
   const MAX = { name: 255, email: 255, company: 255, phone: 50, message: 2000 };
@@ -42,6 +47,7 @@ export async function POST(request: Request) {
   const company = (body.company?.trim() ?? "").slice(0, MAX.company) || null;
   const phone = (body.phone?.trim() ?? "").slice(0, MAX.phone) || null;
   const message = (body.message?.trim() ?? "").slice(0, MAX.message) || null;
+  const timeline = (body.timeline?.trim() ?? "").slice(0, 100) || null;
 
   const supabase = createClient(url, anonKey);
 
@@ -52,7 +58,7 @@ export async function POST(request: Request) {
     company,
     phone,
     project_size: body.projectSize || null,
-    timeline: (body.timeline?.trim() ?? "").slice(0, 100) || null,
+    timeline,
     message,
   });
 
@@ -63,6 +69,18 @@ export async function POST(request: Request) {
       { status: 500 }
     );
   }
+
+  // Fire-and-forget email notification (never blocks the response)
+  notifyNewLead({
+    source: "contact_form",
+    email,
+    name,
+    company,
+    phone,
+    projectSize: body.projectSize || null,
+    timeline,
+    message,
+  }).catch(() => {});
 
   return NextResponse.json({ ok: true });
 }
