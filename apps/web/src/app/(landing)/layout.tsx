@@ -4,23 +4,23 @@ const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://nextgenmissioncritical.com";
 
 export const metadata: Metadata = {
-  title: "NextGen Mission Critical — Coming Soon",
+  title: "NextGen Mission Critical — Owner's Rep for Sub-5MW Data Centers",
   description:
-    "Owner's Representative for sub-5MW data centers. Independent, owner-aligned oversight from site selection through commissioning. Coming soon.",
+    "Independent, owner-aligned oversight from site selection through commissioning for edge, AI inference, and enterprise data centers under 5MW.",
   openGraph: {
     type: "website",
     url: siteUrl,
     siteName: "NextGen Mission Critical",
-    title: "NextGen Mission Critical — Coming Soon",
+    title: "NextGen Mission Critical — Owner's Rep for Sub-5MW Data Centers",
     description:
-      "Owner's Representative for sub-5MW data centers. Full lifecycle oversight for edge, AI inference, and enterprise builds.",
+      "Independent, owner-aligned oversight from site selection through commissioning. We're on your side of the table.",
     images: [{ url: "/og-image.png", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "NextGen Mission Critical — Coming Soon",
+    title: "NextGen Mission Critical — Owner's Rep for Sub-5MW Data Centers",
     description:
-      "Owner's Representative for sub-5MW data centers. Full lifecycle oversight for edge, AI inference, and enterprise builds.",
+      "Independent, owner-aligned oversight from site selection through commissioning. We're on your side of the table.",
     images: ["/og-image.png"],
   },
 };
