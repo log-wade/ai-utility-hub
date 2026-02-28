@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@nextgen/database";
+import { notifyNewLead } from "@/lib/notify";
 
 /** Payload from ElevenLabs widget or any AI conversation capture. */
 interface AiLeadPayload {
@@ -30,7 +31,6 @@ export async function POST(request: Request) {
   }
 
   let body: AiLeadPayload;
-
   try {
     body = await request.json();
   } catch {
@@ -41,32 +41,44 @@ export async function POST(request: Request) {
   if (!email) {
     return NextResponse.json({ error: "Email is required" }, { status: 400 });
   }
+
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailRegex.test(email)) {
-    return NextResponse.json({ error: "Please enter a valid email address" }, { status: 400 });
+    return NextResponse.json(
+      { error: "Please enter a valid email address" },
+      { status: 400 }
+    );
   }
 
   const MAX = { name: 255, email: 255, company: 255, phone: 50, message: 2000 };
   const sanitize = (v: unknown, len: number) =>
     (typeof v === "string" ? v.trim().slice(0, len) : "") || null;
 
+  const name = sanitize(body.name, MAX.name);
+  const company = sanitize(body.company, MAX.company);
+  const phone = sanitize(body.phone, MAX.phone);
+  const projectSize = sanitize(body.project_size, 100);
+  const timeline = sanitize(body.timeline, 100);
+  const message = sanitize(body.message, MAX.message);
+  const qualificationScore =
+    typeof body.qualification_score === "number"
+      ? Math.min(100, Math.max(0, body.qualification_score))
+      : null;
+
   const supabase = createClient(url, anonKey);
 
   const { error } = await supabase.from("leads").insert({
     source: "ai_conversation",
     email: email.slice(0, MAX.email),
-    name: sanitize(body.name, MAX.name),
-    company: sanitize(body.company, MAX.company),
-    phone: sanitize(body.phone, MAX.phone),
-    project_size: sanitize(body.project_size, 100),
-    timeline: sanitize(body.timeline, 100),
+    name,
+    company,
+    phone,
+    project_size: projectSize,
+    timeline,
     location: sanitize(body.location, 255),
     budget_range: sanitize(body.budget_range, 100),
-    message: sanitize(body.message, MAX.message),
-    qualification_score:
-      typeof body.qualification_score === "number"
-        ? Math.min(100, Math.max(0, body.qualification_score))
-        : null,
+    message,
+    qualification_score: qualificationScore,
     transcript: body.transcript != null ? body.transcript : null,
     metadata:
       body.metadata != null
@@ -88,6 +100,20 @@ export async function POST(request: Request) {
       { status: 500 }
     );
   }
+
+  // Fire-and-forget email notification (never blocks the response)
+  notifyNewLead({
+    source: "ai_conversation",
+    email,
+    name,
+    company,
+    phone,
+    projectSize,
+    timeline,
+    message,
+    qualificationScore,
+    routingOutcome: body.routing_outcome || null,
+  }).catch(() => {});
 
   return NextResponse.json({ ok: true });
 }
