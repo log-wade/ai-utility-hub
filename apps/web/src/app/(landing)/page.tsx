@@ -57,6 +57,12 @@ export default function LandingPage() {
               Services
             </Link>
             <Link
+              href="/services/ai-tools"
+              className="transition-colors hover:text-foreground-primary"
+            >
+              AI Tools
+            </Link>
+            <Link
               href="/about"
               className="transition-colors hover:text-foreground-primary"
             >
@@ -384,6 +390,12 @@ export default function LandingPage() {
               className="transition-colors hover:text-foreground-secondary"
             >
               Services
+            </Link>
+            <Link
+              href="/services/ai-tools"
+              className="transition-colors hover:text-foreground-secondary"
+            >
+              AI Tools
             </Link>
             <Link
               href="/about"
