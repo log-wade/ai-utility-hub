@@ -1,130 +1,13 @@
 import { Card } from "@nextgen/ui/card";
 import { Button } from "@nextgen/ui/button";
 import Link from "next/link";
+import { DesignBuildRoadmap } from "@/components/design-build-roadmap";
 
 export const metadata = {
   title: "Partner With Us | NextGen Mission Critical",
   description:
     "See how NextGen coordinates architects, engineers, contractors, vendors, and commissioning agents as your Owner's Representative across every phase of the data center design-build process.",
 };
-
-const phases = [
-  {
-    number: 1,
-    title: "Site Selection & Due Diligence",
-    ownerRepRole:
-      "We lead power-first site evaluation, develop requirements documentation, and prequalify the project team — ensuring every decision is grounded in data before a single dollar is committed.",
-    partners: [
-      {
-        type: "Design Consultants",
-        label: "Architects & Engineers",
-        role: "Early programming input, feasibility assessments, and preliminary system concepts to inform site requirements and budget assumptions.",
-      },
-      {
-        type: "Equipment Vendors",
-        label: "Equipment Vendors",
-        role: "Lead time intelligence, equipment availability, and preliminary pricing to validate budget assumptions and schedule feasibility.",
-      },
-    ],
-  },
-  {
-    number: 2,
-    title: "Design",
-    ownerRepRole:
-      "We manage design review at every milestone — Schematic Design, Design Development, and Construction Documents — ensuring specifications meet your operational requirements, not just code minimums.",
-    partners: [
-      {
-        type: "Design Consultants",
-        label: "Architects & Engineers",
-        role: "Primary design delivery across architecture, structural, electrical, mechanical, plumbing, and fire protection. Responsible for drawings, specifications, and permitting support.",
-      },
-      {
-        type: "Equipment Vendors",
-        label: "Equipment Vendors",
-        role: "Specification validation, equipment submittals, and performance data to confirm design assumptions match available products.",
-      },
-      {
-        type: "Commissioning Agents",
-        label: "Third-Party Cx Agents",
-        role: "Commissioning planning begins during design. The Cx agent defines verification criteria, identifies testability requirements, and reviews designs for commissioning readiness.",
-      },
-    ],
-  },
-  {
-    number: 3,
-    title: "Preconstruction & Procurement",
-    ownerRepRole:
-      "We level bids, prequalify contractors, establish the budget baseline, and develop the procurement strategy — so you select partners based on capability and value, not just price.",
-    partners: [
-      {
-        type: "Contractors",
-        label: "General Contractors",
-        role: "GC selection, subcontractor prequalification, preconstruction pricing, and constructability input. We evaluate bonding capacity, safety records, and mission-critical experience.",
-      },
-      {
-        type: "Equipment Vendors",
-        label: "Equipment Vendors",
-        role: "Procurement strategy development, vendor negotiations, and delivery scheduling aligned with the construction timeline.",
-      },
-      {
-        type: "Design Consultants",
-        label: "Architects & Engineers",
-        role: "Bid support, scope clarifications, and addenda during the procurement process to ensure accurate contractor pricing.",
-      },
-    ],
-  },
-  {
-    number: 4,
-    title: "Construction",
-    ownerRepRole:
-      "We maintain daily site presence, manage quality assurance, review RFIs and submittals, evaluate change orders, and oversee the schedule — representing your interests on the ground.",
-    partners: [
-      {
-        type: "Contractors",
-        label: "General Contractors",
-        role: "Primary construction execution, subcontractor management, site logistics, and safety program implementation.",
-      },
-      {
-        type: "Design Consultants",
-        label: "Architects & Engineers",
-        role: "RFI responses, field change documentation, site observations, and design intent clarification during construction.",
-      },
-      {
-        type: "Equipment Vendors",
-        label: "Equipment Vendors",
-        role: "Equipment delivery coordination, installation support, factory startup assistance, and warranty documentation.",
-      },
-    ],
-  },
-  {
-    number: 5,
-    title: "Commissioning & Turnover",
-    ownerRepRole:
-      "We oversee the entire commissioning process — from individual component testing through integrated systems testing and failure scenario validation — ensuring your facility performs as designed before Day One.",
-    partners: [
-      {
-        type: "Commissioning Agents",
-        label: "Third-Party Cx Agents",
-        role: "Primary testing execution, script development, integrated systems testing (IST), and failure scenario validation across all building systems.",
-      },
-      {
-        type: "Contractors",
-        label: "General Contractors",
-        role: "Commissioning support labor, punchlist resolution, system startup coordination, and closeout documentation.",
-      },
-      {
-        type: "Equipment Vendors",
-        label: "Equipment Vendors",
-        role: "Factory witness testing, startup support, performance verification, and warranty activation.",
-      },
-      {
-        type: "Design Consultants",
-        label: "Architects & Engineers",
-        role: "Design intent verification, as-built documentation review, and confirmation that installed systems match approved specifications.",
-      },
-    ],
-  },
-];
 
 const partnerTypes = [
   {
@@ -220,50 +103,7 @@ export default function PartnersPage() {
       </section>
 
       {/* Design-Build Roadmap */}
-      <section className="border-b border-[rgba(255,255,255,0.08)] bg-background-elevated px-4 py-16 sm:px-6 sm:py-20">
-        <div className="mx-auto max-w-6xl">
-          <h2 className="mb-4 text-center text-2xl font-semibold">
-            The Design-Build Roadmap
-          </h2>
-          <p className="mx-auto mb-12 max-w-3xl text-center text-foreground-secondary">
-            Every data center follows a lifecycle from site selection through commissioning.
-            Here&apos;s how we coordinate with each partner at every phase — and what our
-            role as your Owner&apos;s Rep looks like on the ground.
-          </p>
-
-          <div className="space-y-12">
-            {phases.map((phase) => (
-              <div key={phase.number}>
-                {/* Phase header */}
-                <div className="mb-6 flex items-start gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-primary/10 text-sm font-bold text-brand-primary">
-                    {phase.number}
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-semibold">{phase.title}</h3>
-                    <p className="mt-1 text-foreground-secondary">
-                      <span className="font-medium text-brand-accent">Owner&apos;s Rep:</span>{" "}
-                      {phase.ownerRepRole}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Partner cards for this phase */}
-                <div className="ml-0 grid gap-4 sm:ml-14 sm:grid-cols-2 lg:grid-cols-3">
-                  {phase.partners.map((partner) => (
-                    <Card key={partner.type} className="p-5">
-                      <p className="mb-1 text-sm font-semibold text-brand-primary">
-                        {partner.label}
-                      </p>
-                      <p className="text-sm text-foreground-secondary">{partner.role}</p>
-                    </Card>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <DesignBuildRoadmap />
 
       {/* Partner Types */}
       <section className="border-b border-[rgba(255,255,255,0.08)] px-4 py-16 sm:px-6 sm:py-20">
