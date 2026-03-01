@@ -18,6 +18,7 @@ const defaultLinks: NavLink[] = [
   { href: "/services/ai-tools", label: "AI Tools" },
   { href: "/about", label: "About" },
   { href: "/resources", label: "Resources" },
+  { href: "/partners", label: "Partners" },
   { href: "/contact", label: "Contact" },
 ];
 
