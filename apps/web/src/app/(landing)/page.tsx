@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Card } from "@nextgen/ui/card";
 import { Button } from "@nextgen/ui/button";
 import { buttonVariants } from "@nextgen/ui/button";
+import { Navigation } from "@nextgen/ui/navigation";
 
 export default function LandingPage() {
   const [email, setEmail] = useState("");
@@ -34,55 +35,11 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen bg-background-primary text-foreground-primary">
-      {/* Header with navigation */}
-      <header className="border-b border-[rgba(255,255,255,0.08)] px-4 py-4 sm:px-6">
-        <div className="mx-auto flex max-w-7xl items-center justify-between">
-          <a
-            href="/"
-            className="flex items-center gap-2 text-base font-bold tracking-tight text-foreground-primary"
-          >
-            <img
-              src="/logo-icon.png"
-              alt="NextGen Mission Critical"
-              className="h-8 w-8 shrink-0 sm:h-9 sm:w-9"
-            />
-            NextGen{" "}
-            <span className="text-brand-primary">Mission Critical</span>
-          </a>
-          <nav className="hidden items-center gap-6 text-sm text-foreground-secondary sm:flex">
-            <Link
-              href="/services"
-              className="transition-colors hover:text-foreground-primary"
-            >
-              Services
-            </Link>
-            <Link
-              href="/services/ai-tools"
-              className="transition-colors hover:text-foreground-primary"
-            >
-              AI Tools
-            </Link>
-            <Link
-              href="/about"
-              className="transition-colors hover:text-foreground-primary"
-            >
-              About
-            </Link>
-            <Link
-              href="/resources"
-              className="transition-colors hover:text-foreground-primary"
-            >
-              Resources
-            </Link>
-            <Link
-              href="/contact"
-              className="transition-colors hover:text-foreground-primary"
-            >
-              Contact
-            </Link>
-          </nav>
-        </div>
-      </header>
+      {/* Shared Navigation with mobile hamburger menu */}
+      <Navigation />
+
+      {/* Spacer for fixed nav */}
+      <div className="pt-14 sm:pt-[72px]" />
 
       <main>
         {/* Hero */}
