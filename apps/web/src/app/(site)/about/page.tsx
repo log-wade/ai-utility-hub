@@ -52,7 +52,7 @@ export default function AboutPage() {
               </p>
               <p className="mt-3 text-sm text-foreground-muted">
                 <a
-                  href="https://www.linkedin.com/in/loganbryant"
+                  href="https://www.linkedin.com/in/logan-wade-bryant"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-brand-primary hover:underline"
