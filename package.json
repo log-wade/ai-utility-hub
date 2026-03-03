@@ -26,6 +26,7 @@
     "aps:mcp:build": "cd mcp-servers/aps-design-automation && npm install && npm run build"
   },
   "devDependencies": {
+    "@playwright/test": "^1.58.2",
     "prettier": "^3.2.5",
     "turbo": "^2.3.0"
   },
