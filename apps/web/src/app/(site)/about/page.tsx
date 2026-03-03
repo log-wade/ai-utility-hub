@@ -1,5 +1,6 @@
 import { Card } from "@nextgen/ui/card";
 import { Button } from "@nextgen/ui/button";
+import Image from "next/image";
 import Link from "next/link";
 
 export const metadata = {
@@ -39,9 +40,13 @@ export default function AboutPage() {
             Built for Sub-5MW. Only.
           </h1>
           <div className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-start">
-            <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full bg-brand-primary/20 text-3xl font-bold text-brand-primary">
-              LB
-            </div>
+            <Image
+              src="/logan-bryant.jpg"
+              alt="Logan Bryant, Founder"
+              width={96}
+              height={96}
+              className="h-24 w-24 shrink-0 rounded-full object-cover"
+            />
             <div>
               <h2 className="mb-2 text-xl font-semibold">Logan Bryant, Founder</h2>
               <p className="text-foreground-secondary">
@@ -52,7 +57,7 @@ export default function AboutPage() {
               </p>
               <p className="mt-3 text-sm text-foreground-muted">
                 <a
-                  href="https://www.linkedin.com/in/loganbryant"
+                  href="https://www.linkedin.com/in/logan-wade-bryant"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-brand-primary hover:underline"
