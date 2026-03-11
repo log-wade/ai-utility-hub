@@ -40,7 +40,7 @@ export function Navigation({ links = defaultLinks, className }: NavigationProps)
   return (
     <nav
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 border-b border-[rgba(255,255,255,0.08)] backdrop-blur-xl transition-colors",
+        "fixed top-0 left-0 right-0 z-50 border-b border-border backdrop-blur-xl transition-colors",
         scrolled ? "bg-background-primary/95" : "bg-background-primary/85",
         className
       )}
@@ -99,7 +99,7 @@ export function Navigation({ links = defaultLinks, className }: NavigationProps)
             aria-hidden
             onClick={() => setMobileOpen(false)}
           />
-          <div className="relative flex flex-col gap-1 border-t border-[rgba(255,255,255,0.08)] bg-background-elevated p-4">
+          <div className="relative flex flex-col gap-1 border-t border-border bg-background-elevated p-4">
             {links.map((link) => (
               <a
                 key={link.href}
@@ -112,7 +112,7 @@ export function Navigation({ links = defaultLinks, className }: NavigationProps)
             ))}
             <a
               href="/contact"
-              className="mt-2 rounded-lg bg-brand-primary px-4 py-3 text-center font-semibold text-background-primary"
+              className="mt-2 rounded-lg border border-foreground-primary bg-foreground-primary px-4 py-3 text-center font-semibold text-background-primary"
               onClick={() => setMobileOpen(false)}
             >
               Get in Touch

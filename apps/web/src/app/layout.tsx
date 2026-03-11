@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "NextGen Mission Critical — Owner's Rep for Sub-5MW Data Centers",
   description:
-    "NextGen Mission Critical provides Owner's Representative services for sub-5MW data centers. Full lifecycle oversight for edge, AI inference, and enterprise builds. We're on your side of the table.",
+    "NextGen Mission Critical is the Owner's Representative for data centers under 5MW. Full-lifecycle project precision from site selection through commissioning. Every Megawatt Matters.",
   keywords: [
     "Owner's Representative",
     "sub-5MW data center",
@@ -33,14 +33,14 @@ export const metadata: Metadata = {
     siteName: "NextGen Mission Critical",
     title: "NextGen Mission Critical — Owner's Rep for Sub-5MW Data Centers",
     description:
-      "NextGen Mission Critical provides Owner's Representative services for sub-5MW data centers. Full lifecycle oversight for edge, AI inference, and enterprise builds. We're on your side of the table.",
+      "NextGen Mission Critical is the Owner's Representative for data centers under 5MW. Full-lifecycle project precision from site selection through commissioning. Every Megawatt Matters.",
     images: [{ url: "/og-image.png", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "NextGen Mission Critical — Owner's Rep for Sub-5MW Data Centers",
     description:
-      "NextGen Mission Critical provides Owner's Representative services for sub-5MW data centers. Full lifecycle oversight for edge, AI inference, and enterprise builds. We're on your side of the table.",
+      "NextGen Mission Critical is the Owner's Representative for data centers under 5MW. Full-lifecycle project precision from site selection through commissioning. Every Megawatt Matters.",
     images: ["/og-image.png"],
   },
 };

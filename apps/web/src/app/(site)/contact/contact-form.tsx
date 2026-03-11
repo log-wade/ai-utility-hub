@@ -125,7 +125,7 @@ export function ContactForm() {
           <select
             id="projectSize"
             name="projectSize"
-            className="flex h-10 w-full rounded-lg border border-[rgba(255,255,255,0.08)] bg-background-surface px-3 py-2 text-sm text-foreground-primary focus:outline-none focus:ring-2 focus:ring-brand-primary"
+            className="flex h-10 w-full rounded-lg border border-border bg-background-surface px-3 py-2 text-sm text-foreground-primary focus:outline-none focus:ring-2 focus:ring-brand-primary"
           >
             <option value="">Select...</option>
             <option value="<1MW">&lt;1 MW</option>
@@ -150,7 +150,7 @@ export function ContactForm() {
           id="message"
           name="message"
           rows={4}
-          className="flex w-full rounded-lg border border-[rgba(255,255,255,0.08)] bg-background-surface px-3 py-2 text-sm text-foreground-primary placeholder:text-foreground-muted focus:outline-none focus:ring-2 focus:ring-brand-primary"
+          className="flex w-full rounded-lg border border-border bg-background-surface px-3 py-2 text-sm text-foreground-primary placeholder:text-foreground-muted focus:outline-none focus:ring-2 focus:ring-brand-primary"
           placeholder="Tell us about your project..."
         />
       </div>

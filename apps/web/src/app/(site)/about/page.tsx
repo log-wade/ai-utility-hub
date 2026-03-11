@@ -31,7 +31,7 @@ const values = [
 export default function AboutPage() {
   return (
     <main className="min-h-screen">
-      <section className="border-b border-[rgba(255,255,255,0.08)] px-4 py-16 sm:px-6 sm:py-20">
+      <section className="border-b border-border px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-4xl">
           <p className="mb-4 text-xs font-bold uppercase tracking-widest text-brand-primary">
             About Us
@@ -77,7 +77,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="border-b border-[rgba(255,255,255,0.08)] bg-background-elevated px-4 py-16 sm:px-6 sm:py-20">
+      <section className="border-b border-border bg-background-elevated px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <h2 className="mb-12 text-center text-2xl font-semibold">Our values</h2>
           <div className="grid gap-6 md:grid-cols-2">
@@ -91,7 +91,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="border-b border-[rgba(255,255,255,0.08)] px-4 py-16 sm:px-6 sm:py-20">
+      <section className="border-b border-border px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-4xl">
           <h2 className="mb-8 text-2xl font-semibold">Mission</h2>
           <p className="text-lg text-foreground-secondary leading-relaxed">

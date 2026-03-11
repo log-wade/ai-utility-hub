@@ -275,38 +275,21 @@ export function DesignBuildRoadmap() {
   const phase = PHASES.find((p) => p.number === activePhase)!;
 
   return (
-    <section className="border-b border-[rgba(255,255,255,0.08)] bg-[#0D1B2A] px-4 py-16 sm:px-6 sm:py-20">
+    <section className="border-b border-border bg-background-elevated px-4 py-16 sm:px-6 sm:py-20">
       <style>{`
-        @keyframes cyanPulse {
-          0%, 100% { box-shadow: 0 0 10px rgba(0,180,216,0.35), 0 0 20px rgba(0,180,216,0.15); }
-          50% { box-shadow: 0 0 18px rgba(0,180,216,0.55), 0 0 36px rgba(0,180,216,0.25); }
-        }
-        .roadmap-pulse { animation: cyanPulse 2.5s ease-in-out infinite; }
-
         @keyframes fadeSlideIn {
           from { opacity: 0; transform: translateY(12px); }
           to { opacity: 1; transform: translateY(0); }
         }
         .roadmap-fade-in { animation: fadeSlideIn 0.4s ease-out forwards; }
-
-        .roadmap-connector::before {
-          content: '';
-          position: absolute;
-          top: 0;
-          left: 50%;
-          transform: translateX(-50%);
-          width: 1px;
-          height: 32px;
-          background: linear-gradient(to bottom, rgba(0,180,216,0.4), rgba(0,180,216,0.1));
-        }
       `}</style>
 
       <div className="mx-auto max-w-6xl">
         {/* Header */}
-        <h2 className="mb-3 text-center text-2xl font-bold text-white sm:text-3xl">
+        <h2 className="mb-3 text-center text-2xl font-bold text-foreground-primary sm:text-3xl">
           The Design-Build Roadmap
         </h2>
-        <p className="mx-auto mb-12 max-w-3xl text-center text-sm text-[rgba(255,255,255,0.6)] sm:text-base">
+        <p className="mx-auto mb-12 max-w-3xl text-center text-sm text-foreground-caption sm:text-base">
           Every data center follows a lifecycle from site selection through
           commissioning. Here&apos;s how we coordinate with each partner at
           every phase.
@@ -316,10 +299,10 @@ export function DesignBuildRoadmap() {
         {/* Desktop: horizontal */}
         <div className="relative mb-12 hidden sm:block">
           {/* Connecting line */}
-          <div className="absolute left-[10%] right-[10%] top-5 h-[2px] bg-[rgba(0,180,216,0.15)]" />
+          <div className="absolute left-[10%] right-[10%] top-5 h-[2px] bg-background-hover" />
           {/* Progress fill */}
           <div
-            className="absolute top-5 h-[2px] bg-[#00B4D8] transition-all duration-500 ease-in-out"
+            className="absolute top-5 h-[2px] bg-brand-primary transition-all duration-500 ease-in-out"
             style={{
               left: "10%",
               width: `${((activePhase - 1) / 4) * 80}%`,
@@ -339,10 +322,10 @@ export function DesignBuildRoadmap() {
                     className={[
                       "relative z-10 flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold transition-all duration-300",
                       isActive
-                        ? "roadmap-pulse bg-[#00B4D8] text-white"
+                        ? "bg-foreground-primary text-background-primary"
                         : isPast
-                          ? "bg-[#00B4D8]/20 text-[#00B4D8] border-2 border-[#00B4D8]/50"
-                          : "border-2 border-[rgba(0,180,216,0.25)] bg-[#1E2D3D] text-[rgba(255,255,255,0.5)] group-hover:border-[rgba(0,180,216,0.5)] group-hover:text-white",
+                          ? "bg-background-surface text-brand-primary border-2 border-brand-primary"
+                          : "border-2 border-border bg-background-surface text-foreground-muted group-hover:border-foreground-muted group-hover:text-foreground-primary",
                     ].join(" ")}
                   >
                     {p.number}
@@ -351,8 +334,8 @@ export function DesignBuildRoadmap() {
                     className={[
                       "max-w-[100px] text-center text-xs font-medium transition-colors duration-300",
                       isActive
-                        ? "text-[#00B4D8]"
-                        : "text-[rgba(255,255,255,0.4)] group-hover:text-[rgba(255,255,255,0.7)]",
+                        ? "text-foreground-primary"
+                        : "text-foreground-muted group-hover:text-foreground-secondary",
                     ].join(" ")}
                   >
                     {p.shortTitle}
@@ -366,7 +349,7 @@ export function DesignBuildRoadmap() {
         {/* Mobile: vertical */}
         <div className="relative mb-10 sm:hidden">
           {/* Vertical line */}
-          <div className="absolute bottom-0 left-5 top-0 w-[2px] bg-[rgba(0,180,216,0.15)]" />
+          <div className="absolute bottom-0 left-5 top-0 w-[2px] bg-background-hover" />
           <div className="flex flex-col gap-1">
             {PHASES.map((p) => {
               const isActive = p.number === activePhase;
@@ -381,10 +364,10 @@ export function DesignBuildRoadmap() {
                     className={[
                       "relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-bold transition-all duration-300",
                       isActive
-                        ? "roadmap-pulse bg-[#00B4D8] text-white"
+                        ? "bg-foreground-primary text-background-primary"
                         : isPast
-                          ? "bg-[#00B4D8]/20 text-[#00B4D8] border-2 border-[#00B4D8]/50"
-                          : "border-2 border-[rgba(0,180,216,0.25)] bg-[#1E2D3D] text-[rgba(255,255,255,0.5)] group-hover:border-[rgba(0,180,216,0.5)] group-hover:text-white",
+                          ? "bg-background-surface text-brand-primary border-2 border-brand-primary"
+                          : "border-2 border-border bg-background-surface text-foreground-muted group-hover:border-foreground-muted group-hover:text-foreground-primary",
                     ].join(" ")}
                   >
                     {p.number}
@@ -393,8 +376,8 @@ export function DesignBuildRoadmap() {
                     className={[
                       "text-left text-sm font-medium transition-colors duration-300",
                       isActive
-                        ? "text-[#00B4D8]"
-                        : "text-[rgba(255,255,255,0.4)] group-hover:text-[rgba(255,255,255,0.7)]",
+                        ? "text-foreground-primary"
+                        : "text-foreground-muted group-hover:text-foreground-secondary",
                     ].join(" ")}
                   >
                     {p.title}
@@ -416,27 +399,26 @@ export function DesignBuildRoadmap() {
         >
           {/* Phase Title */}
           <div className="mb-6 text-center">
-            <span className="inline-block rounded-full bg-[#00B4D8]/10 px-4 py-1 text-xs font-bold uppercase tracking-widest text-[#00B4D8]">
+            <span className="inline-block rounded-full bg-background-surface px-4 py-1 text-xs font-bold uppercase tracking-widest text-brand-primary">
               Phase {phase.number}
             </span>
-            <h3 className="mt-3 text-xl font-bold text-white sm:text-2xl">
+            <h3 className="mt-3 text-xl font-bold text-foreground-primary sm:text-2xl">
               {phase.title}
             </h3>
           </div>
 
           {/* Owner's Rep Anchor Card */}
           <div className="mx-auto mb-2 max-w-2xl">
-            <div className="relative rounded-xl border border-[rgba(0,180,216,0.3)] bg-[#0D1B2A] p-5 shadow-[0_0_30px_rgba(0,180,216,0.08)] sm:p-6">
-              <div className="absolute -top-px left-0 right-0 h-[2px] rounded-t-xl bg-gradient-to-r from-transparent via-[#00B4D8] to-transparent" />
+            <div className="rounded-xl border border-border bg-background-primary p-5 sm:p-6">
               <div className="flex items-start gap-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#00B4D8]/10">
-                  <ShieldIcon className="h-5 w-5 text-[#00B4D8]" />
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-background-surface">
+                  <ShieldIcon className="h-5 w-5 text-brand-primary" />
                 </div>
                 <div>
-                  <p className="mb-1 text-xs font-bold uppercase tracking-widest text-[#00B4D8]">
+                  <p className="mb-1 text-xs font-bold uppercase tracking-widest text-brand-primary">
                     Owner&apos;s Representative
                   </p>
-                  <p className="text-sm leading-relaxed text-[rgba(255,255,255,0.75)]">
+                  <p className="text-sm leading-relaxed text-foreground-secondary">
                     {phase.ownerRepRole}
                   </p>
                 </div>
@@ -445,7 +427,7 @@ export function DesignBuildRoadmap() {
           </div>
 
           {/* Connector */}
-          <div className="relative mx-auto h-8 w-px roadmap-connector" />
+          <div className="mx-auto h-8 w-px bg-border" />
 
           {/* Partner Cards */}
           <div
@@ -461,24 +443,24 @@ export function DesignBuildRoadmap() {
             {phase.partners.map((partner, i) => (
               <div
                 key={partner.id}
-                className="group relative rounded-xl border border-[rgba(255,255,255,0.06)] bg-[#1E2D3D] p-5 transition-all duration-300 hover:border-[rgba(0,180,216,0.25)] hover:shadow-[0_0_20px_rgba(0,180,216,0.06)]"
+                className="group relative rounded-xl border border-border bg-background-surface p-5 transition-colors duration-300 hover:border-border-hover"
                 style={{ animationDelay: `${i * 80}ms` }}
               >
                 {/* Small top connector dot */}
-                <div className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full border-2 border-[#1E2D3D] bg-[rgba(0,180,216,0.3)]" />
+                <div className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full border-2 border-background-surface bg-border" />
 
                 <div className="flex items-start gap-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[rgba(0,180,216,0.08)]">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-background-elevated">
                     <PartnerIcon
                       id={partner.id}
-                      className="h-5 w-5 text-[#00B4D8]"
+                      className="h-5 w-5 text-brand-primary"
                     />
                   </div>
                   <div>
-                    <p className="mb-1 text-sm font-semibold text-white">
+                    <p className="mb-1 text-sm font-semibold text-foreground-primary">
                       {partner.label}
                     </p>
-                    <p className="text-xs leading-relaxed text-[rgba(255,255,255,0.55)]">
+                    <p className="text-xs leading-relaxed text-foreground-muted">
                       {partner.role}
                     </p>
                   </div>
@@ -489,7 +471,7 @@ export function DesignBuildRoadmap() {
         </div>
 
         {/* Footer Note */}
-        <p className="mt-12 text-center text-xs italic text-[rgba(255,255,255,0.35)]">
+        <p className="mt-12 text-center text-xs text-foreground-muted">
           NextGen Mission Critical acts as Owner&apos;s Representative at every
           phase — coordinating every partner exclusively in your interest.
         </p>

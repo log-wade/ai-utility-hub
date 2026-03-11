@@ -13,7 +13,7 @@ const CALENDLY_URL =
 export default function ContactPage() {
   return (
     <main className="min-h-screen">
-      <section className="border-b border-[rgba(255,255,255,0.08)] px-4 py-16 sm:px-6 sm:py-20">
+      <section className="border-b border-border px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-4xl">
           <p className="mb-4 text-xs font-bold uppercase tracking-widest text-brand-primary">
             Get in Touch
@@ -27,7 +27,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="border-b border-[rgba(255,255,255,0.08)] bg-background-elevated px-4 py-16 sm:px-6 sm:py-20">
+      <section className="border-b border-border bg-background-elevated px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-2xl">
           <p className="mb-6 text-sm text-foreground-secondary">
             Not ready to talk? <strong>Ask our AI first</strong> — instant answers on site selection, design, and more. Chat available 24/7 in the corner.

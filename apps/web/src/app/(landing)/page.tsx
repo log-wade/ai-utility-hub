@@ -43,17 +43,9 @@ export default function LandingPage() {
 
       <main>
         {/* Hero */}
-        <section className="relative overflow-hidden border-b border-[rgba(255,255,255,0.08)] px-4 py-20 sm:px-6 sm:py-28 md:py-36">
-          {/* Glow */}
-          <div
-            className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2"
-            aria-hidden="true"
-          >
-            <div className="h-[600px] w-[800px] rounded-full bg-brand-primary/[0.06] blur-[120px]" />
-          </div>
-
-          <div className="relative mx-auto max-w-4xl text-center">
-            <span className="mb-6 inline-block rounded-full border border-brand-primary/30 bg-brand-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-brand-primary">
+        <section className="border-b border-border px-4 py-20 sm:px-6 sm:py-28 md:py-36">
+          <div className="mx-auto max-w-4xl text-center">
+            <span className="mb-6 inline-block rounded-full border border-border bg-background-elevated px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-foreground-muted">
               Owner&apos;s Representative
             </span>
             <h1 className="mb-6 text-4xl font-bold leading-tight tracking-tight md:text-5xl lg:text-6xl">
@@ -90,7 +82,7 @@ export default function LandingPage() {
         </section>
 
         {/* Problem / Market insight */}
-        <section className="border-b border-[rgba(255,255,255,0.08)] px-4 py-16 sm:px-6 sm:py-20">
+        <section className="border-b border-border px-4 py-16 sm:px-6 sm:py-20">
           <div className="mx-auto max-w-6xl">
             <span className="mb-4 block text-center text-xs font-semibold uppercase tracking-widest text-brand-primary">
               The Problem
@@ -131,7 +123,7 @@ export default function LandingPage() {
         </section>
 
         {/* Stats */}
-        <section className="border-b border-[rgba(255,255,255,0.08)] bg-background-elevated px-4 py-12 sm:px-6">
+        <section className="border-b border-border bg-background-elevated px-4 py-12 sm:px-6">
           <div className="mx-auto grid max-w-5xl gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {[
               { stat: "10+", label: "Years mission-critical experience" },
@@ -152,7 +144,7 @@ export default function LandingPage() {
         </section>
 
         {/* Services teaser */}
-        <section className="border-b border-[rgba(255,255,255,0.08)] bg-background-surface px-4 py-16 sm:px-6 sm:py-20">
+        <section className="border-b border-border bg-background-surface px-4 py-16 sm:px-6 sm:py-20">
           <div className="mx-auto max-w-6xl">
             <span className="mb-4 block text-center text-xs font-semibold uppercase tracking-widest text-brand-primary">
               Full-Lifecycle Services
@@ -189,7 +181,7 @@ export default function LandingPage() {
               ].map((s) => (
                 <Card
                   key={s.title}
-                  className="p-6 transition-colors hover:border-[rgba(0,194,255,0.3)]"
+                  className="p-6 transition-colors hover:border-border-hover"
                 >
                   <h3 className="mb-2 font-semibold text-brand-primary">
                     {s.title}
@@ -210,7 +202,7 @@ export default function LandingPage() {
         </section>
 
         {/* Why NextGen */}
-        <section className="border-b border-[rgba(255,255,255,0.08)] px-4 py-16 sm:px-6 sm:py-20">
+        <section className="border-b border-border px-4 py-16 sm:px-6 sm:py-20">
           <div className="mx-auto max-w-6xl">
             <h2 className="mb-12 text-center text-2xl font-semibold md:text-3xl">
               Built for Sub-5MW
@@ -236,9 +228,9 @@ export default function LandingPage() {
               ].map((item) => (
                 <Card
                   key={item.title}
-                  className="p-6 transition-colors hover:border-[rgba(0,194,255,0.3)]"
+                  className="p-6 transition-colors hover:border-border-hover"
                 >
-                  <span className="mb-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-accent/20 text-brand-accent">
+                  <span className="mb-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-background-surface text-foreground-muted">
                     &#10003;
                   </span>
                   <h3 className="mb-2 font-semibold text-brand-primary">
@@ -254,7 +246,7 @@ export default function LandingPage() {
         </section>
 
         {/* Key message */}
-        <section className="border-b border-[rgba(255,255,255,0.08)] bg-background-elevated px-4 py-16 sm:px-6 sm:py-20">
+        <section className="border-b border-border bg-background-elevated px-4 py-16 sm:px-6 sm:py-20">
           <div className="mx-auto max-w-3xl text-center">
             <p className="mb-4 text-xl font-semibold text-foreground-primary md:text-2xl">
               Power is the new real estate. Start with power, not geography.
@@ -298,7 +290,7 @@ export default function LandingPage() {
             </div>
 
             {/* Secondary email capture */}
-            <div className="mx-auto max-w-md border-t border-[rgba(255,255,255,0.08)] pt-8">
+            <div className="mx-auto max-w-md border-t border-border pt-8">
               <p className="mb-4 text-sm text-foreground-muted">
                 Not ready to talk? Leave your email and we&apos;ll reach out.
               </p>
@@ -313,15 +305,15 @@ export default function LandingPage() {
                     placeholder="you@company.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="flex-1 rounded-lg border border-[rgba(255,255,255,0.12)] bg-background-elevated px-4 py-3 text-sm text-foreground-primary placeholder:text-foreground-muted outline-none transition-colors focus:border-brand-primary focus:ring-1 focus:ring-brand-primary"
+                    className="flex-1 rounded-lg border border-border bg-background-elevated px-4 py-3 text-sm text-foreground-primary placeholder:text-foreground-muted outline-none transition-colors focus:border-brand-primary focus:ring-1 focus:ring-brand-primary"
                   />
                   <Button type="submit" size="default" disabled={loading}>
                     {loading ? "Submitting..." : "Get in Touch"}
                   </Button>
                 </form>
               ) : (
-                <div className="rounded-lg border border-brand-accent/30 bg-brand-accent/10 px-6 py-4">
-                  <p className="font-medium text-brand-accent">
+                <div className="rounded-lg border border-border bg-background-elevated px-6 py-4">
+                  <p className="font-medium text-foreground-primary">
                     We&apos;ll be in touch.
                   </p>
                   <p className="mt-1 text-sm text-foreground-secondary">
@@ -335,7 +327,7 @@ export default function LandingPage() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-[rgba(255,255,255,0.08)] px-4 py-8 sm:px-6">
+      <footer className="border-t border-border px-4 py-8 sm:px-6">
         <div className="mx-auto flex max-w-7xl flex-col items-center gap-4 sm:flex-row sm:justify-between">
           <p className="text-xs text-foreground-muted">
             &copy; {new Date().getFullYear()} NextGen Mission Critical. All

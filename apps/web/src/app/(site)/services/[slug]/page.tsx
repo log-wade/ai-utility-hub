@@ -296,7 +296,7 @@ export default async function ServicePage({
 
   return (
     <main className="min-h-screen">
-      <section className="border-b border-[rgba(255,255,255,0.08)] px-4 py-12 sm:px-6 sm:py-16">
+      <section className="border-b border-border px-4 py-12 sm:px-6 sm:py-16">
         <div className="mx-auto max-w-4xl">
           <Link
             href="/services"
@@ -311,7 +311,7 @@ export default async function ServicePage({
         </div>
       </section>
 
-      <section className="border-b border-[rgba(255,255,255,0.08)] bg-background-elevated px-4 py-12 sm:px-6 sm:py-16">
+      <section className="border-b border-border bg-background-elevated px-4 py-12 sm:px-6 sm:py-16">
         <div className="mx-auto max-w-6xl">
           <div className="grid gap-12 lg:grid-cols-2">
             <div>
@@ -322,7 +322,7 @@ export default async function ServicePage({
                     key={item}
                     className="flex items-start gap-3 text-foreground-secondary"
                   >
-                    <span className="mt-1 text-brand-accent">✓</span>
+                    <span className="mt-1 text-brand-primary">✓</span>
                     <span>{item}</span>
                   </li>
                 ))}
@@ -352,7 +352,7 @@ export default async function ServicePage({
       </section>
 
       {s.expandedContent?.process && (
-        <section className="border-b border-[rgba(255,255,255,0.08)] px-4 py-12 sm:px-6 sm:py-16">
+        <section className="border-b border-border px-4 py-12 sm:px-6 sm:py-16">
           <div className="mx-auto max-w-4xl">
             {s.expandedContent.process.map((block, i) => (
               <div key={i} className={i > 0 ? "mt-10" : ""}>
@@ -371,7 +371,7 @@ export default async function ServicePage({
       )}
 
       {s.expandedContent?.whySub5MW && s.expandedContent.whySub5MW.length > 0 && (
-        <section className="border-b border-[rgba(255,255,255,0.08)] bg-background-elevated px-4 py-12 sm:px-6 sm:py-16">
+        <section className="border-b border-border bg-background-elevated px-4 py-12 sm:px-6 sm:py-16">
           <div className="mx-auto max-w-4xl">
             <h2 className="mb-6 text-2xl font-semibold">Why This Matters for Sub-5MW Projects</h2>
             <div className="space-y-4 text-foreground-secondary">
@@ -386,7 +386,7 @@ export default async function ServicePage({
       )}
 
       {s.expandedContent?.timeline && s.expandedContent.timeline.length > 0 && (
-        <section className="border-b border-[rgba(255,255,255,0.08)] px-4 py-12 sm:px-6 sm:py-16">
+        <section className="border-b border-border px-4 py-12 sm:px-6 sm:py-16">
           <div className="mx-auto max-w-4xl">
             <h2 className="mb-6 text-2xl font-semibold">Typical Timeline</h2>
             <ul className="space-y-4">
@@ -405,14 +405,14 @@ export default async function ServicePage({
       )}
 
       {s.expandedContent?.caseExamples && s.expandedContent.caseExamples.length > 0 && (
-        <section className="border-b border-[rgba(255,255,255,0.08)] bg-background-elevated px-4 py-12 sm:px-6 sm:py-16">
+        <section className="border-b border-border bg-background-elevated px-4 py-12 sm:px-6 sm:py-16">
           <div className="mx-auto max-w-4xl">
             <h2 className="mb-6 text-2xl font-semibold">How This Plays Out</h2>
             <div className="space-y-8">
               {s.expandedContent.caseExamples.map((ex, i) => (
                 <div
                   key={i}
-                  className="rounded-lg border border-[rgba(255,255,255,0.1)] p-6"
+                  className="rounded-lg border border-border p-6"
                 >
                   <p className="mb-3 font-medium text-foreground-secondary">Scenario</p>
                   <p className="mb-4 leading-relaxed">{ex.scenario}</p>

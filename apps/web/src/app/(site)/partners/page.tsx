@@ -83,7 +83,7 @@ export default function PartnersPage() {
   return (
     <main className="min-h-screen">
       {/* Hero */}
-      <section className="border-b border-[rgba(255,255,255,0.08)] px-4 py-16 sm:px-6 sm:py-20">
+      <section className="border-b border-border px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-4xl">
           <p className="mb-4 text-xs font-bold uppercase tracking-widest text-brand-primary">
             Partner With Us
@@ -106,7 +106,7 @@ export default function PartnersPage() {
       <DesignBuildRoadmap />
 
       {/* Partner Types */}
-      <section className="border-b border-[rgba(255,255,255,0.08)] px-4 py-16 sm:px-6 sm:py-20">
+      <section className="border-b border-border px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <h2 className="mb-4 text-center text-2xl font-semibold">
             Who We Work With
@@ -127,7 +127,7 @@ export default function PartnersPage() {
                 <ul className="space-y-1">
                   {pt.qualifications.map((q) => (
                     <li key={q} className="flex items-start gap-2 text-sm text-foreground-secondary">
-                      <span className="mt-0.5 text-brand-accent">✓</span>
+                      <span className="mt-0.5 text-brand-primary">✓</span>
                       <span>{q}</span>
                     </li>
                   ))}
@@ -139,7 +139,7 @@ export default function PartnersPage() {
       </section>
 
       {/* Why Partner With NextGen */}
-      <section className="border-b border-[rgba(255,255,255,0.08)] bg-background-elevated px-4 py-16 sm:px-6 sm:py-20">
+      <section className="border-b border-border bg-background-elevated px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <h2 className="mb-12 text-center text-2xl font-semibold">
             Why Partner With NextGen

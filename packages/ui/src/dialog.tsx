@@ -79,7 +79,7 @@ const DialogContent = React.forwardRef<
       <div
         ref={ref}
         className={cn(
-          "relative z-50 w-full max-w-lg rounded-xl border border-[rgba(255,255,255,0.08)] bg-background-elevated p-6 shadow-lg",
+          "relative z-50 w-full max-w-lg rounded-xl border border-border bg-background-elevated p-6",
           className
         )}
         onClick={(e) => e.stopPropagation()}

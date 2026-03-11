@@ -11,7 +11,7 @@ const navLinks = [
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="border-t border-[rgba(255,255,255,0.08)] bg-background-surface">
+    <footer className="border-t border-border bg-background-surface">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16">
         <div className="flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -19,7 +19,7 @@ export function Footer() {
               NextGen <span className="text-brand-primary">Mission Critical</span>
             </p>
             <p className="mt-1 text-sm text-foreground-muted">
-              Owner&apos;s Representative for Sub-5MW Data Centers
+              Every Megawatt Matters.
             </p>
           </div>
           <nav className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Footer navigation">
@@ -34,7 +34,7 @@ export function Footer() {
             ))}
           </nav>
         </div>
-        <div className="mt-10 flex flex-col gap-4 border-t border-[rgba(255,255,255,0.08)] pt-10 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-4 border-t border-border pt-10 sm:flex-row sm:items-center sm:justify-between">
           <a
             href="mailto:hello@nextgenmissioncritical.com"
             className="text-sm text-foreground-secondary hover:text-brand-primary"
