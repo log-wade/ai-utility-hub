@@ -6,13 +6,13 @@ import Link from "next/link";
 export const metadata = {
   title: "About | NextGen Mission Critical",
   description:
-    "The Owner's Representative built for sub-5MW data centers. 10+ years of mission-critical experience. Founder-led, boutique responsiveness, enterprise capability.",
+    "The Owner's Representative for mission-critical data centers. 10+ years of mission-critical experience. Founder-led, boutique responsiveness, enterprise capability.",
 };
 
 const values = [
   {
-    title: "Sub-5MW focus",
-    desc: "No other OR firm explicitly specializes in data centers under 5MW. Edge, AI, enterprise — it's all we do.",
+    title: "Mission-Critical Focus",
+    desc: "Methodology, team, and tools built from the ground up for data center delivery. Not repurposed from commercial construction.",
   },
   {
     title: "Educate, then execute",
@@ -20,7 +20,7 @@ const values = [
   },
   {
     title: "Boutique responsiveness",
-    desc: "Senior-level professionals from day one. No proposal handoff to junior staff. Speed that sub-5MW timelines demand.",
+    desc: "Senior-level professionals from day one. No proposal handoff to junior staff. Speed that mission-critical timelines demand.",
   },
   {
     title: "Always on your side",
@@ -37,7 +37,7 @@ export default function AboutPage() {
             About Us
           </p>
           <h1 className="mb-6 text-4xl font-bold tracking-tight md:text-5xl">
-            Built for Sub-5MW. Only.
+            Built for Mission-Critical. Period.
           </h1>
           <div className="mb-10 flex flex-col gap-6 sm:flex-row sm:items-start">
             <Image
@@ -51,8 +51,8 @@ export default function AboutPage() {
               <h2 className="mb-2 text-xl font-semibold">Logan Bryant, Founder</h2>
               <p className="text-foreground-secondary">
                 10+ years in mission-critical data center design, construction, and commissioning.
-                Built NextGen to give sub-5MW operators the same caliber of representation that
-                hyperscale projects receive. Former MEP engineering and construction oversight —
+                Built NextGen to give data center operators the caliber of project oversight that
+                mission-critical facilities demand. Former MEP engineering and construction oversight —
                 now 100% owner-aligned.
               </p>
               <p className="mt-3 text-sm text-foreground-muted">
@@ -68,11 +68,11 @@ export default function AboutPage() {
             </div>
           </div>
           <p className="text-lg text-foreground-secondary">
-            NextGen Mission Critical is the Owner&apos;s Representative firm purpose-built for data
-            centers under 5MW. In a market full of generalists and hyperscale chasers, we&apos;ve
-            built our entire practice around the unique challenges of edge, AI, and enterprise
-            facilities — because they deserve the same caliber of representation as the biggest
-            builds in the world.
+            NextGen Mission Critical is the Owner&apos;s Representative for mission-critical data
+            centers. Full-lifecycle project oversight — site selection through commissioning — for
+            operators building edge facilities, AI infrastructure, enterprise campuses, and
+            colocation environments. In a market where generalist PMs lack the technical depth and
+            hyperscale firms lack the focus, we built our entire practice around data center delivery.
           </p>
         </div>
       </section>
@@ -95,11 +95,11 @@ export default function AboutPage() {
         <div className="mx-auto max-w-4xl">
           <h2 className="mb-8 text-2xl font-semibold">Mission</h2>
           <p className="text-lg text-foreground-secondary leading-relaxed">
-            To deliver world-class Owner&apos;s Representative services to sub-5MW data center
-            projects — empowering first-time builders and experienced operators alike with
-            focused expertise, transparent processes, and unwavering owner advocacy. We believe
-            every data center, regardless of size, deserves representation that understands
-            mission-critical infrastructure at the deepest level.
+            To deliver world-class Owner&apos;s Representative services to mission-critical data
+            center projects at every scale — empowering first-time builders and experienced
+            operators alike with focused expertise, transparent processes, and unwavering owner
+            advocacy. We believe every data center, regardless of size, deserves representation
+            that understands mission-critical infrastructure at the deepest level.
           </p>
         </div>
       </section>

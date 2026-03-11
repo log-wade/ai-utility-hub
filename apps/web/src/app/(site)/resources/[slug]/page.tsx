@@ -18,9 +18,9 @@ interface Post {
 }
 
 const posts: Record<string, Post> = {
-  "why-every-sub-5mw-project-needs-owners-rep": {
+  "why-every-project-needs-owners-rep": {
     title:
-      "Why Every Sub-5MW Data Center Project Needs an Owner\u2019s Representative",
+      "Why Every Data Center Project Needs an Owner\u2019s Representative",
     category: "Strategy",
     date: "February 20, 2026",
     readTime: "8 min read",
@@ -29,7 +29,7 @@ const posts: Record<string, Post> = {
     sections: [
       {
         paragraphs: [
-          "Building a data center under 5MW is one of the most complex construction projects a developer can undertake. You\u2019re not building an office or a warehouse\u2014you\u2019re building a facility where every mechanical, electrical, and plumbing system must operate in concert, under load, 24/7/365, with zero tolerance for failure. The margin for error is razor-thin, and the consequences of getting it wrong are measured in millions of dollars and months of delay.",
+          "Building a mission-critical data center is one of the most complex construction projects a developer can undertake. You\u2019re not building an office or a warehouse\u2014you\u2019re building a facility where every mechanical, electrical, and plumbing system must operate in concert, under load, 24/7/365, with zero tolerance for failure. The margin for error is razor-thin, and the consequences of getting it wrong are measured in millions of dollars and months of delay.",
           "Yet most first-time data center developers\u2014and even experienced real estate investors entering the sector for the first time\u2014approach these projects without independent oversight. They hire an architect, an MEP engineer, a general contractor, and assume that each party\u2019s contractual obligations will keep the project on track. What they discover, often too late, is that no one on their team is actually working for them.",
         ],
       },
@@ -38,7 +38,7 @@ const posts: Record<string, Post> = {
         paragraphs: [
           "Every participant in a data center project has their own incentives. Architects optimize for design elegance and code compliance. MEP engineers spec conservative systems that minimize their liability. General contractors manage to their margin, not yours. Equipment vendors push the products they carry. None of these parties are incentivized to optimize for your total cost of ownership, your operational flexibility, or your long-term business objectives.",
           "An Owner\u2019s Representative is the one role on a project that exists solely to protect the owner\u2019s interests. Not the contractor\u2019s timeline. Not the architect\u2019s design vision. Not the vendor\u2019s sales quota. The owner\u2019s budget, schedule, and performance requirements.",
-          "This distinction matters enormously in sub-5MW projects, where budgets are tighter, redundancy margins are thinner, and a single misaligned decision\u2014specifying the wrong cooling approach, undersizing the electrical infrastructure, or choosing a contractor without mission-critical experience\u2014can cascade into six- or seven-figure consequences.",
+          "This distinction matters enormously in mission-critical projects, where budgets are tighter, redundancy margins are thinner, and a single misaligned decision\u2014specifying the wrong cooling approach, undersizing the electrical infrastructure, or choosing a contractor without mission-critical experience\u2014can cascade into six- or seven-figure consequences.",
         ],
       },
       {
@@ -50,7 +50,7 @@ const posts: Record<string, Post> = {
       {
         heading: "1. Site Selection and Due Diligence",
         paragraphs: [
-          "Power availability has become the dominant constraint in data center development. In 2026, utility queue times in core markets stretch 3\u20135 years, and interconnection costs for sub-5MW loads can vary by orders of magnitude depending on location and utility territory. An Owner\u2019s Rep evaluates sites through a data-center-specific lens: available utility capacity, path to energization, fiber connectivity, flood and seismic risk, zoning compatibility, and community permitting climate. This analysis prevents the most expensive mistake in data center development\u2014committing to a site that can\u2019t support your facility.",
+          "Power availability has become the dominant constraint in data center development. In 2026, utility queue times in core markets stretch 3\u20135 years, and interconnection costs for data center loads can vary by orders of magnitude depending on location and utility territory. An Owner\u2019s Rep evaluates sites through a data-center-specific lens: available utility capacity, path to energization, fiber connectivity, flood and seismic risk, zoning compatibility, and community permitting climate. This analysis prevents the most expensive mistake in data center development\u2014committing to a site that can\u2019t support your facility.",
         ],
       },
       {
@@ -62,7 +62,7 @@ const posts: Record<string, Post> = {
       {
         heading: "3. Budget and Procurement Oversight",
         paragraphs: [
-          "Global data center construction costs are projected to reach $11.3 million per MW in 2026. For sub-5MW operators without hyperscale purchasing leverage, every procurement decision matters. An Owner\u2019s Rep brings market intelligence\u2014current pricing benchmarks, lead times for critical equipment like switchgear and generators, and knowledge of which contractors actually deliver mission-critical projects on budget. They structure contracts with the right incentive mechanisms, review change orders before they\u2019re approved, and maintain independent cost tracking so the owner always knows where the budget stands relative to plan.",
+          "Global data center construction costs are projected to reach $11.3 million per MW in 2026. For operators without hyperscale purchasing leverage, every procurement decision matters. An Owner\u2019s Rep brings market intelligence\u2014current pricing benchmarks, lead times for critical equipment like switchgear and generators, and knowledge of which contractors actually deliver mission-critical projects on budget. They structure contracts with the right incentive mechanisms, review change orders before they\u2019re approved, and maintain independent cost tracking so the owner always knows where the budget stands relative to plan.",
         ],
       },
       {
@@ -74,7 +74,7 @@ const posts: Record<string, Post> = {
       {
         heading: "5. Commissioning and Turnover",
         paragraphs: [
-          "Commissioning is the most overlooked and under-budgeted phase of data center construction, yet it\u2019s the phase that determines whether the facility actually performs as designed. For sub-5MW facilities, a single point of failure in power or cooling can take down the entire operation. An Owner\u2019s Rep manages the commissioning process end to end: design review, factory witness testing, installation verification, integrated systems testing, and performance validation. They ensure the facility proves it can operate under load, under failure scenarios, before the owner accepts it.",
+          "Commissioning is the most overlooked and under-budgeted phase of data center construction, yet it\u2019s the phase that determines whether the facility actually performs as designed. For mission-critical facilities, a single point of failure in power or cooling can take down the entire operation. An Owner\u2019s Rep manages the commissioning process end to end: design review, factory witness testing, installation verification, integrated systems testing, and performance validation. They ensure the facility proves it can operate under load, under failure scenarios, before the owner accepts it.",
         ],
       },
       {
@@ -85,43 +85,43 @@ const posts: Record<string, Post> = {
         ],
       },
       {
-        heading: "Why Sub-5MW Projects Need This Most",
+        heading: "Why Independent Oversight Matters Most",
         paragraphs: [
           "Hyperscale operators have internal teams of dozens or hundreds of engineers, procurement specialists, and construction managers. They\u2019ve built hundreds of facilities and have institutional knowledge embedded in their processes. They negotiate from positions of enormous leverage with contractors and vendors.",
-          "Sub-5MW developers have none of these advantages. They\u2019re often building their first or second facility. Their team is small. Their leverage with contractors and vendors is limited. And the projects themselves are less forgiving\u2014there\u2019s no redundant campus to absorb mistakes, no internal engineering bench to catch design errors, and no portfolio of prior builds to benchmark against.",
+          "Most developers have none of these advantages. They\u2019re often building their first or second facility. Their team is small. Their leverage with contractors and vendors is limited. And the projects themselves are less forgiving\u2014there\u2019s no redundant campus to absorb mistakes, no internal engineering bench to catch design errors, and no portfolio of prior builds to benchmark against.",
           "This is exactly the profile where an Owner\u2019s Representative delivers the most value: complex, high-stakes projects where the owner lacks in-house expertise and needs an experienced, independent advocate at the table.",
         ],
       },
       {
         heading: "What to Look for in an Owner\u2019s Rep",
         paragraphs: [
-          "Not all Owner\u2019s Representatives are created equal. The data center industry has specific demands that general construction oversight firms aren\u2019t equipped to handle. When evaluating an Owner\u2019s Rep for a sub-5MW project, look for direct experience with mission-critical facilities, not just commercial construction. Look for knowledge of current MEP technologies, cooling strategies, and power architectures. Look for established relationships with data-center-qualified contractors, engineers, and equipment vendors. And look for a firm that understands your segment\u2014the sub-5MW market has different economics, different risk profiles, and different design considerations than hyperscale or wholesale colocation.",
+          "Not all Owner\u2019s Representatives are created equal. The data center industry has specific demands that general construction oversight firms aren\u2019t equipped to handle. When evaluating an Owner\u2019s Rep for a mission-critical project, look for direct experience with mission-critical facilities, not just commercial construction. Look for knowledge of current MEP technologies, cooling strategies, and power architectures. Look for established relationships with data-center-qualified contractors, engineers, and equipment vendors. And look for a firm that understands your segment\u2014the mission-critical data center market has different economics, different risk profiles, and different design considerations than hyperscale or wholesale colocation.",
           "The right Owner\u2019s Rep doesn\u2019t just manage your project. They translate between your business objectives and the technical reality of building a mission-critical facility. They\u2019re the one person in the room whose only job is making sure you get what you\u2019re paying for.",
         ],
       },
     ],
-    cta: "NextGen Mission Critical provides full-lifecycle Owner\u2019s Representative services purpose-built for sub-5MW data center projects. If you\u2019re planning a build, we\u2019d welcome the conversation.",
+    cta: "NextGen Mission Critical provides full-lifecycle Owner\u2019s Representative services purpose-built for mission-critical data center projects. If you\u2019re planning a build, we\u2019d welcome the conversation.",
   },
-  "sub-5mw-vs-hyperscale-whats-actually-different": {
-    title: "Sub-5MW vs Hyperscale: What's Actually Different",
+  "scale-matters-how-project-size-shapes-decisions": {
+    title: "Scale Matters: How Project Size Shapes Every Decision",
     category: "Strategy",
     date: "February 20, 2026",
     readTime: "7 min read",
     excerpt:
-      "Sub-5MW facilities aren't scaled-down hyperscale\u2014they have different economics, timelines, risk profiles, and design tradeoffs. Here's what matters for owners and operators.",
+      "Different scales bring different economics, timelines, risk profiles, and design tradeoffs. Here\u2019s what matters for owners and operators across the full spectrum.",
     sections: [
       {
         paragraphs: [
-          "It's tempting to think of a sub-5MW data center as a small hyperscale facility. Same technology, same principles, just fewer megawatts. That mental model is wrong\u2014and costly. Sub-5MW facilities operate under a completely different set of economics, timelines, risk profiles, and design constraints. Treating them like scaled-down hyperscale leads to bad decisions: over-engineering that burns capital, procurement strategies that don't work at your scale, and risk management that leaves you exposed where it matters most.",
-          "If you're building or operating in the sub-5MW segment\u2014edge, AI inference, enterprise, or regional colocation\u2014you need to understand what actually differentiates your facility from the 100MW campus down the road.",
+          "It's tempting to think of a smaller data center as a scaled-down version of a hyperscale facility. Same technology, same principles, just fewer megawatts. That mental model is wrong\u2014and costly. Facilities at different points on the scale spectrum operate under completely different economics, timelines, risk profiles, and design constraints. Applying assumptions from one end of the spectrum to the other leads to bad decisions: over-engineering that burns capital, procurement strategies that don't work at your scale, and risk management that leaves you exposed where it matters most.",
+          "Whether you're building a 2MW edge facility, a 10MW enterprise campus, or a 50MW colocation deployment, you need to understand how scale shapes every decision\u2014and why the differences matter more than the similarities.",
         ],
       },
       {
         heading: "Economics: No Hyperscale Leverage",
         paragraphs: [
-          "Hyperscale operators negotiate from a position of extraordinary leverage. They're buying hundreds of MW of equipment annually. They have preferred pricing with every major vendor. They can demand custom designs, aggressive lead times, and favorable payment terms. That leverage drives their cost per MW down in ways that simply don't exist for sub-5MW developers.",
-          "Sub-5MW facilities face the opposite dynamic. You're ordering switchgear, chillers, and generators in quantities that don't move vendor pricing. You pay list or near-list. Lead times are dictated by the vendor's production schedule, not your project timeline. Your cost structure per MW is 15\u201325% higher than hyperscale\u2014not because you're inefficient, but because you lack the volume to command the same terms.",
-          "The implication: you can't copy hyperscale procurement playbooks. Aggressive standardization that works at 50-facility scale doesn't translate. You need market intelligence that's specific to smaller loads, vendors who actually serve the sub-5MW segment, and budget assumptions that reflect your actual cost structure.",
+          "Hyperscale operators negotiate from a position of extraordinary leverage. They're buying hundreds of MW of equipment annually. They have preferred pricing with every major vendor. They can demand custom designs, aggressive lead times, and favorable payment terms. That leverage drives their cost per MW down in ways that simply don't exist for smaller-scale developers.",
+          "Smaller-scale facilities face the opposite dynamic. You're ordering switchgear, chillers, and generators in quantities that don't move vendor pricing. You pay list or near-list. Lead times are dictated by the vendor's production schedule, not your project timeline. Your cost structure per MW is 15\u201325% higher than hyperscale\u2014not because you're inefficient, but because you lack the volume to command the same terms.",
+          "The implication: you can't copy hyperscale procurement playbooks. Aggressive standardization that works at 50-facility scale doesn't translate. You need market intelligence that's specific to your scale, vendors who actually serve your segment, and budget assumptions that reflect your actual cost structure.",
         ],
       },
       {
@@ -129,83 +129,83 @@ const posts: Record<string, Post> = {
         paragraphs: [
           "Hyperscale projects are often gated by utility queue. A 200MW campus waits 4\u20136 years for grid infrastructure. Your 3MW facility, by contrast, can be served by substations and feeders that can't support hyperscale. In constrained markets, that's a significant advantage: you may get power in 12\u201318 months while the hyperscaler waits four years.",
           "But you also face constraints they don't. Procurement lead times for critical equipment\u2014switchgear, generators, chillers\u2014are the same regardless of your order size. A 12\u201318 month lead on a 2MW UPS doesn't shrink because you're building one facility. Your project timeline is often dictated by the longest-lead item, and you don't have the flexibility to shift capacity between sites to absorb delays.",
-          "The organizational advantage: sub-5MW projects typically involve simpler decision-making. No committee of 20. No matrixed approval processes. Decisions get made faster, which can compress design and permitting phases. The right owner can move from site selection to construction in 9\u201312 months\u2014if they understand the actual critical path.",
+          "The organizational advantage: smaller-scale projects typically involve simpler decision-making. No committee of 20. No matrixed approval processes. Decisions get made faster, which can compress design and permitting phases. The right owner can move from site selection to construction in 9\u201312 months\u2014if they understand the actual critical path.",
         ],
       },
       {
         heading: "Risk Profiles: Single Facility vs. Portfolio",
         paragraphs: [
           "For hyperscale operators, a single facility failure is a rounding error. They have redundant capacity across campuses. A cooling failure in one building doesn't take down the service. They can afford to optimize each facility for cost because the portfolio absorbs risk.",
-          "For sub-5MW owners, that facility is often the entire operation. A single point of failure isn't a statistic\u2014it's a business-ending event. Your redundancy decisions, your commissioning rigor, and your operational procedures carry consequences that hyperscale teams never face at the facility level.",
+          "For operators outside the hyperscale tier, that facility is often the entire operation. A single point of failure isn't a statistic\u2014it's a business-ending event. Your redundancy decisions, your commissioning rigor, and your operational procedures carry consequences that hyperscale teams never face at the facility level.",
           "That doesn't mean you over-build. It means you right-size redundancy to your actual risk tolerance and business model. A 2N electrical system may be non-negotiable for a financial services tenant; an N+1 design might be perfectly appropriate for an edge AI inference deployment with geographic redundancy. The key is making those tradeoffs deliberately, not by defaulting to hyperscale norms that assume portfolio-level risk absorption.",
         ],
       },
       {
         heading: "Design Tradeoffs: Redundancy, Cooling, and Build Method",
         paragraphs: [
-          "Hyperscale facilities are designed for extreme density and operational automation. They run hot aisles at 80\u00b0F+, deploy liquid cooling at scale, and optimize for PUE in ways that assume 24/7 expert staffing and massive redundancy. Sub-5MW facilities typically can't justify that staffing model or that level of system complexity.",
-          "Cooling is a prime example. Air cooling works fine for most sub-5MW workloads. Liquid cooling becomes necessary at high GPU densities, but the decision point\u2014and the implementation options\u2014are different at 2MW than at 50MW. Direct-to-chip, rear-door heat exchangers, and immersion each have different economics and operational implications at smaller scale.",
-          "Build methodology matters too. Modular and prefab approaches can compress timelines and reduce field labor, but they come with design constraints and vendor lock-in. Stick-built gives maximum flexibility but demands strong GC and MEP coordination. Hyperscale leans heavily toward prefab; sub-5MW owners need to evaluate what actually fits their site, timeline, and expansion assumptions.",
+          "Hyperscale facilities are designed for extreme density and operational automation. They run hot aisles at 80\u00b0F+, deploy liquid cooling at scale, and optimize for PUE in ways that assume 24/7 expert staffing and massive redundancy. Smaller-scale facilities typically can't justify that staffing model or that level of system complexity.",
+          "Cooling is a prime example. Air cooling works fine for most moderate-scale workloads. Liquid cooling becomes necessary at high GPU densities, but the decision point\u2014and the implementation options\u2014are different at 2MW than at 50MW. Direct-to-chip, rear-door heat exchangers, and immersion each have different economics and operational implications at smaller scale.",
+          "Build methodology matters too. Modular and prefab approaches can compress timelines and reduce field labor, but they come with design constraints and vendor lock-in. Stick-built gives maximum flexibility but demands strong GC and MEP coordination. Hyperscale leans heavily toward prefab; operators at other points on the spectrum need to evaluate what actually fits their site, timeline, and expansion assumptions.",
         ],
       },
       {
         heading: "A Distinct Segment, Not Small Hyperscale",
         paragraphs: [
-          "The sub-5MW segment isn't a stepping stone to hyperscale. It's a fundamentally different business. Edge and AI inference workloads want distributed placement, not centralized concentration. Enterprise builds serve a single tenant with specific requirements. Regional colocation serves markets that will never justify a 50MW campus.",
-          "The developers and operators who thrive in this segment are the ones who embrace its distinctiveness. They don't aspire to hyperscale economics\u2014they optimize for what sub-5MW actually offers: faster time-to-market in power-constrained regions, flexibility hyperscale can't match, and proximity to workloads that benefit from distributed infrastructure.",
+          "The mission-critical segment outside hyperscale isn't a stepping stone to larger deployments. It's a fundamentally different business. Edge and AI inference workloads want distributed placement, not centralized concentration. Enterprise builds serve a single tenant with specific requirements. Regional colocation serves markets that will never justify a 50MW campus.",
+          "The developers and operators who thrive in this segment are the ones who embrace its distinctiveness. They don't aspire to hyperscale economics\u2014they optimize for what their position on the spectrum actually offers: faster time-to-market in power-constrained regions, flexibility hyperscale can't match, and proximity to workloads that benefit from distributed infrastructure.",
           "Understanding these differences isn't academic. It shapes how you select sites, structure contracts, design systems, and manage risk. Get it wrong, and you'll burn capital on hyperscale-style assumptions that don't apply. Get it right, and you'll build facilities that are optimized for the segment you're actually in.",
         ],
       },
     ],
-    cta: "NextGen Mission Critical provides Owner's Representative and advisory services purpose-built for sub-5MW data center projects. We understand the economics, timelines, and design tradeoffs that differentiate your segment. Planning a build? Let's talk.",
+    cta: "NextGen Mission Critical provides Owner's Representative and advisory services purpose-built for mission-critical data center projects across the full spectrum. We understand the economics, timelines, and design tradeoffs that define your project. Planning a build? Let's talk.",
   },
   "power-is-the-new-real-estate": {
     title:
-      "Power Is the New Real Estate: How to Secure Reliable Energy for Your Sub-5MW Data Center",
+      "Power Is the New Real Estate: How to Secure Reliable Energy for Your Data Center",
     category: "Power",
     date: "February 20, 2026",
     readTime: "9 min read",
     excerpt:
-      "Power availability has surpassed land and capital as the top constraint on new data center development. Here\u2019s how sub-5MW operators can navigate the power landscape without getting stranded.",
+      "Power availability has surpassed land and capital as the top constraint on new data center development. Here\u2019s how mission-critical operators can navigate the power landscape without getting stranded.",
     sections: [
       {
         paragraphs: [
           "For decades, the first question in data center development was straightforward: where can we find the right piece of land? The calculus involved proximity to population centers, fiber connectivity, natural disaster risk, and local tax incentives. Power was a given\u2014you filed an interconnection request, negotiated a rate, and the utility delivered.",
           "That world is gone. In 2026, power availability has officially surpassed land, labor, and capital as the number-one constraint on new data center construction. Utility queue times in core markets now stretch 3\u20135 years. Grid capacity in major data center corridors\u2014Northern Virginia, Dallas, Phoenix, Chicago\u2014is either fully committed or requires massive infrastructure upgrades before new load can be served. Interconnection costs that were once predictable line items have become six- and seven-figure variables that can make or break a project\u2019s economics.",
-          "For sub-5MW developers, this power crunch creates both a crisis and an opportunity. You don\u2019t need 100MW of capacity, which means you have options that hyperscale operators don\u2019t. But you also lack the leverage to jump utility queues, and you\u2019re competing for grid capacity against companies willing to spend billions. Navigating this landscape requires a fundamentally different approach to site selection and power procurement than what worked even two years ago.",
+          "For mission-critical developers outside the hyperscale tier, this power crunch creates both a crisis and an opportunity. You don\u2019t need 100MW of capacity, which means you have options that the largest operators don\u2019t. But you also lack the leverage to jump utility queues, and you\u2019re competing for grid capacity against companies willing to spend billions. Navigating this landscape requires a fundamentally different approach to site selection and power procurement than what worked even two years ago.",
         ],
       },
       {
         heading: "Why the Grid Can\u2019t Keep Up",
         paragraphs: [
           "The numbers tell the story. U.S. data center power demand is projected to more than double between 2024 and 2028, driven primarily by AI training and inference workloads. At the same time, the domestic electrical grid is aging\u2014much of the transmission infrastructure was built in the 1960s and 1970s\u2014and the regulatory process for building new transmission lines moves at a pace measured in decades, not years.",
-          "The result is a structural mismatch between where power is needed and where it\u2019s available. Utilities in high-demand markets are imposing moratoriums on new data center connections, requiring developers to fund substation upgrades and distribution infrastructure that can cost $5\u201315 million for a sub-5MW facility, and pushing energization timelines out 36\u201360 months from application to power-on.",
+          "The result is a structural mismatch between where power is needed and where it\u2019s available. Utilities in high-demand markets are imposing moratoriums on new data center connections, requiring developers to fund substation upgrades and distribution infrastructure that can cost $5\u201315 million for a mission-critical facility, and pushing energization timelines out 36\u201360 months from application to power-on.",
           "This isn\u2019t a temporary bottleneck. Grid expansion cannot keep pace with demand growth at current regulatory and construction speeds. Developers who treat power procurement as a routine step in their project plan\u2014something to figure out after they\u2019ve secured the land and started design\u2014are making the most expensive mistake in modern data center development.",
         ],
       },
       {
         heading: "Power-First Site Selection",
         paragraphs: [
-          "The fundamental shift for sub-5MW developers is that site selection must now start with power, not geography. Before evaluating a single parcel of land, you need to understand the electrical landscape: which utilities have available capacity, which substations can serve your load without upgrades, what the interconnection timeline and cost look like, and whether the local utility is actively accepting new data center applications or has imposed a formal or informal moratorium.",
+          "The fundamental shift for data center developers is that site selection must now start with power, not geography. Before evaluating a single parcel of land, you need to understand the electrical landscape: which utilities have available capacity, which substations can serve your load without upgrades, what the interconnection timeline and cost look like, and whether the local utility is actively accepting new data center applications or has imposed a formal or informal moratorium.",
           "This requires a different kind of due diligence than most developers are accustomed to. Traditional commercial real estate due diligence focuses on zoning, environmental, title, and physical condition. Power due diligence for a data center requires engaging directly with the utility\u2019s planning department, reviewing grid capacity studies, understanding the utility\u2019s capital improvement plan, and evaluating the regulatory environment governing new large-load interconnections.",
-          "The good news for sub-5MW developers is that your load is small enough to be served by infrastructure that can\u2019t support hyperscale deployments. A substation with 10MW of available capacity is useless to a company that needs 200MW, but it\u2019s perfect for your 3MW facility. Secondary and tertiary markets\u2014places that have never attracted data center development precisely because they lack the grid capacity for large deployments\u2014become viable options when your total load fits within existing infrastructure.",
+          "The good news for developers operating below the hyperscale threshold is that your load is small enough to be served by infrastructure that can\u2019t support the largest deployments. A substation with 10MW of available capacity is useless to a company that needs 200MW, but it\u2019s perfect for your 3MW facility. Secondary and tertiary markets\u2014places that have never attracted data center development precisely because they lack the grid capacity for large deployments\u2014become viable options when your total load fits within existing infrastructure.",
         ],
       },
       {
         heading: "Creative Power Strategies for Smaller Operators",
         paragraphs: [
-          "When utility grid power isn\u2019t available on the timeline or at the cost your project requires, sub-5MW developers have several alternative strategies worth evaluating. None of these are silver bullets, but each can be the right solution in the right circumstances.",
+          "When utility grid power isn\u2019t available on the timeline or at the cost your project requires, data center developers have several alternative strategies worth evaluating. None of these are silver bullets, but each can be the right solution in the right circumstances.",
           "On-site generation using natural gas reciprocating engines or turbines can provide primary or backup power while you wait for utility infrastructure to catch up. The capital cost is significant\u2014$1,000\u2013$2,000 per kW installed\u2014but the timeline advantage can be decisive. A gas-powered generation system can be permitted, procured, and installed in 12\u201318 months, compared to 36\u201360 months for utility infrastructure upgrades.",
           "Battery energy storage systems (BESS) are increasingly viable as both backup power and a tool for managing utility demand charges. For facilities in markets with time-of-use pricing, a BESS can reduce peak demand charges by 20\u201340%, improving operating economics while providing ride-through capability during utility outages.",
           "Behind-the-meter renewable energy\u2014rooftop or ground-mount solar, supplemented by battery storage\u2014can offset a portion of utility consumption while satisfying the sustainability requirements that are becoming permitting prerequisites in many jurisdictions. The economics vary dramatically by location, utility rate structure, and available incentives, but in favorable markets, solar-plus-storage can deliver a 5\u20137 year payback while reducing grid dependence.",
-          "Microgrids that combine multiple generation sources\u2014utility power, on-site generation, renewables, and storage\u2014offer the most flexibility and resilience, but also the most complexity. For sub-5MW facilities with high availability requirements, a microgrid architecture can provide utility-independent operation while maintaining grid connection for economic optimization.",
+          "Microgrids that combine multiple generation sources\u2014utility power, on-site generation, renewables, and storage\u2014offer the most flexibility and resilience, but also the most complexity. For mission-critical facilities with high availability requirements, a microgrid architecture can provide utility-independent operation while maintaining grid connection for economic optimization.",
         ],
       },
       {
         heading: "Negotiating with Utilities",
         paragraphs: [
           "Even when grid capacity is available, the interconnection process for a data center is fundamentally different from connecting a commercial building. Utilities classify data centers as large industrial loads, which triggers a different application process, different rate structures, and often different infrastructure requirements.",
-          "Sub-5MW developers face a specific challenge: you\u2019re large enough to trigger industrial load requirements but small enough that the utility has little incentive to prioritize your application over larger customers. In markets with utility moratoriums or long queue times, this means your 3MW request may sit behind 500MW of hyperscale applications.",
+          "Smaller-scale developers face a specific challenge: you\u2019re large enough to trigger industrial load requirements but small enough that the utility has little incentive to prioritize your application over larger customers. In markets with utility moratoriums or long queue times, this means your 3MW request may sit behind 500MW of hyperscale applications.",
           "The key to successful utility negotiation is engaging early, understanding the utility\u2019s planning process, and presenting your project in terms that align with their priorities. Utilities are increasingly receptive to projects that bring renewable energy commitments, demand response participation, or load flexibility\u2014particularly from smaller developers who represent manageable, distributed load rather than the massive concentrated demand that strains their infrastructure.",
           "Having an experienced power procurement advisor at the table makes a material difference. The interconnection process involves engineering studies, cost allocation negotiations, and regulatory filings that most first-time developers have never encountered. Getting the application wrong\u2014or failing to push back on unreasonable cost allocations\u2014can add millions of dollars and years to your project.",
         ],
@@ -213,7 +213,7 @@ const posts: Record<string, Post> = {
       {
         heading: "The Hidden Costs of Power",
         paragraphs: [
-          "Beyond the headline cost of electricity per kilowatt-hour, sub-5MW developers need to understand the full cost stack of power procurement. Interconnection fees\u2014the one-time cost of connecting your facility to the grid\u2014have skyrocketed in constrained markets, ranging from several hundred thousand dollars to over $10 million depending on the infrastructure required. Demand charges, which are based on your peak power draw rather than total consumption, can represent 30\u201350% of your monthly utility bill. Power factor penalties, standby charges, and facilities fees add further complexity.",
+          "Beyond the headline cost of electricity per kilowatt-hour, data center developers need to understand the full cost stack of power procurement. Interconnection fees\u2014the one-time cost of connecting your facility to the grid\u2014have skyrocketed in constrained markets, ranging from several hundred thousand dollars to over $10 million depending on the infrastructure required. Demand charges, which are based on your peak power draw rather than total consumption, can represent 30\u201350% of your monthly utility bill. Power factor penalties, standby charges, and facilities fees add further complexity.",
           "Rate structure matters as much as rate level. A utility offering $0.06/kWh on a rate with aggressive demand charges and ratchet clauses can be more expensive over 20 years than a utility offering $0.08/kWh on a flat industrial rate. Understanding these structures\u2014and negotiating favorable terms before you commit to a site\u2014is one of the highest-leverage activities in the entire development process.",
           "Redundancy has its own cost implications. Most data center designs call for N+1 or 2N power redundancy, which means you need to procure utility capacity and install switchgear for significantly more power than your IT load actually requires. A 3MW IT load with 2N utility feeds requires 6MW of utility capacity\u2014doubling your interconnection costs and demand charges. Right-sizing your redundancy architecture to match your actual availability requirements, rather than defaulting to the most conservative approach, can save 15\u201325% on power infrastructure costs.",
         ],
@@ -221,16 +221,16 @@ const posts: Record<string, Post> = {
       {
         heading: "Emerging Markets and Opportunities",
         paragraphs: [
-          "The power crunch in primary markets is driving a geographic redistribution of data center development that creates real opportunity for sub-5MW operators. Secondary markets with available grid capacity, favorable utility rates, and data center-friendly regulatory environments are attracting development that would have been concentrated in Northern Virginia or Dallas five years ago.",
+          "The power crunch in primary markets is driving a geographic redistribution of data center development that creates real opportunity for mission-critical operators. Secondary markets with available grid capacity, favorable utility rates, and data center-friendly regulatory environments are attracting development that would have been concentrated in Northern Virginia or Dallas five years ago.",
           "Markets worth evaluating include regions with surplus generation capacity from retiring industrial load, areas with new renewable energy installations that have created transmission capacity, and municipalities that are actively recruiting data center development with expedited permitting and economic incentives. The specific opportunities shift quarterly as grid conditions change, but the principle is consistent: go where the power is, not where the data centers already are.",
-          "For edge and AI inference deployments, this geographic flexibility is actually a strategic advantage. Inference workloads benefit from proximity to end users, which means distributed deployment in secondary and tertiary markets isn\u2019t just a compromise\u2014it\u2019s the optimal architecture. A sub-5MW facility in a power-available market 200 miles from the nearest hyperscale campus may deliver better latency to the surrounding population than a facility in the same campus with a 4-year power queue.",
+          "For edge and AI inference deployments, this geographic flexibility is actually a strategic advantage. Inference workloads benefit from proximity to end users, which means distributed deployment in secondary and tertiary markets isn\u2019t just a compromise\u2014it\u2019s the optimal architecture. A mission-critical facility in a power-available market 200 miles from the nearest hyperscale campus may deliver better latency to the surrounding population than a facility in the same campus with a 4-year power queue.",
         ],
       },
       {
         heading: "Making Power Your Competitive Advantage",
         paragraphs: [
           "The developers who thrive in this environment will be the ones who treat power procurement as a strategic capability rather than an administrative task. That means building relationships with utilities before you need them, maintaining current intelligence on grid capacity and interconnection costs across your target markets, and structuring projects with the flexibility to adjust site selection based on power availability.",
-          "For sub-5MW developers, the power landscape is challenging but navigable. You don\u2019t need the grid capacity that hyperscale operators require, which opens markets they can\u2019t serve. You can implement on-site generation, storage, and renewables at a scale that\u2019s economically viable. And you can move faster than larger competitors because your projects are smaller, simpler to permit, and require less infrastructure to support.",
+          "For mission-critical developers, the power landscape is challenging but navigable. You don\u2019t need the grid capacity that hyperscale operators require, which opens markets they can\u2019t serve. You can implement on-site generation, storage, and renewables at a scale that\u2019s economically viable. And you can move faster than larger competitors because your projects are smaller, simpler to permit, and require less infrastructure to support.",
           "The developers who will struggle are those who treat power as someone else\u2019s problem\u2014who select a site first and worry about power later, who don\u2019t engage with utilities until design is complete, and who lack the expertise to evaluate the true cost and timeline of grid interconnection. In the current market, that approach doesn\u2019t just risk delays. It risks stranding your entire project.",
         ],
       },
@@ -239,18 +239,18 @@ const posts: Record<string, Post> = {
   },
   "the-inference-shift": {
     title:
-      "The Inference Shift: Why Sub-5MW Facilities Are the Backbone of the AI Edge",
+      "The Inference Shift: Why Distributed Facilities Are the Backbone of the AI Edge",
     category: "AI & Edge",
     date: "February 20, 2026",
     readTime: "10 min read",
     excerpt:
-      "The AI industry is pivoting from centralized training clusters to distributed inference at the edge. Sub-5MW facilities are exactly what this shift demands.",
+      "The AI industry is pivoting from centralized training clusters to distributed inference at the edge. Mission-critical facilities are exactly what this shift demands.",
     sections: [
       {
         paragraphs: [
           "The data center industry spent 2024 and 2025 in a frenzy of hyperscale construction. Massive AI training clusters\u2014100MW, 500MW, even gigawatt-scale campuses\u2014dominated headlines, capital allocation, and industry attention. The logic was straightforward: training large language models and foundation AI systems requires enormous concentrations of GPU compute, and the companies building these models were willing to spend tens of billions of dollars to get capacity online as fast as possible.",
           "That chapter isn\u2019t over, but a parallel story is now accelerating: the inference shift. Training builds the model once. Inference runs the model billions of times, every day, for every user, every query, every autonomous vehicle decision, every industrial sensor reading. And inference has fundamentally different infrastructure requirements than training\u2014requirements that favor smaller, distributed facilities over massive centralized campuses.",
-          "This is the moment sub-5MW data center developers have been waiting for, whether they realize it or not.",
+          "This is the moment mission-critical data center developers have been waiting for, whether they realize it or not.",
         ],
       },
       {
@@ -266,33 +266,33 @@ const posts: Record<string, Post> = {
         paragraphs: [
           "The scale of the inference opportunity is staggering. Estimates suggest that inference now accounts for roughly two-thirds of all AI compute spending, and that ratio is climbing as more trained models move into production. Every ChatGPT conversation, every AI-powered search result, every automated customer service interaction, every AI-enhanced photo on social media\u2014all of it is inference.",
           "Major cloud providers are responding by pushing compute to the edge. AWS, Azure, and Google Cloud have all announced expanded edge infrastructure programs. Telecom companies are building out edge compute capacity at cell tower sites and central offices. But the demand is growing faster than any single provider can deploy, and many use cases require infrastructure that doesn\u2019t fit neatly into a hyperscaler\u2019s offering\u2014on-premises deployments for data sovereignty, ultra-low-latency applications that need to be within miles of end users, or specialized configurations for industry-specific AI workloads.",
-          "This gap between demand and available supply is where independent sub-5MW data center developers fit. The market needs hundreds, eventually thousands, of small distributed facilities optimized for inference workloads. No hyperscaler is going to build a 2MW facility in every mid-sized metro market. That\u2019s a job for specialized developers who understand the sub-5MW segment.",
+          "This gap between demand and available supply is where independent mission-critical data center developers fit. The market needs hundreds, eventually thousands, of small distributed facilities optimized for inference workloads. No hyperscaler is going to build a 2MW facility in every mid-sized metro market. That\u2019s a job for specialized developers who understand distributed, mission-critical deployment.",
         ],
       },
       {
         heading: "What Inference-Optimized Facilities Look Like",
         paragraphs: [
-          "Designing a sub-5MW facility for AI inference is meaningfully different from designing a traditional enterprise data center or even a colocation facility. The differences show up across every system.",
+          "Designing a mission-critical facility for AI inference is meaningfully different from designing a traditional enterprise data center or even a colocation facility. The differences show up across every system.",
           "Power density is the most visible change. Traditional enterprise deployments run 5\u20138 kW per rack. Inference workloads using current-generation GPUs run 20\u201340 kW per rack, with next-generation hardware pushing toward 60\u201380 kW. This means a 1MW IT load that would fill 125\u2013200 racks in a traditional deployment might only require 25\u201350 racks for inference\u2014but those racks need dramatically more power and cooling per unit of floor space.",
           "Cooling architecture follows directly from power density. At 30+ kW per rack, air cooling reaches its practical limits. Most inference-optimized facilities will need some form of liquid cooling\u2014direct-to-chip liquid cooling for the GPUs, with air handling for the remaining components. This is a significant design and operational complexity increase for operators accustomed to air-cooled environments, but the technology is mature enough for production deployment.",
           "Network architecture matters more than in traditional deployments. Inference facilities need robust, low-latency connectivity to the end users they serve. That means multiple diverse fiber paths, peering with regional ISPs and content delivery networks, and enough bandwidth to handle the request-response patterns of inference traffic. The network design is closer to a small peering facility than a traditional enterprise data center.",
-          "Reliability requirements are high but not necessarily hyperscale-level. A training cluster that loses power mid-run can waste weeks of compute time, which drives the extreme redundancy requirements of training facilities. Inference workloads are stateless\u2014a failed request can be retried or routed to another facility. This means sub-5MW inference facilities can often operate at N+1 redundancy rather than 2N, which significantly reduces capital cost.",
+          "Reliability requirements are high but not necessarily hyperscale-level. A training cluster that loses power mid-run can waste weeks of compute time, which drives the extreme redundancy requirements of training facilities. Inference workloads are stateless\u2014a failed request can be retried or routed to another facility. This means distributed inference facilities can often operate at N+1 redundancy rather than 2N, which significantly reduces capital cost.",
         ],
       },
       {
         heading: "The Edge Geography",
         paragraphs: [
           "Where you build an inference facility matters as much as how you build it. The whole point of distributed inference is reducing the distance between compute and users, which means the optimal location depends entirely on the workload and its users.",
-          "For consumer AI applications\u2014chatbots, search, content generation\u2014the ideal locations align with population density. Facilities in or near major and mid-size metro areas serve the largest number of users with the lowest latency. This is where the sub-5MW advantage is most pronounced: you don\u2019t need a 50MW campus to serve a metro market\u2019s inference demand. A 2\u20133MW facility, well-connected and properly positioned, can serve millions of users.",
+          "For consumer AI applications\u2014chatbots, search, content generation\u2014the ideal locations align with population density. Facilities in or near major and mid-size metro areas serve the largest number of users with the lowest latency. This is where the distributed deployment advantage is most pronounced: you don\u2019t need a 50MW campus to serve a metro market\u2019s inference demand. A 2\u20133MW facility, well-connected and properly positioned, can serve millions of users.",
           "For industrial and enterprise AI\u2014manufacturing quality inspection, autonomous vehicle support, healthcare imaging analysis\u2014the optimal locations are driven by where the data is generated. A facility near an automotive manufacturing corridor, a logistics hub, or a hospital network serves its users better than one in a traditional data center market hundreds of miles away.",
           "For telecom and network edge applications\u20145G processing, content delivery, real-time communication\u2014the ideal locations are at network aggregation points, often in or near existing telecom infrastructure. This is driving partnerships between data center developers and telecom operators who have the real estate and fiber but lack the data center engineering expertise.",
-          "In all three cases, the common thread is that the right location is distributed, small-scale, and close to users\u2014exactly the profile of a sub-5MW facility.",
+          "In all three cases, the common thread is that the right location is distributed, small-scale, and close to users\u2014exactly the profile of a distributed, mission-critical facility.",
         ],
       },
       {
         heading: "The Business Model for Inference Facilities",
         paragraphs: [
-          "The economics of inference-optimized sub-5MW facilities are attractive, but different from traditional colocation or enterprise data center models.",
+          "The economics of inference-optimized mission-critical facilities are attractive, but different from traditional colocation or enterprise data center models.",
           "Revenue per megawatt is higher because inference tenants are paying for GPU compute, not just power and space. A rack running eight high-end GPUs for inference generates significantly more economic value\u2014and can command higher pricing\u2014than a rack of general-purpose servers. This means a 2MW inference facility can generate revenue comparable to a 5\u201310MW traditional colocation facility.",
           "Tenant concentration is higher. A 2MW inference facility might serve 3\u20135 tenants rather than dozens. This simplifies operations but increases customer concentration risk. Smart operators mitigate this by diversifying across workload types: one tenant running consumer AI inference, another running enterprise analytics, a third using the facility for AI model fine-tuning and testing.",
           "Capital efficiency is favorable. Because inference facilities are smaller, they can be built faster and with less upfront capital. A well-executed 2MW facility can be operational in 12\u201318 months from site acquisition, compared to 24\u201336 months for a larger deployment. This means faster time to revenue and a shorter path to return on invested capital.",
@@ -302,19 +302,19 @@ const posts: Record<string, Post> = {
       {
         heading: "Planning Your Inference Facility",
         paragraphs: [
-          "For developers considering an inference-optimized sub-5MW build, the planning process should address several questions that don\u2019t arise in traditional data center development.",
+          "For developers considering an inference-optimized build, the planning process should address several questions that don\u2019t arise in traditional data center development.",
           "First, understand your target workload. Inference spans a wide range of compute profiles, from lightweight natural language processing that runs efficiently on CPUs to heavy computer vision and generative AI that demands the latest GPUs. Your workload determines your power density, cooling requirements, and network architecture. Building a facility optimized for 40 kW racks when your target tenants need 15 kW wastes capital; building for 15 kW when the market is moving to 40 kW limits your addressable market.",
           "Second, evaluate your network position carefully. Inference facilities live or die by their connectivity. Before committing to a site, map the fiber infrastructure, identify peering options, and confirm that you can deliver the latency profile your target tenants require. A site with abundant power but poor connectivity is not viable for inference.",
           "Third, plan for GPU lifecycle management. AI hardware evolves on 12\u201318 month cycles, with each generation delivering significant performance improvements. Your facility design needs to accommodate hardware refreshes without major infrastructure modifications. That means flexible power distribution, cooling systems that can adapt to changing heat loads, and rack layouts that support different GPU form factors.",
-          "Fourth, don\u2019t overbuild. The sub-5MW inference market rewards speed to market over perfection. A facility that\u2019s operational in 12 months at 1.5MW captures revenue and market position that a 3MW facility delivered in 24 months misses entirely. Design for expansion, but build in phases that match demand.",
+          "Fourth, don\u2019t overbuild. The distributed inference market rewards speed to market over perfection. A facility that\u2019s operational in 12 months at 1.5MW captures revenue and market position that a 3MW facility delivered in 24 months misses entirely. Design for expansion, but build in phases that match demand.",
         ],
       },
       {
         heading: "The Window of Opportunity",
         paragraphs: [
-          "The inference shift is creating a window of opportunity for sub-5MW developers that won\u2019t stay open indefinitely. Right now, demand for distributed inference capacity far exceeds supply. Hyperscalers are focused on massive training campuses and their own edge buildouts, leaving the independent sub-5MW segment underserved. Enterprises and AI companies that need inference capacity in specific geographies are looking for developers who can deliver.",
+          "The inference shift is creating a window of opportunity for mission-critical developers that won\u2019t stay open indefinitely. Right now, demand for distributed inference capacity far exceeds supply. Hyperscalers are focused on massive training campuses and their own edge buildouts, leaving the independent mission-critical segment underserved. Enterprises and AI companies that need inference capacity in specific geographies are looking for developers who can deliver.",
           "As the market matures, competition will increase. More developers will recognize the opportunity. Hyperscalers will extend their edge networks. Telecom operators will build out their own inference capacity. The developers who move now\u2014who secure sites with power and connectivity, build relationships with inference-hungry tenants, and deliver operational facilities\u2014will establish the market positions that late entrants will struggle to challenge.",
-          "The sub-5MW data center, long considered a niche segment overshadowed by hyperscale growth, is becoming the critical infrastructure layer for the AI era. The developers who understand this\u2014and build for it\u2014are positioning themselves at the center of the most consequential shift in computing infrastructure since the cloud.",
+          "The distributed mission-critical data center, long considered a niche segment overshadowed by hyperscale growth, is becoming the critical infrastructure layer for the AI era. The developers who understand this\u2014and build for it\u2014are positioning themselves at the center of the most consequential shift in computing infrastructure since the cloud.",
         ],
       },
     ],
@@ -322,7 +322,7 @@ const posts: Record<string, Post> = {
   },
   "modular-prefab-or-stick-built": {
     title:
-      "Modular, Prefab, or Stick-Built? A Decision Framework for Sub-5MW Data Centers",
+      "Modular, Prefab, or Stick-Built? A Decision Framework for Mission-Critical Data Centers",
     category: "Design",
     date: "February 20, 2026",
     readTime: "10 min read",
@@ -332,7 +332,7 @@ const posts: Record<string, Post> = {
       {
         paragraphs: [
           "Early in every data center project, the owner faces a decision that will shape the budget, timeline, operational characteristics, and expansion options of their facility for the next 20 years: how to build it. The three primary options\u2014traditional site-built construction, prefabricated modular systems, and fully factory-built modular data centers\u2014each carry distinct trade-offs that are poorly understood by most first-time developers.",
-          "The industry conversation around this decision has been dominated by marketing. Modular vendors emphasize speed and predictability. Traditional construction firms emphasize customization and long-term value. Prefab manufacturers split the difference. What\u2019s missing is an honest, owner-aligned framework that evaluates each approach against the specific parameters of a sub-5MW project\u2014not the parameters of a hyperscale campus where most of the published guidance originates.",
+          "The industry conversation around this decision has been dominated by marketing. Modular vendors emphasize speed and predictability. Traditional construction firms emphasize customization and long-term value. Prefab manufacturers split the difference. What\u2019s missing is an honest, owner-aligned framework that evaluates each approach against the specific parameters of your project\u2014not the parameters of a hyperscale campus where most of the published guidance originates.",
           "This post provides that framework. The right build methodology depends on your timeline, your site, your workload, your financing, and your expansion plans. There is no universally correct answer\u2014but there is almost certainly a correct answer for your project.",
         ],
       },
@@ -349,8 +349,8 @@ const posts: Record<string, Post> = {
         heading: "Timeline: The Modular Advantage Is Real but Conditional",
         paragraphs: [
           "The headline argument for modular construction is speed. A fully modular 2MW data center can be deployed in as little as 16\u201320 weeks from order to power-on, compared to 12\u201318 months for a traditional build. Prefabricated approaches fall in between, typically delivering in 6\u201312 months depending on the scope of factory-built components.",
-          "These timelines are real, but they come with important caveats. The 16\u201320 week modular timeline assumes the modules are in stock or already in the manufacturer\u2019s production queue. Current lead times for custom-configured modular units are running 6\u20139 months due to supply chain constraints on electrical components, generators, and cooling equipment. If you need a non-standard configuration\u2014and sub-5MW projects frequently do\u2014add another 2\u20134 months for engineering and production.",
-          "The modular timeline also assumes the site is ready. Site preparation\u2014grading, foundations, utility connections, fencing, access roads\u2014takes 3\u20136 months regardless of your build methodology. In many sub-5MW projects, the site work is the longest-lead item, not the building itself. A modular data center that arrives in 20 weeks is useless if the site won\u2019t be ready for 30 weeks.",
+          "These timelines are real, but they come with important caveats. The 16\u201320 week modular timeline assumes the modules are in stock or already in the manufacturer\u2019s production queue. Current lead times for custom-configured modular units are running 6\u20139 months due to supply chain constraints on electrical components, generators, and cooling equipment. If you need a non-standard configuration\u2014and mission-critical projects frequently do\u2014add another 2\u20134 months for engineering and production.",
+          "The modular timeline also assumes the site is ready. Site preparation\u2014grading, foundations, utility connections, fencing, access roads\u2014takes 3\u20136 months regardless of your build methodology. In many mission-critical projects, the site work is the longest-lead item, not the building itself. A modular data center that arrives in 20 weeks is useless if the site won\u2019t be ready for 30 weeks.",
           "Traditional construction offers an offsetting advantage: you can overlap the building design and site preparation phases more efficiently, and the design can be adapted to the site conditions as they\u2019re discovered during construction. With modular, the modules are designed and built in parallel with site prep\u2014but if site conditions change, the modules can\u2019t easily be modified.",
         ],
       },
@@ -358,9 +358,9 @@ const posts: Record<string, Post> = {
         heading: "Cost: More Nuanced Than the Brochures Suggest",
         paragraphs: [
           "The cost comparison between build methodologies is not as straightforward as vendor materials imply. Modular and prefabricated approaches typically show lower costs per kW of IT capacity in marketing materials, but these comparisons often exclude site preparation, utility infrastructure, and the premium for non-standard configurations.",
-          "For a standard-configuration sub-5MW deployment, fully modular construction generally delivers 5\u201315% lower total installed cost than traditional construction. The savings come from factory labor efficiencies, reduced on-site construction time, and the elimination of weather-related delays. However, this advantage erodes\u2014and can reverse\u2014when the project requires significant customization, unusual site conditions, or integration with existing infrastructure.",
-          "Traditional construction has a cost advantage for projects that involve building renovation or retrofit, integration with existing facilities, non-standard architectural requirements, or sites with unusual constraints that require custom engineering. Traditional construction is also more competitive for larger sub-5MW projects (3\u20135MW) where the per-unit economics of modular manufacturing are less favorable relative to the scale efficiencies of conventional construction.",
-          "Prefabricated approaches occupy a middle ground that can offer the best cost profile for many sub-5MW projects: factory-built electrical and mechanical systems (which capture the quality and schedule benefits of factory manufacturing) installed in a site-built shell (which provides architectural flexibility and site adaptation). This hybrid approach is increasingly popular in the sub-5MW segment because it balances cost efficiency with customization.",
+          "For a standard-configuration mission-critical deployment, fully modular construction generally delivers 5\u201315% lower total installed cost than traditional construction. The savings come from factory labor efficiencies, reduced on-site construction time, and the elimination of weather-related delays. However, this advantage erodes\u2014and can reverse\u2014when the project requires significant customization, unusual site conditions, or integration with existing infrastructure.",
+          "Traditional construction has a cost advantage for projects that involve building renovation or retrofit, integration with existing facilities, non-standard architectural requirements, or sites with unusual constraints that require custom engineering. Traditional construction is also more competitive for larger projects (3\u20135MW) where the per-unit economics of modular manufacturing are less favorable relative to the scale efficiencies of conventional construction.",
+          "Prefabricated approaches occupy a middle ground that can offer the best cost profile for many mission-critical projects: factory-built electrical and mechanical systems (which capture the quality and schedule benefits of factory manufacturing) installed in a site-built shell (which provides architectural flexibility and site adaptation). This hybrid approach is increasingly popular in the mission-critical segment because it balances cost efficiency with customization.",
         ],
       },
       {
@@ -386,18 +386,18 @@ const posts: Record<string, Post> = {
         paragraphs: [
           "Build methodology affects how you operate the facility for its entire lifespan, not just how you build it.",
           "Modular facilities can be more challenging to maintain because systems are densely packed within module enclosures. Accessing a failed component may require removing panels, working in confined spaces, or taking adjacent systems offline. Traditional site-built facilities typically provide more generous maintenance access and space for equipment replacement\u2014a meaningful advantage over a 20-year operational life.",
-          "Cooling efficiency varies by approach. Modular systems use integrated cooling that is optimized for the module\u2019s specific heat load, which can deliver excellent PUE when the modules are running at design capacity. Traditional facilities with central cooling plants have more flexibility to optimize cooling across varying loads and configurations. For sub-5MW facilities that may operate at partial load for extended periods, central cooling can deliver better year-round efficiency.",
+          "Cooling efficiency varies by approach. Modular systems use integrated cooling that is optimized for the module\u2019s specific heat load, which can deliver excellent PUE when the modules are running at design capacity. Traditional facilities with central cooling plants have more flexibility to optimize cooling across varying loads and configurations. For mission-critical facilities that may operate at partial load for extended periods, central cooling can deliver better year-round efficiency.",
           "Lifecycle management\u2014replacing end-of-life equipment, upgrading systems, adapting to new workloads\u2014is generally easier in traditional and prefab facilities where the building structure is independent of the MEP systems. In fully modular facilities, the module enclosure and the systems within it are integrated, which can make major equipment replacement more complex and costly.",
         ],
       },
       {
         heading: "The Decision Framework",
         paragraphs: [
-          "Based on these trade-offs, here\u2019s a structured approach to choosing your build methodology for a sub-5MW data center.",
+          "Based on these trade-offs, here\u2019s a structured approach to choosing your build methodology for a mission-critical data center.",
           "Lean toward fully modular when your timeline is the primary constraint and a standard configuration meets your requirements, when you need phased deployment with uncertain demand growth, when your site is a greenfield location without integration requirements, or when your target workload fits standard power density and cooling profiles.",
           "Lean toward prefabricated when you want factory quality for critical systems but need architectural flexibility, when you\u2019re retrofitting an existing building or integrating with existing infrastructure, when your project is in the 2\u20135MW range where prefab economics are most favorable, or when you need some customization but want to avoid full custom construction timelines.",
           "Lean toward traditional site-built when your project involves building renovation, unusual site conditions, or complex integration requirements, when long-term operational flexibility and maintainability are priorities, when you have confidence in your capacity requirements and don\u2019t need phased deployment, or when architectural requirements\u2014whether for community acceptance, corporate standards, or site constraints\u2014can\u2019t be met by modular form factors.",
-          "In practice, many successful sub-5MW projects use a hybrid approach: a site-built or prefab shell with factory-built electrical and mechanical systems. This captures the quality and schedule benefits of factory manufacturing while retaining the flexibility and operational advantages of a purpose-built facility.",
+          "In practice, many successful mission-critical projects use a hybrid approach: a site-built or prefab shell with factory-built electrical and mechanical systems. This captures the quality and schedule benefits of factory manufacturing while retaining the flexibility and operational advantages of a purpose-built facility.",
         ],
       },
       {
@@ -413,18 +413,18 @@ const posts: Record<string, Post> = {
   },
   "beyond-air-cooling": {
     title:
-      "Beyond Air Cooling: Navigating Liquid Cooling for GPU-Dense Sub-5MW Facilities",
+      "Beyond Air Cooling: Navigating Liquid Cooling for GPU-Dense Mission-Critical Facilities",
     category: "Cooling",
     date: "February 20, 2026",
     readTime: "10 min read",
     excerpt:
-      "AI hardware is pushing rack densities past what air can handle. Here\u2019s what sub-5MW operators need to know about liquid cooling before committing to an approach.",
+      "AI hardware is pushing rack densities past what air can handle. Here\u2019s what mission-critical operators need to know about liquid cooling before committing to an approach.",
     sections: [
       {
         paragraphs: [
           "For most of data center history, cooling was a solved problem. Cold air in, hot air out. Raise the floor, push conditioned air through perforated tiles, let it absorb heat from the servers, return it to the computer room air handler, cool it down, repeat. This approach\u2014with refinements like hot aisle/cold aisle containment and variable-speed fans\u2014has reliably cooled data centers for decades at rack densities of 5\u201315 kW.",
           "That era is ending. AI hardware has fundamentally changed the thermal equation. A single NVIDIA H100 GPU dissipates 700 watts. A rack of eight H100 servers draws 40\u201360 kW. Next-generation hardware is pushing toward 80\u2013130 kW per rack. At these densities, air simply cannot carry heat away fast enough. The physics are non-negotiable: air has roughly one three-thousandth the volumetric heat capacity of water. No amount of engineering cleverness can overcome that fundamental limitation.",
-          "For sub-5MW data center developers planning to serve AI workloads\u2014which, increasingly, means most sub-5MW developers\u2014the question is no longer whether to implement liquid cooling, but which approach, at what cost, and with what operational implications.",
+          "For mission-critical data center developers planning to serve AI workloads\u2014which, increasingly, means most data center developers\u2014the question is no longer whether to implement liquid cooling, but which approach, at what cost, and with what operational implications.",
         ],
       },
       {
@@ -438,7 +438,7 @@ const posts: Record<string, Post> = {
       {
         heading: "The Three Approaches to Liquid Cooling",
         paragraphs: [
-          "The liquid cooling market has consolidated around three primary approaches, each with distinct characteristics that matter for sub-5MW facility design.",
+          "The liquid cooling market has consolidated around three primary approaches, each with distinct characteristics that matter for mission-critical facility design.",
         ],
       },
       {
@@ -446,7 +446,7 @@ const posts: Record<string, Post> = {
         paragraphs: [
           "Direct-to-chip cooling attaches metal cold plates directly to the hottest components\u2014GPUs and CPUs\u2014with liquid flowing through channels in the plates to absorb heat. The rest of the server components (memory, storage, power supplies) continue to be air-cooled. This hybrid approach handles the highest heat sources with liquid while leaving the lower-density components on familiar air cooling.",
           "This is the most mature and widely deployed liquid cooling technology for GPU-dense environments. Every major server vendor offers direct-to-chip options, and the technology has years of production deployment history in high-performance computing. The infrastructure requirements are well-understood: in-row or overhead coolant distribution units (CDUs), facility water connections, leak detection systems, and manifolds at each rack.",
-          "For sub-5MW developers, direct-to-chip cooling offers the best balance of thermal performance, operational familiarity, and risk. Your operations team still manages air handling for the majority of components, with liquid cooling as an overlay for the GPUs. The facility still needs traditional air handling\u2014just less of it.",
+          "For mission-critical developers, direct-to-chip cooling offers the best balance of thermal performance, operational familiarity, and risk. Your operations team still manages air handling for the majority of components, with liquid cooling as an overlay for the GPUs. The facility still needs traditional air handling\u2014just less of it.",
           "Capital cost premium over air-only cooling runs $3,000\u2013$8,000 per kW of cooled IT load, depending on the scale and configuration. For a 2MW facility, that\u2019s $6\u2013$16 million in additional cooling infrastructure\u2014a significant but manageable premium given the revenue potential of high-density AI deployments.",
         ],
       },
@@ -464,7 +464,7 @@ const posts: Record<string, Post> = {
           "Immersion cooling submerges entire servers in a thermally conductive, electrically non-conductive liquid. Single-phase immersion uses a liquid that remains in liquid state, with heat transferred to a facility water loop via heat exchangers. Two-phase immersion uses a liquid that boils at low temperature, with the phase change absorbing enormous amounts of heat\u2014the vapor is then condensed and returned to the tank.",
           "Immersion cooling offers the highest thermal performance of any approach. It can handle rack densities exceeding 100 kW, eliminates the need for server fans entirely (reducing energy consumption and noise), and provides extremely uniform temperature distribution across all components. Two-phase immersion is particularly efficient because the boiling process naturally concentrates cooling at the hottest spots.",
           "However, immersion cooling is the most operationally disruptive approach. Servers must be specifically designed or modified for immersion. Standard drives, connectors, and labels may not be compatible with the cooling fluid. Performing maintenance means extracting equipment from the liquid, which is messy and time-consuming. The cooling fluid itself is expensive\u2014$15,000\u2013$50,000 or more to fill a single tank depending on the fluid type\u2014and some fluids, particularly fluorocarbon-based two-phase coolants, face growing environmental scrutiny related to PFAS regulations.",
-          "For sub-5MW developers, immersion cooling is a high-reward, high-complexity option. It makes sense when the deployment is purpose-built for a specific high-density workload with a committed tenant who is prepared to operate in an immersion environment. It\u2019s a harder sell for multi-tenant or speculative builds where tenant requirements may vary.",
+          "For mission-critical developers, immersion cooling is a high-reward, high-complexity option. It makes sense when the deployment is purpose-built for a specific high-density workload with a committed tenant who is prepared to operate in an immersion environment. It\u2019s a harder sell for multi-tenant or speculative builds where tenant requirements may vary.",
         ],
       },
       {
@@ -481,7 +481,7 @@ const posts: Record<string, Post> = {
         heading: "The Cost Equation",
         paragraphs: [
           "Liquid cooling adds capital cost but can reduce operating cost\u2014and the net economic impact depends on your specific deployment.",
-          "Capital cost premiums range from 15\u201330% over air-cooled facilities of equivalent IT capacity. The premium covers the liquid cooling infrastructure itself (CDUs, piping, manifolds, leak detection) plus the facility modifications required to support it (structural reinforcement, plumbing, modified electrical distribution). For a 2MW sub-5MW facility, expect $2\u2013$6 million in additional capital beyond an air-cooled build.",
+          "Capital cost premiums range from 15\u201330% over air-cooled facilities of equivalent IT capacity. The premium covers the liquid cooling infrastructure itself (CDUs, piping, manifolds, leak detection) plus the facility modifications required to support it (structural reinforcement, plumbing, modified electrical distribution). For a 2MW facility, expect $2\u2013$6 million in additional capital beyond an air-cooled build.",
           "Operating cost savings come from two sources. First, liquid cooling is more energy-efficient than air cooling at high densities\u2014typically delivering PUE improvements of 0.05\u20130.15. For a 2MW facility, that translates to $100,000\u2013$400,000 in annual energy savings depending on your power rate. Second, eliminating or reducing server fans reduces IT power consumption by 5\u201310%, which is a direct operating expense reduction for tenants.",
           "The payback period for liquid cooling capital investment is typically 3\u20137 years, depending on power costs, density, and utilization. In markets with high power costs ($0.10+/kWh), the payback is faster. In markets with low power costs and moderate density, the economic case is weaker\u2014but the enablement case (you literally cannot air-cool 60 kW racks) may override economic optimization.",
         ],
@@ -490,13 +490,13 @@ const posts: Record<string, Post> = {
         heading: "Future-Proofing Your Cooling Strategy",
         paragraphs: [
           "GPU power consumption has roughly doubled with each generation over the past four years, and there\u2019s no indication this trend is slowing. A facility designed for today\u2019s 40 kW racks will face 60\u201380 kW racks within two years and potentially 100+ kW racks within four. Your cooling infrastructure needs to accommodate this trajectory.",
-          "The most resilient strategy for sub-5MW developers is to design the facility\u2019s water infrastructure\u2014piping, pumping capacity, heat rejection\u2014for the maximum density you might support over the facility\u2019s life, while deploying only the cooling distribution equipment needed for day-one densities. Oversizing the backbone infrastructure by 50\u2013100% adds 5\u201310% to initial capital cost but avoids the far more expensive prospect of retrofitting piping and heat rejection in an operating facility.",
-          "Direct-to-chip cooling is the safest bet for most sub-5MW deployments today. It handles current GPU densities, scales well to next-generation hardware, is supported by all major server vendors, and maintains enough operational familiarity that your team can manage it without a complete skill set overhaul. If your deployment grows to densities that overwhelm direct-to-chip, immersion can be added alongside it\u2014the facility water infrastructure serves both approaches.",
+          "The most resilient strategy for mission-critical developers is to design the facility\u2019s water infrastructure\u2014piping, pumping capacity, heat rejection\u2014for the maximum density you might support over the facility\u2019s life, while deploying only the cooling distribution equipment needed for day-one densities. Oversizing the backbone infrastructure by 50\u2013100% adds 5\u201310% to initial capital cost but avoids the far more expensive prospect of retrofitting piping and heat rejection in an operating facility.",
+          "Direct-to-chip cooling is the safest bet for most mission-critical deployments today. It handles current GPU densities, scales well to next-generation hardware, is supported by all major server vendors, and maintains enough operational familiarity that your team can manage it without a complete skill set overhaul. If your deployment grows to densities that overwhelm direct-to-chip, immersion can be added alongside it\u2014the facility water infrastructure serves both approaches.",
           "The one thing you should not do is build an air-only facility and plan to retrofit liquid cooling later. Retrofitting an operating data center with liquid cooling infrastructure is 2\u20133x more expensive than building it in from the start, requires extended downtime, and often reveals structural and spatial constraints that limit the retrofit\u2019s effectiveness. If there\u2019s any chance your facility will serve AI workloads\u2014and in 2026, there is\u2014design for liquid cooling from day one, even if you don\u2019t deploy it immediately.",
         ],
       },
     ],
-    cta: "NextGen Mission Critical\u2019s design management services include cooling strategy consulting that future-proofs sub-5MW facilities for high-density AI deployments\u2014from technology selection through commissioning.",
+    cta: "NextGen Mission Critical\u2019s design management services include cooling strategy consulting that future-proofs mission-critical facilities for high-density AI deployments\u2014from technology selection through commissioning.",
   },
   "winning-community-support": {
     title:
@@ -510,27 +510,27 @@ const posts: Record<string, Post> = {
       {
         paragraphs: [
           "In 2025, data center development ran headfirst into a wall that no amount of capital or engineering talent can overcome: community opposition. Across the United States and Europe, proposed data center projects were delayed, downsized, or killed outright by organized resistance from local residents, municipal governments, and environmental groups. Northern Virginia\u2014home to the world\u2019s densest concentration of data centers\u2014saw multiple jurisdictions impose moratoriums on new development. Similar pushback emerged in markets from suburban Atlanta to rural Oregon.",
-          "For hyperscale operators with dedicated government affairs teams and multi-year community engagement budgets, these headwinds are manageable. For sub-5MW developers\u2014often first-time builders without political infrastructure or community relationships\u2014a permitting fight can be existential. A six-month delay waiting for a special use permit can blow your financing timeline. A zoning denial sends you back to site selection with sunk costs and lost momentum.",
-          "The good news is that sub-5MW projects have natural advantages in the community engagement process. They\u2019re smaller, quieter, less resource-intensive, and easier to integrate into existing communities than hyperscale campuses. But those advantages only matter if you know how to communicate them\u2014and if you engage the community before opposition organizes.",
+          "For hyperscale operators with dedicated government affairs teams and multi-year community engagement budgets, these headwinds are manageable. For independent developers\u2014often first-time builders without political infrastructure or community relationships\u2014a permitting fight can be existential. A six-month delay waiting for a special use permit can blow your financing timeline. A zoning denial sends you back to site selection with sunk costs and lost momentum.",
+          "The good news is that smaller-scale projects have natural advantages in the community engagement process. They\u2019re smaller, quieter, less resource-intensive, and easier to integrate into existing communities than hyperscale campuses. But those advantages only matter if you know how to communicate them\u2014and if you engage the community before opposition organizes.",
         ],
       },
       {
         heading: "Why Communities Push Back",
         paragraphs: [
           "Understanding community opposition starts with understanding what residents actually worry about. The concerns are not irrational, and treating them as obstacles to overcome rather than legitimate issues to address is the fastest path to a denial.",
-          "Noise is the number-one complaint in almost every data center permitting fight. Generators, cooling equipment, and backup power systems produce continuous mechanical noise that can be audible well beyond the property line. For a hyperscale campus running dozens of generators and industrial chillers, the noise impact is significant. Sub-5MW facilities produce substantially less noise, but \u201csubstantially less\u201d is not the same as \u201cnone,\u201d and residents who haven\u2019t lived near a data center don\u2019t have a reference point for what to expect.",
-          "Water consumption concerns have escalated dramatically. Data centers using evaporative cooling can consume millions of gallons of water annually, which puts them in direct competition with residential water needs in drought-prone regions. This concern is amplified by media coverage of hyperscale facilities and their water footprints, even though sub-5MW facilities use a fraction of the water.",
+          "Noise is the number-one complaint in almost every data center permitting fight. Generators, cooling equipment, and backup power systems produce continuous mechanical noise that can be audible well beyond the property line. For a hyperscale campus running dozens of generators and industrial chillers, the noise impact is significant. Smaller-scale facilities produce substantially less noise, but \u201csubstantially less\u201d is not the same as \u201cnone,\u201d and residents who haven\u2019t lived near a data center don\u2019t have a reference point for what to expect.",
+          "Water consumption concerns have escalated dramatically. Data centers using evaporative cooling can consume millions of gallons of water annually, which puts them in direct competition with residential water needs in drought-prone regions. This concern is amplified by media coverage of hyperscale facilities and their water footprints, even though smaller-scale facilities use a fraction of the water.",
           "Visual and aesthetic impact matters more than engineers typically acknowledge. Data centers are industrial facilities, and they look like industrial facilities. In residential or mixed-use areas, a windowless concrete box surrounded by a security fence and generators is not what neighbors envisioned when they bought their homes. The \u201cit\u2019s just a building\u201d argument doesn\u2019t resonate with people who see property values and neighborhood character at stake.",
           "Economic skepticism rounds out the opposition playbook. Data centers create relatively few permanent jobs compared to the land they occupy and the infrastructure they consume. A 2MW data center might employ 5\u201310 full-time staff, which is hard to justify against the traffic, noise, and visual impact when neighbors compare it to the office park or retail development the site could otherwise support.",
         ],
       },
       {
-        heading: "The Sub-5MW Advantage",
+        heading: "The Smaller-Scale Advantage",
         paragraphs: [
-          "Sub-5MW developers have a genuine structural advantage in the permitting process, but most fail to leverage it effectively.",
+          "Smaller-scale developers have a genuine structural advantage in the permitting process, but most fail to leverage it effectively.",
           "Scale is the most obvious advantage. A 2MW data center is not a 200MW hyperscale campus. The noise footprint is smaller. The water consumption is lower. The visual impact is more contained. The traffic impact during both construction and operation is minimal. These are real differences that change the cost-benefit calculus for a community\u2014but only if you quantify them and communicate them clearly.",
-          "Flexibility in design is another advantage. A sub-5MW facility can be architecturally designed to blend with its surroundings in ways that hyperscale campuses cannot. Facade treatments, landscaping, setbacks, and building orientation can be tailored to the specific community context. Some of the most successfully permitted sub-5MW facilities are ones that neighbors didn\u2019t recognize as data centers at all.",
-          "Economic targeting is possible at the sub-5MW scale in ways that larger developments can\u2019t replicate. You can commit to hiring local contractors for construction, partner with community colleges for operations training, or offer shared infrastructure\u2014backup power for critical community facilities, fiber connectivity for local schools\u2014that creates tangible community benefit beyond tax revenue.",
+          "Flexibility in design is another advantage. A mission-critical facility can be architecturally designed to blend with its surroundings in ways that hyperscale campuses cannot. Facade treatments, landscaping, setbacks, and building orientation can be tailored to the specific community context. Some of the most successfully permitted data center facilities are ones that neighbors didn\u2019t recognize as data centers at all.",
+          "Economic targeting is possible at smaller scales in ways that larger developments can\u2019t replicate. You can commit to hiring local contractors for construction, partner with community colleges for operations training, or offer shared infrastructure\u2014backup power for critical community facilities, fiber connectivity for local schools\u2014that creates tangible community benefit beyond tax revenue.",
         ],
       },
       {
@@ -548,7 +548,7 @@ const posts: Record<string, Post> = {
           "Design decisions made early in the project can eliminate or mitigate the concerns that drive community opposition. Addressing these in the design phase is dramatically cheaper and more effective than fighting them in the permitting process.",
           "Noise mitigation starts with equipment selection and site layout. Place generators and cooling equipment on the side of the building farthest from residential properties. Specify low-noise equipment variants even when they cost 10\u201320% more\u2014the premium is trivial compared to the cost of a permitting delay. Design sound walls and acoustical enclosures into the project from the start. Commission a professional noise study that models sound levels at property lines under all operating conditions, including generator testing and emergency operations.",
           "For cooling, strongly consider closed-loop or dry cooling systems that eliminate or minimize water consumption, even if they carry a cost premium. Being able to say \u201cour facility uses zero water\u201d neutralizes one of the most potent community objections. If evaporative cooling is economically necessary, quantify the water consumption in terms residents can relate to\u2014\u201cour annual water use is equivalent to X residential homes\u201d\u2014and commit to water offset or conservation programs.",
-          "Invest in architecture and landscaping. A well-designed sub-5MW facility with quality exterior materials, mature landscaping, and thoughtful lighting can be an aesthetic improvement over many by-right commercial developments. Spend the money on the building facade, screen walls, and site landscaping. It\u2019s the highest-ROI investment you can make in the permitting process.",
+          "Invest in architecture and landscaping. A well-designed data center facility with quality exterior materials, mature landscaping, and thoughtful lighting can be an aesthetic improvement over many by-right commercial developments. Spend the money on the building facade, screen walls, and site landscaping. It\u2019s the highest-ROI investment you can make in the permitting process.",
           "Plan for construction impact. Construction traffic, noise, and dust are temporary but can generate lasting ill will if not managed. Commit to specific construction hours, truck routing, dust control measures, and a community liaison who is available to address complaints in real time during the construction phase.",
         ],
       },
@@ -578,7 +578,7 @@ const posts: Record<string, Post> = {
           "Developers who master the permitting process develop a significant competitive advantage. In markets where data center development is increasingly contentious, the ability to secure permits efficiently and maintain community relationships becomes a moat that protects your projects and enables future development.",
           "Build a track record of responsible development. One well-executed project that delivers on its community commitments\u2014noise levels as promised, construction managed professionally, community benefits delivered\u2014creates goodwill that smooths permitting for your next project in the same jurisdiction.",
           "Develop relationships with municipal staff and elected officials as a long-term investment, not a project-specific tactic. Be a resource on data center development for local government. Offer to educate planning staff on what data centers are, how they operate, and what legitimate concerns look like. Municipalities that understand data centers are much easier to work with than ones operating from newspaper headlines and hyperscale horror stories.",
-          "The developers who treat permitting as an obstacle to push through will find the process increasingly difficult. The developers who treat community engagement as a core competency will find it increasingly easy. In the sub-5MW market, where projects are small enough to integrate genuinely into communities, the community engagement approach isn\u2019t just good strategy\u2014it\u2019s the right way to build.",
+          "The developers who treat permitting as an obstacle to push through will find the process increasingly difficult. The developers who treat community engagement as a core competency will find it increasingly easy. In the mission-critical market, where projects are small enough to integrate genuinely into communities, the community engagement approach isn\u2019t just good strategy\u2014it\u2019s the right way to build.",
         ],
       },
     ],
@@ -586,25 +586,25 @@ const posts: Record<string, Post> = {
   },
   "controlling-costs-in-data-center-construction": {
     title:
-      "Controlling Costs in the $11.3M-per-MW Era: A Budget Management Playbook for Sub-5MW Builds",
+      "Controlling Costs in the $11.3M-per-MW Era: A Budget Management Playbook for Mission-Critical Builds",
     category: "Cost",
     date: "February 20, 2026",
     readTime: "10 min read",
     excerpt:
-      "Data center construction costs have reached historic highs. Here\u2019s a practical playbook for sub-5MW developers to manage budgets without sacrificing quality or reliability.",
+      "Data center construction costs have reached historic highs. Here\u2019s a practical playbook for mission-critical developers to manage budgets without sacrificing quality or reliability.",
     sections: [
       {
         paragraphs: [
           "Global data center construction costs crossed $11.3 million per megawatt in 2025, a figure that would have been unthinkable five years ago. The drivers are structural: material costs for steel, copper, and concrete remain elevated above pre-pandemic levels. Skilled labor in the electrical and mechanical trades is scarce and commanding premium wages. Lead times for critical equipment\u2014switchgear, generators, transformers, cooling systems\u2014have stretched from weeks to months, and in some cases over a year. Supply chain disruptions that were supposed to be temporary have become permanent features of the construction landscape.",
-          "For hyperscale operators ordering billions of dollars in equipment, these cost pressures are absorbed by scale and purchasing leverage. For sub-5MW developers, they\u2019re existential. A 3MW facility at $11.3M per MW represents a $34 million project. A 15% cost overrun\u2014common in projects without rigorous budget management\u2014adds $5 million. For most sub-5MW developers, that\u2019s the difference between a viable project and a stranded investment.",
+          "For hyperscale operators ordering billions of dollars in equipment, these cost pressures are absorbed by scale and purchasing leverage. For mission-critical developers, they\u2019re existential. A 3MW facility at $11.3M per MW represents a $34 million project. A 15% cost overrun\u2014common in projects without rigorous budget management\u2014adds $5 million. For most independent developers, that\u2019s the difference between a viable project and a stranded investment.",
           "Controlling costs in this environment requires more than hope and negotiation. It requires a systematic approach to budget management that starts before design begins and continues through commissioning. This is the playbook.",
         ],
       },
       {
         heading: "Start with an Honest Budget",
         paragraphs: [
-          "The most common budgeting mistake in sub-5MW data center development is anchoring to outdated or unrealistic cost assumptions. Developers often build their pro formas using benchmark data from two or three years ago, industry averages that reflect hyperscale economics, or contractor estimates provided before scope is fully defined. All three approaches understate actual costs.",
-          "A realistic budget for a sub-5MW data center in 2026 starts with current market pricing for the major cost categories: site acquisition and preparation, building construction or shell lease, MEP systems (mechanical, electrical, plumbing), IT infrastructure (racks, cabling, connectivity), and soft costs (design, permitting, project management, commissioning). Each of these categories should be priced using current market data, not historical benchmarks.",
+          "The most common budgeting mistake in mission-critical data center development is anchoring to outdated or unrealistic cost assumptions. Developers often build their pro formas using benchmark data from two or three years ago, industry averages that reflect hyperscale economics, or contractor estimates provided before scope is fully defined. All three approaches understate actual costs.",
+          "A realistic budget for a mission-critical data center in 2026 starts with current market pricing for the major cost categories: site acquisition and preparation, building construction or shell lease, MEP systems (mechanical, electrical, plumbing), IT infrastructure (racks, cabling, connectivity), and soft costs (design, permitting, project management, commissioning). Each of these categories should be priced using current market data, not historical benchmarks.",
           "Build contingency into the budget from day one. Industry standard for data center construction is 10\u201315% contingency on hard costs. For first-time developers or projects with significant site risk, 15\u201320% is more appropriate. This isn\u2019t pessimism\u2014it\u2019s realism. Change orders, unforeseen site conditions, equipment substitutions, and schedule delays are not hypothetical risks. They happen on every project. The question is whether your budget accounts for them.",
           "Separate the budget into categories with different certainty levels. Site costs can be estimated with high accuracy once you\u2019ve completed due diligence. Equipment costs are moderately certain once you\u2019ve received vendor quotes. Labor costs are inherently uncertain because they depend on local market conditions at the time of construction, not when the budget was prepared. Weight your contingency toward the less-certain categories.",
         ],
@@ -621,7 +621,7 @@ const posts: Record<string, Post> = {
       {
         heading: "Procurement Strategy",
         paragraphs: [
-          "For sub-5MW projects, procurement strategy can shift the total project cost by 10\u201320%. The difference between good and poor procurement is often larger than the contingency budget.",
+          "For mission-critical projects, procurement strategy can shift the total project cost by 10\u201320%. The difference between good and poor procurement is often larger than the contingency budget.",
           "Buy long-lead equipment early. Switchgear, generators, transformers, and cooling equipment have lead times of 6\u201318 months. Equipment prices generally increase over time, and equipment ordered late delays the project schedule\u2014which has its own cost in extended general conditions, delayed revenue, and increased financing cost. The optimal strategy is to finalize specifications for long-lead items during design development, solicit competitive bids, and place orders as early as financing allows, even before construction documents are complete.",
           "Leverage competitive bidding but don\u2019t optimize solely on price. For specialty data center systems\u2014electrical distribution, cooling, controls\u2014the lowest bidder is not always the best value. Evaluate contractors and vendors on their mission-critical experience, quality track record, and ability to execute on your timeline. A contractor who is $200,000 cheaper but causes two months of schedule delay costs you far more in lost revenue than the savings.",
           "Consolidate where it makes sense. Buying switchgear, generators, and power distribution from a single vendor can yield 5\u201310% package discounts and simplifies coordination. Similarly, a single mechanical contractor handling both the chilled water plant and the air handling units eliminates the finger-pointing that occurs when split-scope contracts have interface problems.",
@@ -641,7 +641,7 @@ const posts: Record<string, Post> = {
       {
         heading: "Schedule as a Cost Driver",
         paragraphs: [
-          "In data center construction, time is literally money. Every month of extended construction adds general conditions cost (site supervision, temporary power, equipment rental, insurance), delays revenue from the completed facility, and extends the period of construction financing. For a typical 3MW sub-5MW project, each month of schedule extension costs $150,000\u2013$300,000 in direct and indirect costs.",
+          "In data center construction, time is literally money. Every month of extended construction adds general conditions cost (site supervision, temporary power, equipment rental, insurance), delays revenue from the completed facility, and extends the period of construction financing. For a typical 3MW project, each month of schedule extension costs $150,000\u2013$300,000 in direct and indirect costs.",
           "The most effective schedule management technique is identifying and protecting the critical path. In most data center projects, the critical path runs through the electrical systems: utility connection, switchgear installation, generator commissioning, and power distribution. Delays in the electrical sequence delay everything downstream, including cooling system commissioning and IT infrastructure deployment.",
           "Manage the schedule weekly, not monthly. Data center construction schedules can slip imperceptibly\u2014a day here, two days there\u2014until the accumulated delays are measured in weeks. Weekly schedule reviews that compare actual progress to planned progress, identify slippages early, and implement corrective actions prevent small delays from compounding into major overruns.",
           "Pre-commissioning planning should start during construction, not after it. The commissioning phase is where most schedules blow up because it\u2019s the phase where everything must work together for the first time. Issues discovered during commissioning\u2014incorrect control sequences, undersized piping, misaligned equipment\u2014require rework that can add weeks or months. Starting commissioning planning early\u2014including pre-functional testing during installation\u2014catches issues before they become schedule-critical.",
@@ -650,18 +650,18 @@ const posts: Record<string, Post> = {
       {
         heading: "Cost Benchmarks for 2026",
         paragraphs: [
-          "For planning purposes, sub-5MW data center developers should use the following approximate cost ranges for projects breaking ground in 2026. These reflect current market conditions and assume a Tier III equivalent facility with N+1 redundancy in the mechanical and electrical systems.",
+          "For planning purposes, mission-critical data center developers should use the following approximate cost ranges for projects breaking ground in 2026. These reflect current market conditions and assume a Tier III equivalent facility with N+1 redundancy in the mechanical and electrical systems.",
           "Shell construction (including site preparation, structural, and architectural) ranges from $150\u2013$300 per square foot, depending on whether the project is greenfield, retrofit, or modular. Electrical infrastructure (utility service, switchgear, generators, UPS, power distribution) runs $3.5\u2013$5.5 million per MW of IT load. Mechanical systems (cooling, ventilation, plumbing, fire suppression) cost $2\u2013$4 million per MW, with liquid cooling at the higher end. Soft costs (design, permitting, project management, commissioning) typically represent 12\u201318% of hard costs.",
-          "Total installed cost for a sub-5MW facility in 2026 ranges from $9\u2013$14 million per MW, depending on location, cooling approach, redundancy level, and build methodology. The wide range reflects real variation\u2014a 1MW edge facility with air cooling in a low-cost labor market will land at the bottom of the range, while a 5MW facility with liquid cooling in a constrained market will approach the top.",
+          "Total installed cost for a mission-critical facility in 2026 ranges from $9\u2013$14 million per MW, depending on location, cooling approach, redundancy level, and build methodology. The wide range reflects real variation\u2014a 1MW edge facility with air cooling in a low-cost labor market will land at the bottom of the range, while a 5MW facility with liquid cooling in a constrained market will approach the top.",
           "These benchmarks should be used as sanity checks, not as budgets. Your actual costs will depend on your specific site, design, market, and team. Build your budget from detailed estimates, not industry averages.",
         ],
       },
       {
         heading: "The Owner\u2019s Rep as Budget Guardian",
         paragraphs: [
-          "Budget management in data center construction is a full-time discipline that requires construction cost expertise, market intelligence, and the authority to challenge decisions that inflate cost without improving performance. Most sub-5MW developers don\u2019t have this capability in-house\u2014which is why independent budget oversight is one of the highest-value functions an Owner\u2019s Representative provides.",
+          "Budget management in data center construction is a full-time discipline that requires construction cost expertise, market intelligence, and the authority to challenge decisions that inflate cost without improving performance. Most independent developers don\u2019t have this capability in-house\u2014which is why independent budget oversight is one of the highest-value functions an Owner\u2019s Representative provides.",
           "The Owner\u2019s Rep maintains an independent cost model, separate from the contractor\u2019s budget. They review every change order, challenge every specification that drives unnecessary cost, and provide the owner with an honest assessment of where the budget stands at every stage. They\u2019re the one person on the project whose job is to protect the owner\u2019s money\u2014not to protect a design decision, not to maintain a contractor relationship, not to sell a piece of equipment.",
-          "In the $11.3M-per-MW era, the margin for error in sub-5MW data center development is thin. The developers who deliver projects on budget will be the ones who treat cost management as a discipline, not an afterthought\u2014and who have independent, owner-aligned oversight from the first budget estimate through the final invoice.",
+          "In the $11.3M-per-MW era, the margin for error in mission-critical data center development is thin. The developers who deliver projects on budget will be the ones who treat cost management as a discipline, not an afterthought\u2014and who have independent, owner-aligned oversight from the first budget estimate through the final invoice.",
         ],
       },
     ],
@@ -669,7 +669,7 @@ const posts: Record<string, Post> = {
   },
   "the-commissioning-playbook": {
     title:
-      "The Commissioning Playbook: Ensuring Your Sub-5MW Data Center Delivers on Day One",
+      "The Commissioning Playbook: Ensuring Your Data Center Delivers on Day One",
     category: "Commissioning",
     date: "February 20, 2026",
     readTime: "11 min read",
@@ -680,7 +680,7 @@ const posts: Record<string, Post> = {
         paragraphs: [
           "Of all the phases in a data center build, commissioning is the one most consistently underestimated, underfunded, and mismanaged. It\u2019s also the phase that matters most. Commissioning is the systematic process of verifying that every system in your facility\u2014electrical, mechanical, controls, fire protection, security\u2014operates as designed, under load, including under failure conditions. It\u2019s the difference between a building that looks done and a facility that actually works.",
           "The industry is littered with cautionary tales. Data centers that passed commissioning only to experience catastrophic failures in the first month of operation. Facilities where backup generators didn\u2019t start under real load conditions. Cooling systems that maintained temperature at 50% utilization but failed at 80%. Automatic transfer switches that worked in isolation but not when the upstream and downstream systems were operating simultaneously. These aren\u2019t edge cases\u2014they\u2019re the predictable result of inadequate commissioning.",
-          "For sub-5MW facilities, the stakes are especially high. A hyperscale campus with redundant buildings can absorb a failure in one facility. A 2MW data center has no fallback. When it goes down, everything it supports goes dark. Rigorous commissioning isn\u2019t an expense to minimize\u2014it\u2019s the final and most critical investment in reliability.",
+          "For mission-critical facilities, the stakes are especially high. A hyperscale campus with redundant buildings can absorb a failure in one facility. A 2MW data center has no fallback. When it goes down, everything it supports goes dark. Rigorous commissioning isn\u2019t an expense to minimize\u2014it\u2019s the final and most critical investment in reliability.",
         ],
       },
       {
@@ -712,7 +712,7 @@ const posts: Record<string, Post> = {
         heading: "Level 1: Factory Witness Testing",
         paragraphs: [
           "Before equipment ships, critical systems should be tested at the manufacturer\u2019s facility with the owner\u2019s commissioning agent present. This includes generators, UPS systems, switchgear, and major cooling equipment. Factory testing verifies that the equipment meets specifications before it arrives on site, when deficiencies can be corrected at the factory\u2019s cost and without impacting the construction schedule.",
-          "Factory witness testing is frequently skipped in sub-5MW projects to save time and travel costs. This is a false economy. Discovering that a generator doesn\u2019t meet its rated output specification at the factory is an inconvenience. Discovering it on site, after installation, is a schedule disaster.",
+          "Factory witness testing is frequently skipped in mission-critical projects to save time and travel costs. This is a false economy. Discovering that a generator doesn\u2019t meet its rated output specification at the factory is an inconvenience. Discovering it on site, after installation, is a schedule disaster.",
         ],
       },
       {
@@ -733,9 +733,9 @@ const posts: Record<string, Post> = {
         heading: "Level 4: Integrated Systems Testing",
         paragraphs: [
           "IST is the commissioning phase that separates a data center from a commercial building. This is where you verify that the facility works as a system, not just as a collection of components.",
-          "The core of IST is failure scenario testing. You systematically simulate every planned failure mode and verify that the facility responds correctly. A typical IST sequence for a sub-5MW facility includes: loss of primary utility feed with generator start and ATS transfer under load; loss of a single UPS module with load transfer to the remaining module; loss of a single chiller or cooling unit with standby unit activation; simultaneous loss of power and cooling to verify that the systems interact correctly during recovery; emergency power off (EPO) to verify the facility shuts down safely when required.",
+          "The core of IST is failure scenario testing. You systematically simulate every planned failure mode and verify that the facility responds correctly. A typical IST sequence for a mission-critical facility includes: loss of primary utility feed with generator start and ATS transfer under load; loss of a single UPS module with load transfer to the remaining module; loss of a single chiller or cooling unit with standby unit activation; simultaneous loss of power and cooling to verify that the systems interact correctly during recovery; emergency power off (EPO) to verify the facility shuts down safely when required.",
           "Each scenario is scripted in detail: the initial conditions, the failure to be induced, the expected system response, the monitoring points to be observed, and the acceptance criteria. The commissioning team walks through each scenario step by step, recording data at every stage. Any deviation from expected behavior is documented, investigated, and resolved before proceeding.",
-          "IST typically takes 2\u20134 weeks for a sub-5MW facility and should be conducted with the facility at realistic load levels. Testing at no-load or minimal load doesn\u2019t replicate real operating conditions and can mask issues that only appear under load\u2014thermal performance, voltage regulation under transient conditions, and generator behavior under block loading.",
+          "IST typically takes 2\u20134 weeks for a mission-critical facility and should be conducted with the facility at realistic load levels. Testing at no-load or minimal load doesn\u2019t replicate real operating conditions and can mask issues that only appear under load\u2014thermal performance, voltage regulation under transient conditions, and generator behavior under block loading.",
         ],
       },
       {
@@ -749,7 +749,7 @@ const posts: Record<string, Post> = {
       {
         heading: "Common Commissioning Failures",
         paragraphs: [
-          "Even when commissioning is planned and budgeted, several failure patterns recur in sub-5MW projects.",
+          "Even when commissioning is planned and budgeted, several failure patterns recur in mission-critical projects.",
           "Compressed timelines are the most common. When construction runs long\u2014and it usually does\u2014commissioning absorbs the schedule compression. Instead of the planned 6\u20138 weeks, the team gets 3\u20134 weeks and is pressured to skip or abbreviate tests. This is exactly backwards: a compressed construction schedule increases the likelihood of installation defects, which means commissioning should be more thorough, not less.",
           "Testing at unrealistic conditions undermines the entire purpose. IST conducted at 20% load doesn\u2019t verify that the cooling system can handle 80% load. Generator testing at ambient temperature doesn\u2019t verify performance on a 105-degree day. Insist on realistic test conditions even when they\u2019re logistically inconvenient.",
           "Insufficient documentation renders commissioning ephemeral. If the results aren\u2019t documented in detail\u2014including the test conditions, acceptance criteria, observed results, and any deficiencies found and resolved\u2014the commissioning knowledge walks out the door with the commissioning team. The operations team inherits a facility they don\u2019t fully understand.",
@@ -759,28 +759,28 @@ const posts: Record<string, Post> = {
       {
         heading: "Budgeting for Commissioning",
         paragraphs: [
-          "Commissioning typically costs 2\u20134% of total project cost for a sub-5MW data center, or approximately $200,000\u2013$800,000 depending on the facility size, complexity, and redundancy level. This includes the commissioning agent\u2019s fees, load bank rental, fuel for generator testing, temporary cooling for load testing, and the labor for the contractor\u2019s team to support the testing process.",
+          "Commissioning typically costs 2\u20134% of total project cost for a mission-critical data center, or approximately $200,000\u2013$800,000 depending on the facility size, complexity, and redundancy level. This includes the commissioning agent\u2019s fees, load bank rental, fuel for generator testing, temporary cooling for load testing, and the labor for the contractor\u2019s team to support the testing process.",
           "This investment pays for itself many times over. A single undetected deficiency that causes an outage in the first year of operation can cost more than the entire commissioning budget in lost revenue, SLA penalties, and emergency repairs. The facilities that experience the fewest operational issues in their first five years are, consistently, the ones that were commissioned most rigorously.",
-          "Budget commissioning from the beginning of the project, not as a line item to be added (or cut) later. Include it in the project schedule with realistic duration\u2014typically 6\u20138 weeks for a sub-5MW facility\u2014and protect that schedule from compression when construction runs long.",
+          "Budget commissioning from the beginning of the project, not as a line item to be added (or cut) later. Include it in the project schedule with realistic duration\u2014typically 6\u20138 weeks for a mission-critical facility\u2014and protect that schedule from compression when construction runs long.",
         ],
       },
     ],
-    cta: "NextGen Mission Critical manages the entire commissioning process for sub-5MW data centers\u2014from Cx plan development through IST and turnover\u2014ensuring your facility performs on Day One.",
+    cta: "NextGen Mission Critical manages the entire commissioning process for mission-critical data centers\u2014from Cx plan development through IST and turnover\u2014ensuring your facility performs on Day One.",
   },
   "sustainable-by-design": {
     title:
-      "Sustainable by Design: Water-Smart Cooling and Carbon Strategy for Sub-5MW Data Centers",
+      "Sustainable by Design: Water-Smart Cooling and Carbon Strategy for Mission-Critical Data Centers",
     category: "Sustainability",
     date: "February 20, 2026",
     readTime: "10 min read",
     excerpt:
-      "Sustainability is no longer optional\u2014it\u2019s a permitting requirement, a tenant demand, and a competitive differentiator. Here\u2019s how sub-5MW operators can build green without sacrificing reliability.",
+      "Sustainability is no longer optional\u2014it\u2019s a permitting requirement, a tenant demand, and a competitive differentiator. Here\u2019s how mission-critical operators can build green without sacrificing reliability.",
     sections: [
       {
         paragraphs: [
-          "The data center industry\u2019s environmental footprint has moved from trade-press concern to front-page news. Water consumption in drought-prone regions, carbon emissions from grid-dependent operations, and the energy demands of AI workloads have drawn scrutiny from regulators, communities, investors, and tenants. For hyperscale operators, sustainability has become a reporting obligation and a brand imperative. For sub-5MW developers, it\u2019s increasingly a prerequisite for permitting, financing, and tenant acquisition.",
+          "The data center industry\u2019s environmental footprint has moved from trade-press concern to front-page news. Water consumption in drought-prone regions, carbon emissions from grid-dependent operations, and the energy demands of AI workloads have drawn scrutiny from regulators, communities, investors, and tenants. For hyperscale operators, sustainability has become a reporting obligation and a brand imperative. For mission-critical developers, it\u2019s increasingly a prerequisite for permitting, financing, and tenant acquisition.",
           "This isn\u2019t about greenwashing or ESG checklists. The sustainability decisions you make during design have real operational and financial consequences that persist for the facility\u2019s entire lifespan. A cooling system that consumes millions of gallons of water annually creates a permanent operating cost and a permitting vulnerability in any jurisdiction experiencing water stress. A facility dependent on carbon-intensive grid power faces increasing costs as carbon pricing mechanisms expand. A building designed without energy efficiency in mind pays a PUE penalty every hour it operates.",
-          "The opportunity for sub-5MW developers is that sustainability and sound engineering are mostly the same thing. The most efficient cooling systems use the least water. The best-insulated buildings consume the least energy. The most resilient facilities are the ones with diverse, distributed power sources\u2014which increasingly means renewables and storage. Building green isn\u2019t a tax on your project. Done right, it\u2019s an investment that reduces operating costs, accelerates permitting, and attracts premium tenants.",
+          "The opportunity for mission-critical developers is that sustainability and sound engineering are mostly the same thing. The most efficient cooling systems use the least water. The best-insulated buildings consume the least energy. The most resilient facilities are the ones with diverse, distributed power sources\u2014which increasingly means renewables and storage. Building green isn\u2019t a tax on your project. Done right, it\u2019s an investment that reduces operating costs, accelerates permitting, and attracts premium tenants.",
         ],
       },
       {
@@ -788,7 +788,7 @@ const posts: Record<string, Post> = {
         paragraphs: [
           "Water consumption has become the most politically sensitive aspect of data center development. Traditional evaporative cooling systems\u2014cooling towers that evaporate water to reject heat\u2014are highly efficient and cost-effective, which is why they\u2019ve been the industry standard for decades. But they consume enormous quantities of water. A 3MW data center with traditional evaporative cooling can consume 10\u201315 million gallons of water per year, depending on climate and PUE.",
           "In water-stressed regions\u2014which now includes much of the western United States, parts of the Southeast, and major European markets\u2014this consumption is increasingly unacceptable to regulators and communities. Several municipalities have conditioned data center permits on zero water consumption or strict water budgets. Others have imposed impact fees that dramatically increase the cost of water-intensive cooling.",
-          "For sub-5MW developers, the water issue presents a clear strategic choice. Dry cooling systems\u2014air-cooled chillers, dry coolers, and adiabatic systems that use minimal water\u2014eliminate water consumption entirely or reduce it by 80\u201395%. The trade-off is cost and efficiency: dry cooling typically costs 20\u201340% more than equivalent evaporative systems and delivers higher PUE, particularly in hot climates where the ambient air temperature limits the cooling system\u2019s capacity.",
+          "For mission-critical developers, the water issue presents a clear strategic choice. Dry cooling systems\u2014air-cooled chillers, dry coolers, and adiabatic systems that use minimal water\u2014eliminate water consumption entirely or reduce it by 80\u201395%. The trade-off is cost and efficiency: dry cooling typically costs 20\u201340% more than equivalent evaporative systems and delivers higher PUE, particularly in hot climates where the ambient air temperature limits the cooling system\u2019s capacity.",
           "Adiabatic cooling represents a pragmatic middle ground. These systems operate as dry coolers most of the year, spraying a fine water mist over the heat exchanger surfaces only when ambient temperatures exceed the dry cooling system\u2019s capacity. Annual water consumption is 80\u201390% lower than traditional cooling towers, while capital and operating costs are 10\u201320% higher than evaporative systems\u2014significantly less than the pure dry cooling premium.",
           "The right choice depends on your climate, your water cost and availability, your permitting environment, and your tenants\u2019 sustainability requirements. But the trend is unmistakable: water-intensive cooling is becoming a liability, and the developers who eliminate or minimize water consumption will have significant permitting and competitive advantages.",
         ],
@@ -797,19 +797,19 @@ const posts: Record<string, Post> = {
         heading: "Energy Efficiency: PUE as a Design Discipline",
         paragraphs: [
           "Power Usage Effectiveness\u2014the ratio of total facility power to IT power\u2014remains the industry\u2019s primary efficiency metric. A PUE of 1.0 would mean 100% of facility power goes to IT equipment, with zero overhead for cooling, lighting, and other support systems. In practice, most data centers operate between 1.3 and 1.6 PUE, with best-in-class facilities achieving 1.1\u20131.2.",
-          "For sub-5MW facilities, every tenth of a point of PUE improvement translates to meaningful operating savings. A 2MW facility operating at 1.4 PUE consumes 2.8MW total\u2014800 kW of overhead. Improving to 1.2 PUE reduces overhead to 400 kW, saving approximately $250,000\u2013$400,000 annually at typical commercial power rates. Over a 20-year facility life, that\u2019s $5\u2013$8 million in cumulative savings.",
+          "For mission-critical facilities, every tenth of a point of PUE improvement translates to meaningful operating savings. A 2MW facility operating at 1.4 PUE consumes 2.8MW total\u2014800 kW of overhead. Improving to 1.2 PUE reduces overhead to 400 kW, saving approximately $250,000\u2013$400,000 annually at typical commercial power rates. Over a 20-year facility life, that\u2019s $5\u2013$8 million in cumulative savings.",
           "PUE improvement starts with cooling architecture. Free cooling\u2014using outside air directly or indirectly to cool the data center when ambient conditions permit\u2014eliminates compressor energy for significant portions of the year. In temperate climates, free cooling can provide 4,000\u20136,000 hours of compressor-free operation annually. Variable-speed drives on fans and pumps reduce cooling energy during partial-load conditions, which is where most data centers operate most of the time.",
           "Lighting, though a minor load, is an easy win. LED lighting with occupancy sensors and daylight harvesting reduces lighting energy to near zero in most data centers. Building envelope design\u2014insulation, solar reflectivity, and thermal mass\u2014affects cooling load and should be optimized during design, not treated as an architectural afterthought.",
-          "Hot aisle containment, efficient power distribution (minimizing conversion steps between utility and IT load), and right-sized UPS systems round out the PUE optimization toolkit. None of these measures are exotic or unproven. They\u2019re standard engineering practices that many sub-5MW projects fail to implement because design budgets are tight and efficiency is treated as a luxury rather than a fundamental requirement.",
+          "Hot aisle containment, efficient power distribution (minimizing conversion steps between utility and IT load), and right-sized UPS systems round out the PUE optimization toolkit. None of these measures are exotic or unproven. They\u2019re standard engineering practices that many mission-critical projects fail to implement because design budgets are tight and efficiency is treated as a luxury rather than a fundamental requirement.",
         ],
       },
       {
         heading: "Carbon Strategy: Beyond Renewable Energy Credits",
         paragraphs: [
           "Every data center\u2019s carbon footprint is dominated by the electricity it consumes. The carbon intensity of that electricity depends on the local grid mix\u2014a facility powered by a grid that\u2019s 80% natural gas has a dramatically different carbon profile than one powered by a grid that\u2019s 80% hydroelectric or nuclear.",
-          "For sub-5MW developers, carbon strategy has three tiers of ambition and complexity.",
+          "For mission-critical developers, carbon strategy has three tiers of ambition and complexity.",
           "The first tier is location-based carbon optimization: choosing to build in markets with clean grids. A facility in the Pacific Northwest (predominantly hydroelectric) or France (predominantly nuclear) has inherently lower carbon intensity than one in Texas or Poland. This is the simplest and most impactful carbon strategy\u2014if your deployment model allows geographic flexibility.",
-          "The second tier is renewable energy procurement. Power purchase agreements (PPAs) for offsite renewable energy, or direct procurement of renewable energy through utility green tariffs, can match 100% of your facility\u2019s consumption with renewable generation. For sub-5MW operators, community solar programs and utility green rate options provide access to renewable energy without the minimum volume commitments that PPAs typically require.",
+          "The second tier is renewable energy procurement. Power purchase agreements (PPAs) for offsite renewable energy, or direct procurement of renewable energy through utility green tariffs, can match 100% of your facility\u2019s consumption with renewable generation. For smaller-scale operators, community solar programs and utility green rate options provide access to renewable energy without the minimum volume commitments that PPAs typically require.",
           "The third tier is on-site generation and storage. Rooftop or ground-mount solar, combined with battery storage, can offset a meaningful portion of facility consumption while providing backup power and demand charge management. A 2MW facility with 500 kW of solar and 1 MWh of battery storage might offset 15\u201325% of annual consumption while providing 30\u201360 minutes of backup power and reducing peak demand charges by 20\u201340%.",
           "Carbon offsetting through certified credits is a supplement, not a strategy. Offsets have legitimate applications for residual emissions that can\u2019t be eliminated through efficiency and renewable energy, but leading organizations and standards are increasingly skeptical of offset-heavy climate claims. Build your carbon strategy on efficiency and clean energy first.",
         ],
@@ -819,7 +819,7 @@ const posts: Record<string, Post> = {
         paragraphs: [
           "Most data center carbon discussions focus on operational emissions\u2014the electricity consumed over the facility\u2019s life. But the carbon embodied in construction materials and equipment manufacturing is substantial and often overlooked.",
           "Concrete, steel, copper, and aluminum are all carbon-intensive materials. A 2MW data center\u2019s construction can generate 2,000\u20135,000 metric tons of embodied carbon\u2014equivalent to 1\u20133 years of operational carbon, depending on the grid mix. As operational carbon decreases (through efficiency improvements and grid decarbonization), embodied carbon becomes a proportionally larger share of the facility\u2019s total lifecycle emissions.",
-          "Sub-5MW developers can reduce embodied carbon through material choices: specifying low-carbon concrete (which reduces cement content through supplementary cementite materials), using recycled steel and aluminum where structural requirements permit, and choosing equipment from manufacturers with documented sustainability practices. Modular and prefab construction can reduce embodied carbon by 10\u201320% compared to traditional construction through factory waste reduction and material optimization.",
+          "Mission-critical developers can reduce embodied carbon through material choices: specifying low-carbon concrete (which reduces cement content through supplementary cementite materials), using recycled steel and aluminum where structural requirements permit, and choosing equipment from manufacturers with documented sustainability practices. Modular and prefab construction can reduce embodied carbon by 10\u201320% compared to traditional construction through factory waste reduction and material optimization.",
           "Documenting embodied carbon is increasingly expected by tenants and investors. A lifecycle carbon analysis that covers both embodied and operational emissions demonstrates sophistication that differentiates your project in a market where sustainability credentials matter.",
         ],
       },
@@ -829,12 +829,12 @@ const posts: Record<string, Post> = {
           "The business case for sustainable data center design is strongest and most immediate in three areas.",
           "Permitting acceleration is the most tangible benefit. In jurisdictions with heightened scrutiny of data center development, a project that can demonstrate zero water consumption, renewable energy commitments, and community environmental benefits faces dramatically less opposition than one relying on traditional approaches. The permitting timeline savings alone can justify the capital premium of sustainable design.",
           "Tenant acquisition increasingly favors sustainable facilities. Enterprise tenants with public sustainability commitments, AI companies under media scrutiny for their energy consumption, and government agencies with green procurement requirements all prefer\u2014and will pay a premium for\u2014facilities with demonstrable sustainability credentials. A PUE of 1.2, zero water consumption, and renewable energy matching are becoming table-stakes requirements for premium tenants.",
-          "Financing advantages are emerging as lenders and investors incorporate environmental criteria into underwriting. Green bonds, sustainability-linked loans, and ESG-focused infrastructure funds offer favorable terms for projects that meet specific environmental performance standards. For sub-5MW developers competing for capital, sustainability credentials can be the differentiator that secures financing.",
+          "Financing advantages are emerging as lenders and investors incorporate environmental criteria into underwriting. Green bonds, sustainability-linked loans, and ESG-focused infrastructure funds offer favorable terms for projects that meet specific environmental performance standards. For mission-critical developers competing for capital, sustainability credentials can be the differentiator that secures financing.",
           "The developers who build sustainability into their projects from day one\u2014as a design discipline, not a marketing exercise\u2014will find themselves with better permitting outcomes, better tenants, and better economics than those who treat it as an optional add-on.",
         ],
       },
     ],
-    cta: "NextGen Mission Critical integrates sustainability into every phase of sub-5MW data center development\u2014from site selection and cooling design through renewable energy procurement and carbon reporting.",
+    cta: "NextGen Mission Critical integrates sustainability into every phase of mission-critical data center development\u2014from site selection and cooling design through renewable energy procurement and carbon reporting.",
   },
   "from-zero-to-operational": {
     title:
@@ -849,7 +849,7 @@ const posts: Record<string, Post> = {
         paragraphs: [
           "Every data center that exists today was someone\u2019s first. The hyperscale operators that now build facilities with assembly-line efficiency once started with a single project, a small team, and a steep learning curve. The difference between the projects that succeeded and the ones that didn\u2019t wasn\u2019t capital or ambition\u2014it was preparation, process, and having the right expertise at the table.",
           "This guide is for the first-time developer. Maybe you\u2019re a real estate investor who sees the data center opportunity. Maybe you\u2019re an enterprise IT leader whose organization has decided to build rather than lease. Maybe you\u2019re a colocation provider expanding into your first purpose-built facility. Whatever your entry point, the path from concept to operational facility follows the same fundamental sequence\u2014and the same pitfalls await at each stage if you\u2019re not prepared.",
-          "What follows is the complete roadmap for building a sub-5MW data center, from business case validation through commissioning and Day One operations. It\u2019s not a substitute for experienced advisors\u2014you\u2019ll need those. But it will give you the framework to ask the right questions, make informed decisions, and avoid the mistakes that derail first-time projects.",
+          "What follows is the complete roadmap for building a mission-critical data center, from business case validation through commissioning and Day One operations. It\u2019s not a substitute for experienced advisors\u2014you\u2019ll need those. But it will give you the framework to ask the right questions, make informed decisions, and avoid the mistakes that derail first-time projects.",
         ],
       },
       {
@@ -857,7 +857,7 @@ const posts: Record<string, Post> = {
         paragraphs: [
           "Before you spend a dollar on design or a day on site selection, validate your business case. The question isn\u2019t whether data centers are a good investment in general\u2014it\u2019s whether this specific project, in this specific market, at this specific scale, with your specific capabilities and capital structure, makes financial sense.",
           "Start with demand validation. Who will use this facility? If you have a committed anchor tenant, your risk profile is fundamentally different from a speculative build. For enterprise builds, validate that the organization\u2019s IT requirements actually justify a purpose-built facility rather than leased colocation. For merchant builds, research the local market: who are the potential tenants, what are they paying for colocation today, and what unmet demand exists?",
-          "Develop a preliminary financial model that includes capital costs (using current market benchmarks of $9\u2013$14M per MW for sub-5MW facilities), operating costs (power, staffing, maintenance, insurance), revenue assumptions (lease rates, utilization ramp), and financing structure (equity, debt, construction financing terms). The model doesn\u2019t need to be precise at this stage\u2014it needs to answer a binary question: does this project have a credible path to returns that justify the risk?",
+          "Develop a preliminary financial model that includes capital costs (using current market benchmarks of $9\u2013$14M per MW for mission-critical facilities), operating costs (power, staffing, maintenance, insurance), revenue assumptions (lease rates, utilization ramp), and financing structure (equity, debt, construction financing terms). The model doesn\u2019t need to be precise at this stage\u2014it needs to answer a binary question: does this project have a credible path to returns that justify the risk?",
           "Assess your capabilities honestly. Data center development requires expertise in real estate, construction, MEP engineering, IT infrastructure, operations, and sales/leasing. If you don\u2019t have in-house expertise in each of these areas\u2014and most first-time developers don\u2019t\u2014identify the external advisors you\u2019ll need and budget for them. An Owner\u2019s Representative, an experienced MEP engineer, a data-center-qualified general contractor, and a leasing broker (for merchant builds) are the minimum team for a successful project.",
         ],
       },
@@ -877,7 +877,7 @@ const posts: Record<string, Post> = {
           "Design is the highest-leverage phase of the project. Decisions made during design determine 80\u201390% of the project\u2019s capital cost and 100% of its operational characteristics. Invest appropriately in this phase\u2014and resist the pressure to compress it.",
           "Assemble your design team: an architect experienced in mission-critical facilities, an MEP engineering firm with data center design experience (not just commercial building experience), a structural engineer, and a commissioning agent. Yes, the commissioning agent should be engaged during design, not after construction. Their input on testability and operational considerations improves the design and prevents costly surprises during commissioning.",
           "The design process moves through three phases. Schematic design establishes the overall concept: building layout, power architecture, cooling approach, and redundancy level. Design development details each system, selects major equipment, and coordinates between disciplines. Construction documents produce the drawings and specifications the contractor will build from. At each phase transition, estimate costs and confirm alignment with the budget.",
-          "Key design decisions for a sub-5MW facility include: build methodology (modular, prefab, or traditional), cooling approach (air-only, direct-to-chip liquid, or hybrid), redundancy level (N, N+1, or 2N for power and cooling), and expansion strategy (build-all-at-once vs. phased deployment). Each of these decisions has cascading cost and performance implications, and each should be made with input from your Owner\u2019s Representative and with full awareness of the budget and schedule impact.",
+          "Key design decisions for a mission-critical facility include: build methodology (modular, prefab, or traditional), cooling approach (air-only, direct-to-chip liquid, or hybrid), redundancy level (N, N+1, or 2N for power and cooling), and expansion strategy (build-all-at-once vs. phased deployment). Each of these decisions has cascading cost and performance implications, and each should be made with input from your Owner\u2019s Representative and with full awareness of the budget and schedule impact.",
           "Permitting happens during design. File your planning and building permit applications as soon as the design is sufficiently developed\u2014typically at the end of design development. Permitting timelines vary from 4 weeks in business-friendly jurisdictions to 6\u201312 months in complex permitting environments. Community engagement should begin before the application is filed.",
         ],
       },
@@ -893,10 +893,10 @@ const posts: Record<string, Post> = {
       {
         heading: "Phase 5: Construction (Months 10\u201318)",
         paragraphs: [
-          "Construction of a sub-5MW data center typically takes 8\u201314 months from groundbreaking to substantial completion, depending on the build methodology, site conditions, and complexity. Modular builds are faster (4\u20138 months of on-site work); traditional builds are longer (10\u201314 months).",
+          "Construction of a mission-critical data center typically takes 8\u201314 months from groundbreaking to substantial completion, depending on the build methodology, site conditions, and complexity. Modular builds are faster (4\u20138 months of on-site work); traditional builds are longer (10\u201314 months).",
           "The construction sequence follows a predictable path: site preparation and foundations, building shell (structural and envelope), underground utilities and slab work, MEP rough-in (conduit, piping, ductwork), equipment installation, systems connection and startup, and commissioning.",
           "Owner oversight during construction is not optional. An experienced Owner\u2019s Representative or construction manager should be on site regularly\u2014weekly at minimum, more frequently during critical phases like electrical installation and equipment placement. Their job is to verify that what\u2019s being built matches the design, that quality standards are maintained, that the schedule is on track, and that change orders are managed rigorously.",
-          "The most common construction pitfalls for sub-5MW projects are: schedule compression that squeezes commissioning, change orders that erode the budget without owner approval, material substitutions that compromise quality, and coordination failures between the electrical, mechanical, and controls subcontractors. All of these are preventable with proper oversight.",
+          "The most common construction pitfalls for mission-critical projects are: schedule compression that squeezes commissioning, change orders that erode the budget without owner approval, material substitutions that compromise quality, and coordination failures between the electrical, mechanical, and controls subcontractors. All of these are preventable with proper oversight.",
         ],
       },
       {
@@ -918,7 +918,7 @@ const posts: Record<string, Post> = {
       {
         heading: "The Timeline Reality Check",
         paragraphs: [
-          "From concept to operational facility, a sub-5MW data center takes 18\u201324 months under favorable conditions. Favorable conditions mean: available power, clean site, cooperative permitting environment, experienced team, and no major supply chain disruptions. Under less favorable conditions\u2014which describe most real-world projects\u2014expect 24\u201330 months.",
+          "From concept to operational facility, a mission-critical data center takes 18\u201324 months under favorable conditions. Favorable conditions mean: available power, clean site, cooperative permitting environment, experienced team, and no major supply chain disruptions. Under less favorable conditions\u2014which describe most real-world projects\u2014expect 24\u201330 months.",
           "The most common causes of timeline extension are: power procurement delays (3\u20125 year utility queues in constrained markets), permitting complications (6\u201312 month delays for contested applications), equipment lead times (12\u201318 months for switchgear and generators), and construction schedule overruns (2\u20136 months is typical for first-time builders).",
           "The best protection against timeline risk is starting the longest-lead activities first\u2014utility applications, equipment procurement, and community engagement\u2014and building realistic schedule buffers between phases. A schedule with zero float between design completion and construction start, or between construction completion and tenant move-in, is a schedule that will fail.",
           "Building a data center for the first time is one of the most challenging, complex, and rewarding projects a developer can undertake. The path from concept to operation is long, expensive, and full of decisions that require expertise most first-time builders don\u2019t have in-house. But with the right team, the right process, and thorough preparation, it\u2019s a path that thousands of operators have navigated successfully. Your project can be one of them.",
@@ -927,8 +927,8 @@ const posts: Record<string, Post> = {
     ],
     cta: "NextGen Mission Critical provides full-lifecycle Owner\u2019s Representative services for first-time data center developers\u2014guiding your project from concept through commissioning and Day One operations.",
   },
-  "sub-5mw-planning-guide": {
-    title: "Sub-5MW Planning Guide",
+  "mission-critical-planning-guide": {
+    title: "Mission-Critical Planning Guide",
     category: "Planning",
     date: "Coming Soon",
     readTime: "",
@@ -937,7 +937,7 @@ const posts: Record<string, Post> = {
     sections: [
       {
         paragraphs: [
-          "First-time data center builders face a steep learning curve. This guide walks through the key phases: site selection, power and connectivity due diligence, programming and requirements, team assembly, and budget development. We\u2019ll cover what to look for in sub-5MW sites, how to structure your RFQ for architects and MEP firms, and how to set a realistic timeline.",
+          "First-time data center builders face a steep learning curve. This guide walks through the key phases: site selection, power and connectivity due diligence, programming and requirements, team assembly, and budget development. We\u2019ll cover what to look for in mission-critical sites, how to structure your RFQ for architects and MEP firms, and how to set a realistic timeline.",
         ],
       },
     ],
@@ -948,11 +948,11 @@ const posts: Record<string, Post> = {
     date: "Coming Soon",
     readTime: "",
     excerpt:
-      "Industry benchmarks for sub-5MW facility builds. Facility type, location, tier, and cooling impacts.",
+      "Industry benchmarks for mission-critical facility builds. Facility type, location, tier, and cooling impacts.",
     sections: [
       {
         paragraphs: [
-          "Sub-5MW facility costs vary significantly by facility type (greenfield vs. retrofit), location (power costs, labor), redundancy tier (Tier II vs. III), and cooling approach. This resource provides benchmark ranges and the key drivers behind them. Use it to sanity-check estimates and understand where your project sits relative to industry norms.",
+          "Mission-critical facility costs vary significantly by facility type (greenfield vs. retrofit), location (power costs, labor), redundancy tier (Tier II vs. III), and cooling approach. This resource provides benchmark ranges and the key drivers behind them. Use it to sanity-check estimates and understand where your project sits relative to industry norms.",
         ],
       },
     ],
@@ -993,11 +993,11 @@ const posts: Record<string, Post> = {
     date: "Coming Soon",
     readTime: "",
     excerpt:
-      "GPU-dense racks, liquid cooling, power density \u2014 what sub-5MW builders need to know for AI workloads.",
+      "GPU-dense racks, liquid cooling, power density \u2014 what mission-critical builders need to know for AI workloads.",
     sections: [
       {
         paragraphs: [
-          "GPU-dense racks, liquid cooling, and power density above 30kW/rack are becoming common in sub-5MW AI facilities. This resource covers design considerations for edge AI deployments: power architecture, cooling options (air vs. liquid), and how to future-proof your build for evolving workloads.",
+          "GPU-dense racks, liquid cooling, and power density above 30kW/rack are becoming common in mission-critical AI facilities. This resource covers design considerations for edge AI deployments: power architecture, cooling options (air vs. liquid), and how to future-proof your build for evolving workloads.",
         ],
       },
     ],

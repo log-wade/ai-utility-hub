@@ -16,10 +16,10 @@ export default function HomePage() {
           </span>
           <h1 className="mb-6 text-4xl font-bold leading-tight tracking-tight md:text-5xl lg:text-6xl">
             The Owner&apos;s Rep for{" "}
-            <span className="text-brand-primary">Sub-5MW</span> Data Centers
+            <span className="text-brand-primary">Mission-Critical</span> Data Centers
           </h1>
           <p className="mx-auto mb-6 max-w-2xl text-lg leading-relaxed text-foreground-secondary">
-            We serve edge, AI inference, and enterprise operators building facilities under 5MW —
+            We serve edge, AI, enterprise, and colocation operators —
             independent, owner-aligned oversight from site selection through commissioning.
           </p>
           <p className="mx-auto mb-10 max-w-2xl text-base font-medium text-foreground-primary">
@@ -58,11 +58,11 @@ export default function HomePage() {
             Why NextGen
           </span>
           <h2 className="mb-12 text-center text-2xl font-semibold md:text-3xl">
-            Sub-5MW projects have different economics. We&apos;re built for your segment.
+            Mission-critical data centers demand a different approach. We&apos;re built for yours.
           </h2>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { title: "Sub-5MW focus", desc: "Different project size, different playbook." },
+              { title: "Right-sized methodology", desc: "Scaled to your project, not borrowed from a different one." },
               { title: "Mission-critical expertise", desc: "Data center MEP, power, cooling. Qualified vendors." },
               { title: "Owner-aligned only", desc: "No design fees. No construction margins. Your success is our incentive." },
               { title: "Full lifecycle", desc: "One partner from site selection through turnover. No handoff gaps." },
@@ -111,7 +111,7 @@ export default function HomePage() {
               Talk to our AI team — 24/7
             </h2>
             <p className="mb-4 text-foreground-secondary">
-              Get instant answers on sub-5MW data center projects. Our AI experts cover site selection, design, construction, and commissioning. Not sure where to start? Ask anything.
+              Get instant answers on data center projects. Our AI experts cover site selection, design, construction, and commissioning. Not sure where to start? Ask anything.
             </p>
             <p className="mb-8 text-sm text-foreground-muted">
               20 domain experts. Real humans follow up when you&apos;re ready.

@@ -6,7 +6,7 @@ export const metadata: Metadata = {
     template: "%s | NextGen Mission Critical",
   },
   description:
-    "Full-lifecycle Owner's Representative services for sub-5MW data centers: site selection, design oversight, budget management, construction oversight, and commissioning.",
+    "Full-lifecycle Owner's Representative services for mission-critical data centers: site selection, design oversight, budget management, construction oversight, and commissioning.",
 };
 
 export default function ServicesLayout({

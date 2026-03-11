@@ -552,7 +552,7 @@ function referenceLookup(args: ToolArgs) {
     },
     cx_phases: {
       phases: ["Pre-Cx Planning", "Factory Witness Testing", "Installation Verification", "Component Functional Testing", "Integrated Systems Testing", "Turnover"],
-      typical_duration: "6–10 weeks for sub-5MW",
+      typical_duration: "6–10 weeks for facilities under 10MW; 10–16 weeks for larger campuses",
     },
     ashrae: {
       a1_recommended: { low_temp_c: 18, high_temp_c: 27, low_rh: "20%", high_rh: "80%" },
