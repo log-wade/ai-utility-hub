@@ -49,18 +49,17 @@ export default function LandingPage() {
               Owner&apos;s Representative
             </span>
             <h1 className="mb-6 text-4xl font-bold leading-tight tracking-tight md:text-5xl lg:text-6xl">
-              The Owner&apos;s Rep for{" "}
-              <span className="text-brand-primary">Sub-5MW</span> Data Centers
+              The Owner&apos;s Representative for{" "}
+              <span className="text-brand-primary">Mission-Critical</span> Data Centers
             </h1>
             <p className="mx-auto mb-6 max-w-2xl text-lg leading-relaxed text-foreground-secondary">
-              Every data center build has a moment where the owner realizes no
-              one in the room is working for them. We change that. Independent,
-              owner-aligned oversight from site selection through commissioning
-              for edge, AI inference, and enterprise operators.
+              Every data center build reaches a point where the owner realizes
+              no one in the room represents their interests. That&apos;s the
+              role we fill.
             </p>
             <p className="mx-auto mb-10 max-w-2xl text-base font-medium text-foreground-primary">
-              We&apos;re on your side of the table. Every decision, every
-              dollar, every deadline.
+              Independent, owner-aligned oversight from site selection through
+              commissioning. Edge to enterprise. Every scale.
             </p>
 
             {/* Action CTAs */}
@@ -88,10 +87,10 @@ export default function LandingPage() {
               The Problem
             </span>
             <h2 className="mb-4 text-center text-2xl font-semibold md:text-3xl">
-              Sub-5MW projects have different economics
+              Mission-critical data centers demand a different approach
             </h2>
             <p className="mx-auto mb-12 max-w-2xl text-center text-foreground-secondary">
-              You don&apos;t have a hyperscale internal team. But you still need
+              You don&apos;t have a dedicated internal team. But you still need
               mission-critical expertise. The alternatives leave you exposed.
             </p>
             <div className="grid gap-6 sm:grid-cols-3">
@@ -205,13 +204,13 @@ export default function LandingPage() {
         <section className="border-b border-border px-4 py-16 sm:px-6 sm:py-20">
           <div className="mx-auto max-w-6xl">
             <h2 className="mb-12 text-center text-2xl font-semibold md:text-3xl">
-              Built for Sub-5MW
+              Built for Mission-Critical
             </h2>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {[
                 {
-                  title: "Sub-5MW focus",
-                  desc: "Different project size, different playbook. No hyperscale assumptions. We know the economics.",
+                  title: "Right-sized methodology",
+                  desc: "Scaled to your project, not borrowed from a different one. The methodology adapts to edge, enterprise, or campus.",
                 },
                 {
                   title: "Mission-critical expertise",

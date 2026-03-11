@@ -1,7 +1,7 @@
 # NextGen Mission Critical — Working Memory
 
 ## What This Is
-NextGen Mission Critical is a startup building the **Owner's Representative platform for sub-5MW data centers** (edge, AI, enterprise). Founded by Logan Bryant, who has 10+ years of data center industry experience.
+NextGen Mission Critical is a startup building the **Owner's Representative platform for mission-critical data centers** (edge, AI, enterprise, colocation, campus). Founded by Logan Bryant, who has 10+ years of data center industry experience.
 
 ## Current Phase
 **Phase 1: The Front Door** (Months 1–3, ~$200-400/mo)

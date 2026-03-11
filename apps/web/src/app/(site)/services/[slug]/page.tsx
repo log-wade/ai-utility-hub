@@ -6,7 +6,7 @@ import { ServiceSpecialistCTA } from "@/components/service-specialist-cta";
 
 type ExpandedContent = {
   process?: { heading: string; paragraphs: string[] }[];
-  whySub5MW?: string[];
+  whyThisMatters?: string[];
   timeline?: { phase: string; duration: string; notes?: string }[];
   caseExamples?: { scenario: string; outcome: string }[];
 };
@@ -58,9 +58,9 @@ const services: Record<
           ],
         },
       ],
-      whySub5MW: [
-        "Sub-5MW developers typically lack the internal engineering teams, procurement leverage, and institutional knowledge that hyperscale operators have. Without independent oversight, a single misaligned decision — specifying the wrong cooling approach, undersizing electrical infrastructure, or choosing a contractor without mission-critical experience — can cascade into six- or seven-figure consequences.",
-        "Sub-5MW facilities have different economics than hyperscale or wholesale colocation. Tighter margins, less room for cost overruns, and no fallback when something fails. A 2MW data center has no redundant building to absorb an outage. We're built for your segment: edge deployments, AI inference infrastructure, enterprise builds, and first-time data center projects.",
+      whyThisMatters: [
+        "Data center developers — whether building their first edge facility or their tenth campus — often lack the independent oversight needed to keep every stakeholder aligned. Without it, a single misaligned decision — specifying the wrong cooling approach, undersizing electrical infrastructure, or choosing a contractor without mission-critical experience — can cascade into six- or seven-figure consequences.",
+        "Mission-critical facilities have no margin for error. A 2MW edge deployment has no redundant building to absorb an outage. A 20MW phased campus has no room for compounding design drift across phases. The methodology adapts to scale — edge deployments, AI inference infrastructure, enterprise builds, colocation, and campus developments.",
         "Full-lifecycle representation adds another dimension: context carries across phases. When we manage site selection, we know what the design team will need from the programming document. When we oversee construction, we know what commissioning will require for IST. No handoff gaps, no re-explaining requirements, no institutional knowledge walking out the door between phases.",
       ],
       timeline: [
@@ -79,15 +79,19 @@ const services: Record<
           scenario: "A first-time developer engaged us for construction oversight. The GC proposed a cooling equipment substitution that would have reduced upfront cost but increased PUE and operating costs by 15% annually.",
           outcome: "We flagged the substitution during submittal review, quantified the lifecycle cost impact, and worked with the team to source the originally specified equipment. The owner avoided $2.1M in excess operating costs over 10 years.",
         },
+        {
+          scenario: "For a 20MW phased campus deployment, the same preconstruction methodology identified a utility interconnection strategy that consolidated three separate service requests into a single phased delivery — reducing interconnection costs and aligning power availability with the build schedule.",
+          outcome: "The consolidated approach saved $4.2M in interconnection fees and eliminated a 14-month gap between Phase 1 power delivery and Phase 2 construction start. Methodology scales with the project.",
+        },
       ],
     },
   },
   "site-selection": {
     title: "Site Selection & Due Diligence",
     description:
-      "We lay the groundwork before a single shovel hits dirt. Our preconstruction services ensure your project starts with a clear scope, realistic budget, and vetted team — eliminating the surprises that derail sub-5MW builds.",
+      "We lay the groundwork before a single shovel hits dirt. Our preconstruction services ensure your project starts with a clear scope, realistic budget, and vetted team — eliminating the surprises that derail mission-critical builds.",
     items: [
-      "Site evaluation and selection criteria specific to sub-5MW requirements",
+      "Site evaluation and selection criteria specific to mission-critical data center requirements",
       "Due diligence on power availability, fiber connectivity, and zoning",
       "Programming and requirements documentation",
       "Contractor and vendor prequalification",
@@ -119,8 +123,8 @@ const services: Record<
           ],
         },
       ],
-      whySub5MW: [
-        "Sub-5MW projects can't absorb the same surprises as hyperscale builds. A utility queue delay of 18 months, an environmental finding that requires remediation, or a contractor who lacks mission-critical experience — any of these can kill a sub-5MW project. Our due diligence is designed for operators who don't have a bench of internal engineers to catch these issues. We bring market intelligence and technical oversight that sub-5MW developers often can't field internally.",
+      whyThisMatters: [
+        "Mission-critical projects can't absorb preventable surprises. A utility queue delay of 18 months, an environmental finding that requires remediation, or a contractor who lacks data center experience — any of these can derail a project at any scale. Our due diligence is designed for operators who need independent technical oversight and market intelligence from day one.",
         "First-time data center builders underestimate the complexity of site selection. Power, fiber, zoning, environmental, and team assembly are interdependent. A site that looks perfect on paper may have a zoning restriction that prevents backup generators, or a fiber route that adds six months to connectivity. We map these dependencies before you commit.",
       ],
       timeline: [
@@ -145,7 +149,7 @@ const services: Record<
   "design-oversight": {
     title: "Design Oversight",
     description:
-      "We manage your design team to ensure every specification meets your operational requirements — not just code minimums. For sub-5MW facilities, getting the design right the first time is critical to avoiding costly change orders.",
+      "We manage your design team to ensure every specification meets your operational requirements — not just code minimums. For mission-critical facilities, getting the design right the first time is critical to avoiding costly change orders.",
     items: [
       "Architect and MEP engineer coordination and oversight",
       "Design review at each phase (SD, DD, CD)",
@@ -165,7 +169,7 @@ const services: Record<
   "budget-schedule": {
     title: "Budget & Schedule Management",
     description:
-      "Sub-5MW projects have tighter margins and less room for cost overruns. We bring disciplined financial oversight and schedule management so your project delivers on time and on budget.",
+      "Mission-critical projects demand disciplined cost and schedule management regardless of scale. We bring rigorous financial oversight so your project delivers on time and on budget.",
     items: [
       "Monthly cost reporting with forecast-to-complete analysis",
       "Change order evaluation and negotiation",
@@ -237,13 +241,13 @@ const services: Record<
           heading: "Effective Commissioning Starts During Design",
           paragraphs: [
             "Commissioning planning should begin alongside design, not after construction. A commissioning plan developed during design defines the verification criteria the design must enable — you can't test what you can't measure. It also identifies design decisions that affect testability: isolation points, monitoring requirements, and control sequence documentation. Design review by the commissioning agent often surfaces deficiencies that would otherwise be discovered during Cx — when they're far more expensive to fix. A missing isolation valve that costs $500 during construction can cost $50,000 to add after the facility is operational.",
-            "Commissioning typically costs 2–4% of total project cost for a sub-5MW data center, or approximately $200,000–$800,000 depending on facility size, complexity, and redundancy level. This includes the commissioning agent's fees, load bank rental, fuel for generator testing, and contractor support labor. Budget commissioning from the beginning; protect that schedule from compression when construction runs long. The facilities with the fewest operational issues in their first five years are, consistently, the ones commissioned most rigorously.",
+            "Commissioning typically costs 2–4% of total project cost — approximately $200,000–$800,000 for facilities under 5MW, and $1M–$4M for 10–50MW campuses, depending on complexity and redundancy level. This includes the commissioning agent's fees, load bank rental, fuel for generator testing, and contractor support labor. Budget commissioning from the beginning; protect that schedule from compression when construction runs long. The facilities with the fewest operational issues in their first five years are, consistently, the ones commissioned most rigorously.",
           ],
         },
       ],
-      whySub5MW: [
-        "For sub-5MW facilities, the stakes are especially high. A hyperscale campus with redundant buildings can absorb a failure in one facility. A 2MW data center has no fallback. When it goes down, everything it supports goes dark. A single point of failure in power or cooling can take down the entire operation. Rigorous commissioning isn't an expense to minimize — it's the final and most critical investment in reliability.",
-        "Commissioning is the most overlooked and under-budgeted phase of data center construction, yet it's the phase that determines whether the facility actually performs as designed. Sub-5MW projects are particularly vulnerable: compressed construction schedules often leave Cx as the sacrificial phase, and many first-time builders underestimate what 'done' means. We ensure commissioning is planned, budgeted, and protected from schedule compression.",
+      whyThisMatters: [
+        "The stakes in mission-critical facilities are absolute. A single-building data center has no fallback. When it goes down, everything it supports goes dark. A single point of failure in power or cooling can take down the entire operation. Whether it's a 2MW edge facility or a 30MW campus phase, rigorous commissioning isn't an expense to minimize — it's the final and most critical investment in reliability.",
+        "Commissioning is the most overlooked and under-budgeted phase of data center construction, yet it's the phase that determines whether the facility actually performs as designed. Compressed construction schedules often leave Cx as the sacrificial phase, and many builders underestimate what 'done' means. We ensure commissioning is planned, budgeted, and protected from schedule compression.",
       ],
       timeline: [
         { phase: "Cx plan development", duration: "2–3 weeks", notes: "During design; scripts, criteria, agent coordination" },
@@ -370,12 +374,12 @@ export default async function ServicePage({
         </section>
       )}
 
-      {s.expandedContent?.whySub5MW && s.expandedContent.whySub5MW.length > 0 && (
+      {s.expandedContent?.whyThisMatters && s.expandedContent.whyThisMatters.length > 0 && (
         <section className="border-b border-border bg-background-elevated px-4 py-12 sm:px-6 sm:py-16">
           <div className="mx-auto max-w-4xl">
-            <h2 className="mb-6 text-2xl font-semibold">Why This Matters for Sub-5MW Projects</h2>
+            <h2 className="mb-6 text-2xl font-semibold">Why This Matters</h2>
             <div className="space-y-4 text-foreground-secondary">
-              {s.expandedContent.whySub5MW.map((p, i) => (
+              {s.expandedContent.whyThisMatters.map((p, i) => (
                 <p key={i} className="leading-relaxed">
                   {p}
                 </p>

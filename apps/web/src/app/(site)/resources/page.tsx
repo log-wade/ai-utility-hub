@@ -6,7 +6,7 @@ import { resources } from "@/data/resources";
 export const metadata = {
   title: "Resources & Insights | NextGen Mission Critical",
   description:
-    "Planning guides, cost benchmarks, and insights for sub-5MW data center owners. Edge AI infrastructure, commissioning checklists, and more.",
+    "Planning guides, cost benchmarks, and operational frameworks for data center development. Edge AI infrastructure, commissioning checklists, and more.",
 };
 
 export default function ResourcesPage() {
@@ -21,11 +21,11 @@ export default function ResourcesPage() {
             Resources
           </p>
           <h1 className="mb-6 text-4xl font-bold tracking-tight md:text-5xl">
-            Insights for Sub-5MW Builders
+            Insights for Data Center Builders
           </h1>
           <p className="text-lg text-foreground-secondary">
-            Planning guides, cost benchmarks, and practical frameworks &mdash;
-            built from 10+ years of mission-critical experience.
+            Planning guides, cost benchmarks, and operational frameworks for
+            data center development.
           </p>
         </div>
       </section>

@@ -14,7 +14,7 @@ const partnerTypes = [
     title: "Design Consultants",
     subtitle: "Architects & Engineers",
     description:
-      "Licensed architects and MEP engineers with data center or mission-critical design experience. We look for teams that understand power-first design, redundancy architectures, and the operational demands of sub-5MW facilities.",
+      "Licensed architects and MEP engineers with data center or mission-critical design experience. We look for teams that understand power-first design, redundancy architectures, and the operational demands of mission-critical facilities.",
     qualifications: [
       "Licensed in target jurisdiction",
       "Data center or mission-critical project history",
@@ -26,7 +26,7 @@ const partnerTypes = [
     title: "Contractors",
     subtitle: "General Contractors",
     description:
-      "Licensed, bonded general contractors with mission-critical construction experience. Sub-5MW builds demand precision — we partner with GCs who understand that every system is critical and every installation matters.",
+      "Licensed, bonded general contractors with mission-critical construction experience. Mission-critical builds demand precision — we partner with GCs who understand that every system is critical and every installation matters.",
     qualifications: [
       "Licensed and bonded",
       "Mission-critical construction history",
@@ -62,8 +62,8 @@ const partnerTypes = [
 
 const whyPartner = [
   {
-    title: "Sub-5MW focus",
-    desc: "Edge, AI inference, and enterprise data centers are the fastest-growing segment. We bring you projects in a market that most firms overlook.",
+    title: "Market range",
+    desc: "From edge deployments to large-scale facilities, we bring projects across the full data center spectrum.",
   },
   {
     title: "Owner-aligned referrals",
@@ -162,7 +162,7 @@ export default function PartnersPage() {
             Interested in Joining Our Network?
           </h2>
           <p className="mb-8 text-foreground-secondary">
-            We&apos;re building a curated network of A/E/C partners for sub-5MW data center
+            We&apos;re building a curated network of A/E/C partners for mission-critical data center
             projects. If your firm has mission-critical experience and wants access to
             pre-qualified, owner-aligned projects, we&apos;d like to hear from you.
           </p>

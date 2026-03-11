@@ -9,9 +9,9 @@ export interface Resource {
 
 export const resources: Resource[] = [
   {
-    slug: "why-every-sub-5mw-project-needs-owners-rep",
+    slug: "why-every-project-needs-owners-rep",
     title:
-      "Why Every Sub-5MW Data Center Project Needs an Owner's Representative",
+      "Why Every Data Center Project Needs an Owner's Representative",
     excerpt:
       "First-time data center builders underestimate the complexity of a ground-up build. Here's why independent, owner-aligned project oversight consistently saves 10–15% on total project costs.",
     category: "Strategy",
@@ -19,10 +19,10 @@ export const resources: Resource[] = [
     featured: true,
   },
   {
-    slug: "sub-5mw-vs-hyperscale-whats-actually-different",
-    title: "Sub-5MW vs Hyperscale: What's Actually Different",
+    slug: "scale-matters-how-project-size-shapes-decisions",
+    title: "Scale Matters: How Project Size Shapes Every Decision",
     excerpt:
-      "Sub-5MW facilities aren't scaled-down hyperscale—they have different economics, timelines, risk profiles, and design tradeoffs. Here's what matters for owners and operators.",
+      "Different scales bring different economics, timelines, risk profiles, and design tradeoffs. Here's what matters for owners and operators across the full spectrum.",
     category: "Strategy",
     date: "February 20, 2026",
     featured: false,
@@ -30,9 +30,9 @@ export const resources: Resource[] = [
   {
     slug: "power-is-the-new-real-estate",
     title:
-      "Power Is the New Real Estate: How to Secure Reliable Energy for Your Sub-5MW Data Center",
+      "Power Is the New Real Estate: How to Secure Reliable Energy for Your Data Center",
     excerpt:
-      "Power availability has surpassed land and capital as the top constraint on new data center development. Here's how sub-5MW operators can navigate the power landscape without getting stranded.",
+      "Power availability has surpassed land and capital as the top constraint on new data center development. Here's how operators can navigate the power landscape without getting stranded.",
     category: "Power",
     date: "February 20, 2026",
     featured: false,
@@ -40,9 +40,9 @@ export const resources: Resource[] = [
   {
     slug: "the-inference-shift",
     title:
-      "The Inference Shift: Why Sub-5MW Facilities Are the Backbone of the AI Edge",
+      "The Inference Shift: Why Distributed Facilities Are the Backbone of the AI Edge",
     excerpt:
-      "The AI industry is pivoting from centralized training clusters to distributed inference at the edge. Sub-5MW facilities are exactly what this shift demands.",
+      "The AI industry is pivoting from centralized training clusters to distributed inference at the edge. Distributed facilities are exactly what this shift demands.",
     category: "AI & Edge",
     date: "February 20, 2026",
     featured: false,
@@ -50,7 +50,7 @@ export const resources: Resource[] = [
   {
     slug: "modular-prefab-or-stick-built",
     title:
-      "Modular, Prefab, or Stick-Built? A Decision Framework for Sub-5MW Data Centers",
+      "Modular, Prefab, or Stick-Built? A Decision Framework for Data Centers",
     excerpt:
       "One of the most consequential early decisions in any data center project is the build methodology. Here's a structured framework for getting it right.",
     category: "Design",
@@ -60,9 +60,9 @@ export const resources: Resource[] = [
   {
     slug: "beyond-air-cooling",
     title:
-      "Beyond Air Cooling: Navigating Liquid Cooling for GPU-Dense Sub-5MW Facilities",
+      "Beyond Air Cooling: Navigating Liquid Cooling for GPU-Dense Facilities",
     excerpt:
-      "AI hardware is pushing rack densities past what air can handle. Here's what sub-5MW operators need to know about liquid cooling before committing to an approach.",
+      "AI hardware is pushing rack densities past what air can handle. Here's what operators need to know about liquid cooling before committing to an approach.",
     category: "Cooling",
     date: "February 20, 2026",
     featured: false,
@@ -80,9 +80,9 @@ export const resources: Resource[] = [
   {
     slug: "controlling-costs-in-data-center-construction",
     title:
-      "Controlling Costs in the $11.3M-per-MW Era: A Budget Management Playbook for Sub-5MW Builds",
+      "Controlling Costs in the $11.3M-per-MW Era: A Budget Management Playbook for Data Center Builds",
     excerpt:
-      "Data center construction costs have reached historic highs. Here's a practical playbook for sub-5MW developers to manage budgets without sacrificing quality or reliability.",
+      "Data center construction costs have reached historic highs. Here's a practical playbook for developers to manage budgets without sacrificing quality or reliability.",
     category: "Cost",
     date: "February 20, 2026",
     featured: false,
@@ -90,9 +90,9 @@ export const resources: Resource[] = [
   {
     slug: "the-commissioning-playbook",
     title:
-      "The Commissioning Playbook: Ensuring Your Sub-5MW Data Center Delivers on Day One",
+      "The Commissioning Playbook: Ensuring Your Data Center Delivers on Day One",
     excerpt:
-      "Commissioning is where your data center proves it can perform as designed. Here's the complete playbook for getting it right—from Cx plan to Day One.",
+      "Commissioning is where your data center proves it can perform as designed. Here's the complete playbook for getting it right — from Cx plan to Day One.",
     category: "Commissioning",
     date: "February 20, 2026",
     featured: false,
@@ -100,9 +100,9 @@ export const resources: Resource[] = [
   {
     slug: "sustainable-by-design",
     title:
-      "Sustainable by Design: Water-Smart Cooling and Carbon Strategy for Sub-5MW Data Centers",
+      "Sustainable by Design: Water-Smart Cooling and Carbon Strategy for Data Centers",
     excerpt:
-      "Sustainability is no longer optional—it's a permitting requirement, a tenant demand, and a competitive differentiator. Here's how sub-5MW operators can build green without sacrificing reliability.",
+      "Sustainability is no longer optional — it's a permitting requirement, a tenant demand, and a competitive differentiator. Here's how operators can build green without sacrificing reliability.",
     category: "Sustainability",
     date: "February 20, 2026",
     featured: false,
@@ -118,8 +118,8 @@ export const resources: Resource[] = [
     featured: false,
   },
   {
-    slug: "sub-5mw-planning-guide",
-    title: "Sub-5MW Planning Guide",
+    slug: "data-center-planning-guide",
+    title: "Data Center Planning Guide",
     excerpt:
       "A practical framework for first-time data center builders. Site selection, budgeting, and timeline considerations.",
     category: "Planning",
@@ -130,7 +130,7 @@ export const resources: Resource[] = [
     slug: "cost-per-mw-benchmarks",
     title: "Cost-per-MW Benchmarking",
     excerpt:
-      "Industry benchmarks for sub-5MW facility builds. Facility type, location, tier, and cooling impacts.",
+      "Industry benchmarks for data center builds across scales. Facility type, location, tier, and cooling impacts.",
     category: "Cost",
     date: "Coming Soon",
     featured: false,
@@ -157,7 +157,7 @@ export const resources: Resource[] = [
     slug: "edge-ai-infrastructure",
     title: "Edge AI Infrastructure Considerations",
     excerpt:
-      "GPU-dense racks, liquid cooling, power density — what sub-5MW builders need to know for AI workloads.",
+      "GPU-dense racks, liquid cooling, power density — what data center builders need to know for AI workloads.",
     category: "Edge",
     date: "Coming Soon",
     featured: false,

@@ -14,13 +14,14 @@ const siteUrl =
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "NextGen Mission Critical — Owner's Rep for Sub-5MW Data Centers",
+  title: "NextGen Mission Critical — Owner's Representative for Mission-Critical Data Centers",
   description:
-    "NextGen Mission Critical is the Owner's Representative for data centers under 5MW. Full-lifecycle project precision from site selection through commissioning. Every Megawatt Matters.",
+    "NextGen Mission Critical is the Owner's Representative for mission-critical data centers. Full-lifecycle project precision from site selection through commissioning. Every Megawatt Matters.",
   keywords: [
     "Owner's Representative",
-    "sub-5MW data center",
+    "mission-critical data center",
     "data center construction",
+    "data center owner's representative",
     "edge data center",
     "AI inference infrastructure",
     "commissioning",
@@ -31,16 +32,16 @@ export const metadata: Metadata = {
     type: "website",
     url: siteUrl,
     siteName: "NextGen Mission Critical",
-    title: "NextGen Mission Critical — Owner's Rep for Sub-5MW Data Centers",
+    title: "NextGen Mission Critical — Owner's Representative for Mission-Critical Data Centers",
     description:
-      "NextGen Mission Critical is the Owner's Representative for data centers under 5MW. Full-lifecycle project precision from site selection through commissioning. Every Megawatt Matters.",
+      "NextGen Mission Critical is the Owner's Representative for mission-critical data centers. Full-lifecycle project precision from site selection through commissioning. Every Megawatt Matters.",
     images: [{ url: "/og-image.png", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "NextGen Mission Critical — Owner's Rep for Sub-5MW Data Centers",
+    title: "NextGen Mission Critical — Owner's Representative for Mission-Critical Data Centers",
     description:
-      "NextGen Mission Critical is the Owner's Representative for data centers under 5MW. Full-lifecycle project precision from site selection through commissioning. Every Megawatt Matters.",
+      "NextGen Mission Critical is the Owner's Representative for mission-critical data centers. Full-lifecycle project precision from site selection through commissioning. Every Megawatt Matters.",
     images: ["/og-image.png"],
   },
 };

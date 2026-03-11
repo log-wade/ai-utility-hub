@@ -12,7 +12,7 @@ const jsonLd = {
   url: siteUrl,
   logo: `${siteUrl}/logo-icon.png`,
   description:
-    "Owner's Representative for sub-5MW data centers. Full lifecycle oversight from site selection through commissioning for edge, AI inference, and enterprise operators.",
+    "Owner's Representative for mission-critical data centers. Full lifecycle oversight from site selection through commissioning for edge, AI inference, and enterprise operators.",
   foundingDate: "2026",
   sameAs: [],
 };

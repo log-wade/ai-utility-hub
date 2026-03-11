@@ -128,10 +128,12 @@ export function ContactForm() {
             className="flex h-10 w-full rounded-lg border border-border bg-background-surface px-3 py-2 text-sm text-foreground-primary focus:outline-none focus:ring-2 focus:ring-brand-primary"
           >
             <option value="">Select...</option>
-            <option value="<1MW">&lt;1 MW</option>
-            <option value="1-2MW">1–2 MW</option>
-            <option value="2-5MW">2–5 MW</option>
-            <option value=">5MW">&gt;5 MW</option>
+            <option value="<1MW">Under 1 MW</option>
+            <option value="1-5MW">1–5 MW</option>
+            <option value="5-20MW">5–20 MW</option>
+            <option value="20-50MW">20–50 MW</option>
+            <option value="50+MW">50+ MW</option>
+            <option value="multi-site">Multi-site / Portfolio</option>
           </select>
         </div>
         <div>

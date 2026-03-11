@@ -36,7 +36,7 @@ export default function TermsOfServicePage() {
           </h2>
           <p className="mt-3">
             NextGen Mission Critical provides Owner&apos;s Representative and
-            consulting services for sub-5MW data center projects. Our services
+            consulting services for mission-critical data center projects. Our services
             include project oversight, site selection guidance, design review,
             construction management, and commissioning support. We also offer
             AI-powered engineering calculation tools (&quot;AI Tools&quot;)

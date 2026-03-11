@@ -12,7 +12,7 @@ const SERVICE_SLUGS = [
 ] as const;
 
 const RESOURCES = [
-  { slug: "why-every-sub-5mw-project-needs-owners-rep", date: "2026-02-20" },
+  { slug: "why-every-project-needs-owners-rep", date: "2026-02-20" },
   { slug: "power-is-the-new-real-estate", date: "2026-02-20" },
   { slug: "the-inference-shift", date: "2026-02-20" },
   { slug: "modular-prefab-or-stick-built", date: "2026-02-20" },
@@ -22,7 +22,7 @@ const RESOURCES = [
   { slug: "the-commissioning-playbook", date: "2026-02-20" },
   { slug: "sustainable-by-design", date: "2026-02-20" },
   { slug: "from-zero-to-operational", date: "2026-02-20" },
-  { slug: "sub-5mw-planning-guide", date: "Coming Soon" },
+  { slug: "data-center-planning-guide", date: "Coming Soon" },
   { slug: "cost-per-mw-benchmarks", date: "Coming Soon" },
   { slug: "modular-vs-traditional", date: "Coming Soon" },
   { slug: "commissioning-checklist", date: "Coming Soon" },

@@ -4,7 +4,7 @@ import { SchedulingCtaLink } from "@/components/scheduling-cta-link";
 export const metadata = {
   title: "Contact | NextGen Mission Critical",
   description:
-    "Schedule a call or send a message. We're ready to discuss your sub-5MW data center project.",
+    "Schedule a call or send a message. We're ready to discuss your data center project.",
 };
 
 const CALENDLY_URL =
