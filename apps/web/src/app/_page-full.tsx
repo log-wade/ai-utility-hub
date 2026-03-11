@@ -9,7 +9,7 @@ export default function HomePage() {
   return (
     <main className="min-h-screen">
       {/* Hero */}
-      <section className="relative border-b border-[rgba(255,255,255,0.08)] px-4 py-16 sm:px-6 sm:py-24 md:py-32">
+      <section className="relative border-b border-border px-4 py-16 sm:px-6 sm:py-24 md:py-32">
         <div className="mx-auto max-w-4xl text-center">
           <span className="mb-4 inline-block text-xs font-semibold uppercase tracking-widest text-brand-primary">
             Owner&apos;s Representative
@@ -52,7 +52,7 @@ export default function HomePage() {
       </section>
 
       {/* Why NextGen */}
-      <section className="border-b border-[rgba(255,255,255,0.08)] bg-background-surface px-4 py-16 sm:px-6 sm:py-20">
+      <section className="border-b border-border bg-background-surface px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <span className="mb-4 block text-center text-xs font-semibold uppercase tracking-widest text-brand-primary">
             Why NextGen
@@ -67,8 +67,8 @@ export default function HomePage() {
               { title: "Owner-aligned only", desc: "No design fees. No construction margins. Your success is our incentive." },
               { title: "Full lifecycle", desc: "One partner from site selection through turnover. No handoff gaps." },
             ].map((item) => (
-              <Card key={item.title} className="p-6 transition-colors hover:border-[rgba(0,194,255,0.3)]">
-                <span className="mb-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-accent/20 text-brand-accent">✓</span>
+              <Card key={item.title} className="p-6 transition-colors hover:border-border-hover">
+                <span className="mb-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-primary/20 text-brand-primary">✓</span>
                 <h3 className="mb-2 font-semibold text-brand-primary">{item.title}</h3>
                 <p className="text-sm text-foreground-secondary">{item.desc}</p>
               </Card>
@@ -78,7 +78,7 @@ export default function HomePage() {
       </section>
 
       {/* Services Summary */}
-      <section className="border-b border-[rgba(255,255,255,0.08)] bg-background-elevated px-4 py-16 sm:px-6 sm:py-20">
+      <section className="border-b border-border bg-background-elevated px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <span className="mb-4 block text-center text-xs font-semibold uppercase tracking-widest text-brand-primary">
             Services
@@ -104,7 +104,7 @@ export default function HomePage() {
       </section>
 
       {/* Talk to our AI team */}
-      <section className="border-b border-[rgba(255,255,255,0.08)] px-4 py-16 sm:px-6 sm:py-20">
+      <section className="border-b border-border px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-4xl">
           <div className="text-center">
             <h2 className="mb-4 text-2xl font-semibold md:text-3xl">
@@ -136,7 +136,7 @@ export default function HomePage() {
               { role: "Firmware Specialist", tagline: "BMS, IoT, embedded" },
               { role: "Hardware Specialist", tagline: "PCB, electronics, enclosures" },
             ].map((p) => (
-              <Card key={p.role} className="p-4 text-center transition-colors hover:border-[rgba(0,194,255,0.3)]">
+              <Card key={p.role} className="p-4 text-center transition-colors hover:border-border-hover">
                 <p className="mb-1 text-sm font-semibold text-brand-primary">
                   Ask the {p.role}
                 </p>
@@ -148,7 +148,7 @@ export default function HomePage() {
       </section>
 
       {/* Latest from the blog */}
-      <section className="border-b border-[rgba(255,255,255,0.08)] px-4 py-16 sm:px-6 sm:py-20">
+      <section className="border-b border-border px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <h2 className="mb-12 text-center text-2xl font-semibold md:text-3xl">
             Latest from the Blog
@@ -157,7 +157,7 @@ export default function HomePage() {
             {featuredResources.map((r) => (
               <Card
                 key={r.slug}
-                className="p-6 transition-colors hover:border-[rgba(0,194,255,0.3)]"
+                className="p-6 transition-colors hover:border-border-hover"
               >
                 <Link href={`/resources/${r.slug}`} className="block">
                   <span className="mb-2 inline-block text-xs font-semibold uppercase tracking-wider text-brand-primary">
@@ -188,7 +188,7 @@ export default function HomePage() {
       </section>
 
       {/* Key Message */}
-      <section className="border-b border-[rgba(255,255,255,0.08)] bg-background-surface px-4 py-16 sm:px-6 sm:py-20">
+      <section className="border-b border-border bg-background-surface px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-3xl text-center">
           <p className="mb-4 text-xl font-semibold text-foreground-primary md:text-2xl">
             Power is the new real estate. Start with power, not geography.

@@ -57,7 +57,7 @@ const services = [
 export default function ServicesPage() {
   return (
     <main className="min-h-screen">
-      <section className="border-b border-[rgba(255,255,255,0.08)] px-4 py-16 sm:px-6 sm:py-20">
+      <section className="border-b border-border px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-4xl">
           <p className="mb-4 text-xs font-bold uppercase tracking-widest text-brand-primary">
             What We Do
@@ -69,7 +69,7 @@ export default function ServicesPage() {
             From site selection through turnover — we&apos;re on your side of the table.
             Every decision, every dollar, every deadline.
           </p>
-          <p className="rounded-lg border border-[rgba(255,255,255,0.1)] bg-background-elevated/50 px-4 py-3 text-sm text-foreground-secondary">
+          <p className="rounded-lg border border-border bg-background-elevated/50 px-4 py-3 text-sm text-foreground-secondary">
             Not sure where to start?{" "}
             <span className="font-medium text-brand-primary">Ask our AI to route you to the right expert</span>
             {" — "}chat available 24/7 in the corner.
@@ -77,7 +77,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="border-b border-[rgba(255,255,255,0.08)] bg-background-elevated px-4 py-16 sm:px-6 sm:py-20">
+      <section className="border-b border-border bg-background-elevated px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {services.map((s) => (

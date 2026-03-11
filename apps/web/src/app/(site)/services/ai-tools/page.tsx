@@ -146,7 +146,7 @@ export default function AIToolsPage() {
   return (
     <main className="min-h-screen">
       {/* Hero */}
-      <section className="border-b border-[rgba(255,255,255,0.08)] px-4 py-16 sm:px-6 sm:py-20">
+      <section className="border-b border-border px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-4xl text-center">
           <p className="mb-4 text-xs font-bold uppercase tracking-widest text-brand-primary">
             AI Engineering Tools
@@ -160,7 +160,7 @@ export default function AIToolsPage() {
             ChatGPT, Cursor, and any MCP-compatible AI client. ASHRAE-validated
             calculations your AI assistant can call on demand.
           </p>
-          <p className="mx-auto max-w-xl rounded-lg border border-[rgba(255,255,255,0.1)] bg-background-elevated/50 px-4 py-3 text-sm text-foreground-secondary">
+          <p className="mx-auto max-w-xl rounded-lg border border-border bg-background-elevated/50 px-4 py-3 text-sm text-foreground-secondary">
             Built on the{" "}
             <span className="font-medium text-brand-primary">
               Model Context Protocol (MCP)
@@ -171,7 +171,7 @@ export default function AIToolsPage() {
       </section>
 
       {/* Tools Grid */}
-      <section className="border-b border-[rgba(255,255,255,0.08)] bg-background-elevated px-4 py-16 sm:px-6 sm:py-20">
+      <section className="border-b border-border bg-background-elevated px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <h2 className="mb-12 text-center text-2xl font-semibold md:text-3xl">
             8 Engineering Tools, One Server
@@ -180,7 +180,7 @@ export default function AIToolsPage() {
             {tools.map((tool) => (
               <Card
                 key={tool.id}
-                className="p-5 transition-colors hover:border-[rgba(0,194,255,0.3)]"
+                className="p-5 transition-colors hover:border-border-hover"
               >
                 <h3 className="mb-2 text-sm font-semibold text-brand-primary">
                   {tool.name}
@@ -198,7 +198,7 @@ export default function AIToolsPage() {
       </section>
 
       {/* How It Works */}
-      <section className="border-b border-[rgba(255,255,255,0.08)] px-4 py-16 sm:px-6 sm:py-20">
+      <section className="border-b border-border px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-4xl">
           <h2 className="mb-12 text-center text-2xl font-semibold md:text-3xl">
             How It Works
@@ -232,7 +232,7 @@ export default function AIToolsPage() {
           </div>
 
           {/* Code example */}
-          <div className="mt-12 rounded-xl border border-[rgba(255,255,255,0.08)] bg-background-elevated p-6">
+          <div className="mt-12 rounded-xl border border-border bg-background-elevated p-6">
             <p className="mb-3 text-xs font-bold uppercase tracking-widest text-foreground-muted">
               Claude Desktop Configuration
             </p>
@@ -253,7 +253,7 @@ export default function AIToolsPage() {
       {/* Pricing */}
       <section
         id="pricing"
-        className="border-b border-[rgba(255,255,255,0.08)] bg-background-surface px-4 py-16 sm:px-6 sm:py-20"
+        className="border-b border-border bg-background-surface px-4 py-16 sm:px-6 sm:py-20"
       >
         <div className="mx-auto max-w-6xl">
           <h2 className="mb-4 text-center text-2xl font-semibold md:text-3xl">
@@ -296,7 +296,7 @@ export default function AIToolsPage() {
                       key={f}
                       className="flex items-start gap-2 text-sm text-foreground-secondary"
                     >
-                      <span className="mt-0.5 text-brand-accent">&#10003;</span>
+                      <span className="mt-0.5 text-brand-primary">&#10003;</span>
                       <span>{f}</span>
                     </li>
                   ))}
@@ -313,7 +313,7 @@ export default function AIToolsPage() {
       </section>
 
       {/* Use Cases */}
-      <section className="border-b border-[rgba(255,255,255,0.08)] px-4 py-16 sm:px-6 sm:py-20">
+      <section className="border-b border-border px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <h2 className="mb-12 text-center text-2xl font-semibold md:text-3xl">
             Built For
@@ -347,7 +347,7 @@ export default function AIToolsPage() {
             ].map((uc) => (
               <Card
                 key={uc.title}
-                className="p-6 transition-colors hover:border-[rgba(0,194,255,0.3)]"
+                className="p-6 transition-colors hover:border-border-hover"
               >
                 <h3 className="mb-2 font-semibold text-brand-primary">
                   {uc.title}

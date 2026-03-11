@@ -1035,7 +1035,7 @@ export default async function ResourcePage({
 
   return (
     <main className="min-h-screen">
-      <article className="border-b border-[rgba(255,255,255,0.08)] px-4 py-12 sm:px-6 sm:py-16">
+      <article className="border-b border-border px-4 py-12 sm:px-6 sm:py-16">
         <div className="mx-auto max-w-3xl">
           <Link
             href="/resources"
@@ -1072,7 +1072,7 @@ export default async function ResourcePage({
               </div>
             ))}
             {post.cta && (
-              <div className="mt-12 rounded-lg border border-[rgba(0,194,255,0.2)] bg-[rgba(0,194,255,0.05)] p-6">
+              <div className="mt-12 rounded-lg border border-border bg-background-elevated p-6">
                 <p className="leading-relaxed text-foreground-primary">
                   {post.cta}
                 </p>

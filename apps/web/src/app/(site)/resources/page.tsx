@@ -15,7 +15,7 @@ export default function ResourcesPage() {
 
   return (
     <main className="min-h-screen">
-      <section className="border-b border-[rgba(255,255,255,0.08)] px-4 py-16 sm:px-6 sm:py-20">
+      <section className="border-b border-border px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-4xl">
           <p className="mb-4 text-xs font-bold uppercase tracking-widest text-brand-primary">
             Resources
@@ -31,12 +31,12 @@ export default function ResourcesPage() {
       </section>
 
       {featured && (
-        <section className="border-b border-[rgba(255,255,255,0.08)] bg-background-elevated px-4 py-12 sm:px-6 sm:py-16">
+        <section className="border-b border-border bg-background-elevated px-4 py-12 sm:px-6 sm:py-16">
           <div className="mx-auto max-w-4xl">
             <p className="mb-4 text-xs font-bold uppercase tracking-widest text-brand-primary">
               Featured
             </p>
-            <Card className="p-8 transition-colors hover:border-[rgba(0,194,255,0.3)]">
+            <Card className="p-8 transition-colors hover:border-border-hover">
               <Link
                 href={`/resources/${featured.slug}`}
                 className="block"
@@ -59,13 +59,13 @@ export default function ResourcesPage() {
         </section>
       )}
 
-      <section className="border-b border-[rgba(255,255,255,0.08)] px-4 py-16 sm:px-6 sm:py-20">
+      <section className="border-b border-border px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-4xl">
           <div className="space-y-8">
             {rest.map((r) => (
               <Card
                 key={r.slug}
-                className="p-6 transition-colors hover:border-[rgba(0,194,255,0.3)]"
+                className="p-6 transition-colors hover:border-border-hover"
               >
                 <Link href={`/resources/${r.slug}`} className="block">
                   <div className="flex items-center gap-3">
@@ -73,7 +73,7 @@ export default function ResourcesPage() {
                       {r.category}
                     </span>
                     {r.date === "Coming Soon" && (
-                      <span className="rounded-full bg-[rgba(255,255,255,0.06)] px-2 py-0.5 text-xs text-foreground-muted">
+                      <span className="rounded-full bg-background-surface px-2 py-0.5 text-xs text-foreground-muted">
                         Coming Soon
                       </span>
                     )}
