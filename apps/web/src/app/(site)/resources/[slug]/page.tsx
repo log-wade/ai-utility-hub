@@ -927,8 +927,8 @@ const posts: Record<string, Post> = {
     ],
     cta: "NextGen Mission Critical provides full-lifecycle Owner\u2019s Representative services for first-time data center developers\u2014guiding your project from concept through commissioning and Day One operations.",
   },
-  "mission-critical-planning-guide": {
-    title: "Mission-Critical Planning Guide",
+  "data-center-planning-guide": {
+    title: "Data Center Planning Guide",
     category: "Planning",
     date: "Coming Soon",
     readTime: "",
