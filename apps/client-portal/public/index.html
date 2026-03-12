@@ -1020,6 +1020,18 @@ function getDashboardStats() {
   };
 }
 
+async function fetchAdminRequests() {
+  try {
+    const res = await fetch('/api/admin/client-requests');
+    if (!res.ok) return null;
+    const data = await res.json();
+    if (!Array.isArray(data)) return null;
+    return data;
+  } catch {
+    return null;
+  }
+}
+
 let currentUser = null;
 let projectsCache = [];
 let documentsCache = [];
@@ -1492,10 +1504,17 @@ function loadAnalytics() {
   renderDocCategories(docs);
 }
 
-function loadAdminView() {
+async function loadAdminView() {
   const stats = getDashboardStats();
   const allUsers = SEED_USERS;
-  const requests = [...SEED_REQUESTS].sort(
+  let requests = null;
+  const live = await fetchAdminRequests();
+  if (Array.isArray(live) && live.length > 0) {
+    requests = live;
+  } else {
+    requests = [...SEED_REQUESTS];
+  }
+  requests.sort(
     (a, b) => new Date(b.submittedAt) - new Date(a.submittedAt)
   );
 
