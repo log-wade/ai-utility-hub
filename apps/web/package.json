@@ -6,6 +6,7 @@
     "dev": "next dev",
     "prebuild": "node scripts/copy-portal.cjs",
     "build": "next build",
+    "backfill:seed-requests": "node scripts/backfill-seed-requests.cjs",
     "start": "next start",
     "lint": "next lint",
     "clean": "rm -rf .next",
