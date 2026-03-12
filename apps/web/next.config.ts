@@ -4,9 +4,6 @@ import path from "path";
 const nextConfig: NextConfig = {
   transpilePackages: ["@nextgen/ui", "@nextgen/config"],
   outputFileTracingRoot: path.join(__dirname, "../.."),
-  async redirects() {
-    return [{ source: "/portal", destination: "/portal/", permanent: true }];
-  },
   async rewrites() {
     return {
       beforeFiles: [
