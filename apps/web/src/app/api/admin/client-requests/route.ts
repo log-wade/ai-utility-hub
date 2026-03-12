@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
+import { assertAdminRequest } from "@/lib/admin-auth";
 
-export async function GET(_req: NextRequest) {
+export async function GET(req: NextRequest) {
+  const authError = assertAdminRequest(req);
+  if (authError) return authError;
+
   const supabase = getSupabaseAdmin();
 
   const { data, error } = await supabase
