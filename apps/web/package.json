@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node -e \"const fs=require('fs');const p='public/portal';fs.mkdirSync(p,{recursive:true});fs.cpSync('../client-portal/public',p,{recursive:true});\"",
+    "prebuild": "node scripts/copy-portal.cjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",

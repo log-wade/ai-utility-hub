@@ -7,6 +7,14 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [{ source: "/portal", destination: "/portal/", permanent: true }];
   },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: "/portal", destination: "/portal/index.html" },
+        { source: "/portal/", destination: "/portal/index.html" },
+      ],
+    };
+  },
   async headers() {
     return [
       {
