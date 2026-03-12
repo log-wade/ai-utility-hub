@@ -10,21 +10,18 @@
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
-  --brand-primary: #00C2FF;
-  --brand-secondary: #0066FF;
-  --brand-accent: #00E5A0;
-  --brand-primary-rgb: 0, 194, 255;
-  --brand-secondary-rgb: 0, 102, 255;
-  --brand-accent-rgb: 0, 229, 160;
-  --bg-primary: #06090F;
-  --bg-elevated: #0B1120;
-  --bg-surface: #111827;
-  --bg-hover: #1A2332;
-  --text-primary: #F8FAFC;
-  --text-secondary: rgba(248, 250, 252, 0.72);
-  --text-muted: rgba(248, 250, 252, 0.48);
-  --border: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(0, 194, 255, 0.3);
+  /* NextGen design system — obsidian/zinc/slate (matches marketing site) */
+  --brand-primary: #94A3B8;
+  --brand-primary-rgb: 148, 163, 184;
+  --bg-primary: #09090B;
+  --bg-elevated: #18181B;
+  --bg-surface: #27272A;
+  --bg-hover: #3F3F46;
+  --text-primary: #FAFAFA;
+  --text-secondary: #D4D4D8;
+  --text-muted: #A1A1AA;
+  --border: #3F3F46;
+  --border-hover: #94A3B8;
   --success: #10B981;
   --warning: #F59E0B;
   --error: #EF4444;
@@ -57,7 +54,7 @@ body {
   transform: translateX(-50%);
   width: 800px;
   height: 600px;
-  background: radial-gradient(ellipse, rgba(var(--brand-primary-rgb), 0.06) 0%, transparent 70%);
+  background: radial-gradient(ellipse, rgba(var(--brand-primary-rgb), 0.08) 0%, transparent 70%);
   pointer-events: none;
 }
 .login-box {
@@ -79,6 +76,7 @@ body {
   font-weight: 700;
 }
 .login-logo .accent { color: var(--brand-primary); }
+.login-logo .login-sigil { color: var(--brand-primary); }
 .login-box h2 {
   font-size: 1.5rem;
   font-weight: 800;
@@ -133,7 +131,7 @@ body {
   font-family: inherit;
 }
 .btn-primary { background: var(--brand-primary); color: var(--bg-primary); width: 100%; }
-.btn-primary:hover { background: #33CEFF; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(var(--brand-primary-rgb), 0.25); }
+.btn-primary:hover { background: #64748B; transform: translateY(-1px); box-shadow: 0 8px 24px rgba(var(--brand-primary-rgb), 0.2); }
 .btn-secondary { background: transparent; color: var(--text-primary); border: 1px solid rgba(255,255,255,0.15); }
 .btn-secondary:hover { border-color: var(--brand-primary); background: rgba(var(--brand-primary-rgb), 0.06); }
 .btn-sm { padding: 0.5rem 1rem; font-size: 0.82rem; border-radius: 8px; }
@@ -182,6 +180,7 @@ body {
   border-bottom: 1px solid var(--border);
 }
 .sidebar-logo .accent { color: var(--brand-primary); }
+.sidebar-logo .sidebar-sigil { color: var(--brand-primary); }
 .sidebar-nav { flex: 1; padding: 1rem 0.75rem; display: flex; flex-direction: column; gap: 0.25rem; }
 .nav-item {
   display: flex;
@@ -201,7 +200,7 @@ body {
   font-family: inherit;
 }
 .nav-item:hover { color: var(--text-secondary); background: var(--bg-hover); }
-.nav-item.active { color: var(--text-primary); background: rgba(var(--brand-primary-rgb), 0.08); }
+.nav-item.active { color: var(--text-primary); background: rgba(var(--brand-primary-rgb), 0.12); }
 .nav-item .icon { font-size: 1rem; width: 20px; text-align: center; }
 .nav-separator { height: 1px; background: var(--border); margin: 0.75rem 0; }
 .sidebar-footer {
@@ -215,7 +214,7 @@ body {
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  background: linear-gradient(135deg, var(--brand-primary), var(--brand-accent));
+  background: var(--brand-primary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -263,10 +262,7 @@ body {
 .stat-card .value {
   font-size: 1.75rem;
   font-weight: 800;
-  background: linear-gradient(135deg, var(--brand-primary), var(--brand-accent));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--brand-primary);
 }
 .stat-card .meta { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.35rem; }
 
@@ -318,7 +314,7 @@ body {
 .progress-header span { font-size: 0.78rem; color: var(--text-muted); }
 .progress-header strong { font-size: 0.82rem; color: var(--brand-primary); font-weight: 700; }
 .progress-bar { height: 6px; background: rgba(255,255,255,0.06); border-radius: 3px; overflow: hidden; }
-.progress-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--brand-primary), var(--brand-accent)); transition: width 0.8s ease; }
+.progress-fill { height: 100%; border-radius: 3px; background: var(--brand-primary); transition: width 0.8s ease; }
 .budget-row { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-muted); margin-top: 0.75rem; }
 .budget-row strong { color: var(--text-secondary); }
 
@@ -565,10 +561,7 @@ body {
 .analytics-kpi .kpi-value {
   font-size: 1.5rem;
   font-weight: 800;
-  background: linear-gradient(135deg, var(--brand-primary), var(--brand-accent));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--brand-primary);
 }
 .analytics-kpi .kpi-meta {
   font-size: 0.72rem;
@@ -605,8 +598,8 @@ body {
 <div id="loginScreen" class="login-screen">
   <div class="login-box">
     <div class="login-logo">
-      <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="6" fill="url(#lg)"/><path d="M8 14h4l2-4 3 8 2-4h3" stroke="#06090F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="lg" x1="0" y1="0" x2="28" y2="28"><stop stop-color="#00C2FF"/><stop offset="1" stop-color="#00E5A0"/></linearGradient></defs></svg>
-      <span>NextGen <span class="accent">Mission Critical</span></span>
+      <svg width="28" height="28" viewBox="0 0 512 512" fill="none" class="login-sigil"><g stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><polygon points="256,36 476,256 256,476 36,256"/><line x1="256" y1="194" x2="256" y2="36"/><line x1="256" y1="318" x2="256" y2="476"/><line x1="194" y1="256" x2="36" y2="256"/><line x1="318" y1="256" x2="476" y2="256"/><circle cx="256" cy="256" r="62"/></g></svg>
+      <span>NEXTGEN <span class="accent">Mission Critical</span></span>
     </div>
     <h2>Client Portal</h2>
     <p>Sign in to view your project dashboard, documents, and status updates.</p>
@@ -633,8 +626,8 @@ body {
   <!-- Sidebar -->
   <aside class="sidebar">
     <div class="sidebar-logo">
-      <svg width="24" height="24" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="6" fill="url(#sg)"/><path d="M8 14h4l2-4 3 8 2-4h3" stroke="#06090F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="sg" x1="0" y1="0" x2="28" y2="28"><stop stop-color="#00C2FF"/><stop offset="1" stop-color="#00E5A0"/></linearGradient></defs></svg>
-      <span>NextGen <span class="accent">MC</span></span>
+      <svg width="24" height="24" viewBox="0 0 512 512" fill="none" class="sidebar-sigil"><g stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><polygon points="256,36 476,256 256,476 36,256"/><line x1="256" y1="194" x2="256" y2="36"/><line x1="256" y1="318" x2="256" y2="476"/><line x1="194" y1="256" x2="36" y2="256"/><line x1="318" y1="256" x2="476" y2="256"/><circle cx="256" cy="256" r="62"/></g></svg>
+      <span>NEXTGEN <span class="accent">MC</span></span>
     </div>
     <nav class="sidebar-nav">
       <button class="nav-item active" onclick="showView('dashboard')">
@@ -1243,7 +1236,7 @@ function openProject(id) {
               project.budgetCommitted - project.budgetSpent,
               project.budgetTotal - project.budgetCommitted
             ],
-            backgroundColor: [CHART_COLORS.cyan + 'CC', CHART_COLORS.amber + 'AA', 'rgba(255,255,255,0.1)'],
+            backgroundColor: [CHART_COLORS.primary + 'CC', CHART_COLORS.amber + 'AA', 'rgba(255,255,255,0.1)'],
             borderColor: '#0B1120',
             borderWidth: 3
           }]
@@ -1277,7 +1270,7 @@ function openProject(id) {
           labels: phaseLabels,
           datasets: [
             { label: 'Complete', data: phaseLabels.map(p => phases[p].complete), backgroundColor: CHART_COLORS.green + 'CC', borderRadius: 4 },
-            { label: 'In Progress', data: phaseLabels.map(p => phases[p].inProgress), backgroundColor: CHART_COLORS.cyan + 'CC', borderRadius: 4 },
+            { label: 'In Progress', data: phaseLabels.map(p => phases[p].inProgress), backgroundColor: CHART_COLORS.primary + 'CC', borderRadius: 4 },
             { label: 'Upcoming', data: phaseLabels.map(p => phases[p].upcoming), backgroundColor: 'rgba(255,255,255,0.12)', borderRadius: 4 }
           ]
         },
@@ -1372,11 +1365,11 @@ function formatDate(dateStr) {
 // ── Analytics ─────────────────────────────────────────────────
 const analyticsCharts = {};
 
-// NextGen brand palette for charts
+// NextGen brand palette for charts (matches design system)
 const CHART_COLORS = {
-  cyan: '#00C2FF',
-  green: '#00E5A0',
-  blue: '#0066FF',
+  primary: '#94A3B8',
+  green: '#10B981',
+  slate: '#64748B',
   amber: '#F59E0B',
   red: '#EF4444',
   purple: '#A78BFA',
@@ -1391,10 +1384,10 @@ Chart.defaults.borderColor = 'rgba(255, 255, 255, 0.06)';
 Chart.defaults.font.family = "'Inter', sans-serif";
 Chart.defaults.plugins.legend.labels.usePointStyle = true;
 Chart.defaults.plugins.legend.labels.padding = 16;
-Chart.defaults.plugins.tooltip.backgroundColor = '#1A2332';
+Chart.defaults.plugins.tooltip.backgroundColor = '#18181B';
 Chart.defaults.plugins.tooltip.titleColor = '#F8FAFC';
 Chart.defaults.plugins.tooltip.bodyColor = 'rgba(248,250,252,0.8)';
-Chart.defaults.plugins.tooltip.borderColor = 'rgba(0,194,255,0.2)';
+Chart.defaults.plugins.tooltip.borderColor = 'rgba(148,163,184,0.3)';
 Chart.defaults.plugins.tooltip.borderWidth = 1;
 Chart.defaults.plugins.tooltip.cornerRadius = 8;
 Chart.defaults.plugins.tooltip.padding = 10;
@@ -1466,7 +1459,7 @@ function renderBudgetWaterfall(projects) {
     data: {
       labels,
       datasets: [
-        { label: 'Spent', data: spent, backgroundColor: CHART_COLORS.cyan + 'CC', borderRadius: 4 },
+        { label: 'Spent', data: spent, backgroundColor: CHART_COLORS.primary + 'CC', borderRadius: 4 },
         { label: 'Committed (pending)', data: committedDelta, backgroundColor: CHART_COLORS.amber + 'AA', borderRadius: 4 },
         { label: 'Remaining', data: remaining, backgroundColor: 'rgba(255,255,255,0.08)', borderRadius: 4 }
       ]
@@ -1496,7 +1489,7 @@ function renderBudgetAllocation(projects) {
       labels: projects.map(p => p.name),
       datasets: [{
         data: projects.map(p => p.budgetTotal),
-        backgroundColor: [CHART_COLORS.cyan + 'CC', CHART_COLORS.amber + 'CC', CHART_COLORS.green + 'CC'],
+        backgroundColor: [CHART_COLORS.primary + 'CC', CHART_COLORS.amber + 'CC', CHART_COLORS.green + 'CC'],
         borderColor: '#0B1120',
         borderWidth: 3
       }]
@@ -1532,7 +1525,7 @@ function renderCostPerMW(projects) {
       datasets: [{
         label: 'Cost per MW',
         data: costPerMW,
-        backgroundColor: [CHART_COLORS.cyan + 'BB', CHART_COLORS.amber + 'BB', CHART_COLORS.green + 'BB'],
+        backgroundColor: [CHART_COLORS.primary + 'BB', CHART_COLORS.amber + 'BB', CHART_COLORS.green + 'BB'],
         borderRadius: 6,
         borderSkipped: false
       }]
@@ -1567,7 +1560,7 @@ function renderMilestoneStatus(projectDetails) {
       labels: ['Complete', 'In Progress', 'Upcoming'],
       datasets: [{
         data: [complete, inProgress, upcoming],
-        backgroundColor: [CHART_COLORS.green + 'CC', CHART_COLORS.cyan + 'CC', 'rgba(255,255,255,0.12)'],
+        backgroundColor: [CHART_COLORS.green + 'CC', CHART_COLORS.primary + 'CC', 'rgba(255,255,255,0.12)'],
         borderColor: '#0B1120',
         borderWidth: 3
       }]
@@ -1599,7 +1592,7 @@ function renderGanttChart(projectDetails) {
 
   const colorMap = {
     complete: CHART_COLORS.green + 'AA',
-    'in-progress': CHART_COLORS.cyan + 'CC',
+    'in-progress': CHART_COLORS.primary + 'CC',
     upcoming: 'rgba(255,255,255,0.12)'
   };
 
@@ -1728,7 +1721,7 @@ function renderBudgetUtilization(projects) {
     data: {
       labels,
       datasets: [
-        { label: 'Spent', data: spentPct, backgroundColor: CHART_COLORS.cyan + 'CC', borderRadius: 3 },
+        { label: 'Spent', data: spentPct, backgroundColor: CHART_COLORS.primary + 'CC', borderRadius: 3 },
         { label: 'Committed', data: committedPct, backgroundColor: CHART_COLORS.amber + 'AA', borderRadius: 3 },
         { label: 'Available', data: remainPct, backgroundColor: 'rgba(255,255,255,0.08)', borderRadius: 3 }
       ]
