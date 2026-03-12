@@ -76,17 +76,12 @@ export default function LandingPage() {
               >
                 Explore Services
               </Link>
-              <a
-                href={
-                  process.env.NEXT_PUBLIC_CLIENT_PORTAL_URL ??
-                  "https://portal.nextgenmissioncritical.com"
-                }
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/portal/"
                 className={buttonVariants({ variant: "outline", size: "lg" })}
               >
                 Client Portal →
-              </a>
+              </Link>
             </div>
           </div>
         </section>
