@@ -15,6 +15,7 @@ interface NavigationProps {
 
 const defaultLinks: NavLink[] = [
   { href: "/services", label: "Services" },
+  { href: "/methodology", label: "Methodology" },
   { href: "/services/ai-tools", label: "AI Tools" },
   { href: "/about", label: "About" },
   { href: "/resources", label: "Resources" },
