@@ -83,6 +83,9 @@ export default function LandingPage() {
                 Client Portal →
               </Link>
             </div>
+            <p className="mt-3 text-xs text-foreground-muted">
+              Portal access is for active clients and guided demos. No public sign-up.
+            </p>
           </div>
         </section>
 
