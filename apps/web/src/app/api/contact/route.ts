@@ -82,5 +82,23 @@ export async function POST(request: Request) {
     message,
   }).catch(() => {});
 
+  // Fire-and-forget client request creation for the admin console pipeline
+  const siteUrl =
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://nextgenmissioncritical.com";
+
+  fetch(`${siteUrl}/api/client-requests`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      name,
+      email,
+      company,
+      type: "Contact Form – Owner's Representative inquiry",
+      summary: message || "New contact form submission from website.",
+    }),
+  }).catch(() => {});
+
   return NextResponse.json({ ok: true });
 }
