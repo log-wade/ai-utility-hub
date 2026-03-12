@@ -63,7 +63,7 @@ export default function LandingPage() {
             </p>
 
             {/* Action CTAs */}
-            <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+            <div className="flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:justify-center">
               <Link
                 href="/contact"
                 className={buttonVariants({ size: "lg" })}
@@ -76,6 +76,17 @@ export default function LandingPage() {
               >
                 Explore Services
               </Link>
+              <a
+                href={
+                  process.env.NEXT_PUBLIC_CLIENT_PORTAL_URL ??
+                  "https://portal.nextgenmissioncritical.com"
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                className={buttonVariants({ variant: "outline", size: "lg" })}
+              >
+                Client Portal →
+              </a>
             </div>
           </div>
         </section>
