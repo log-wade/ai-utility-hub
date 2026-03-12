@@ -623,6 +623,9 @@ body {
       <button class="nav-item" onclick="showView('analytics')">
         <span class="icon">◈</span> Analytics
       </button>
+      <button class="nav-item" id="adminNav" onclick="showView('admin')" style="display:none;">
+        <span class="icon">◆</span> Admin
+      </button>
       <div class="nav-separator"></div>
       <button class="nav-item" style="opacity: 0.4; cursor: default;">
         <span class="icon">⚙</span> Settings
@@ -777,6 +780,45 @@ body {
       </div>
     </div>
 
+    <!-- ===== ADMIN VIEW (FOUNDER) ===== -->
+    <div id="view-admin" class="view" style="display:none;">
+      <div class="page-header">
+        <div>
+          <h1>Admin</h1>
+          <div class="subtitle">Founder view — portfolio, clients, and requests</div>
+        </div>
+      </div>
+      <div class="page-body">
+        <!-- Admin KPIs -->
+        <div class="stats-row" id="adminStatsRow"></div>
+
+        <!-- Users / Clients -->
+        <div class="section-heading" style="margin-top: 2rem;">
+          <h2>Client Accounts</h2>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="doc-table" id="adminUsersTable">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Company</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Projects</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <!-- Requests -->
+        <div class="section-heading" style="margin-top: 2rem;">
+          <h2>Client Requests (Preview Data)</h2>
+        </div>
+        <div class="update-list" id="adminRequestsList"></div>
+      </div>
+    </div>
+
   </main>
 </div>
 
@@ -883,6 +925,45 @@ const SEED_DOCUMENTS = [
   { id: "doc-032", projectId: "proj-003", name: "Preliminary Budget Estimate", category: "Financial", phase: "Preconstruction", uploadDate: "2026-02-10", author: "NextGen MC", size: "920 KB", type: "xlsx" }
 ];
 
+const SEED_REQUESTS = [
+  {
+    id: "req-001",
+    submittedAt: "2026-02-23T15:30:00Z",
+    clientName: "Sarah Chen",
+    email: "schen@meridianai.com",
+    company: "Meridian AI Systems",
+    projectName: "Austin Edge AI Facility",
+    type: "RFI – Cooling Strategy",
+    status: "Open",
+    summary:
+      "Requesting clarification on DLC maintenance windows and how they align with planned AI inference load spikes.",
+  },
+  {
+    id: "req-002",
+    submittedAt: "2026-02-20T10:15:00Z",
+    clientName: "Marcus Webb",
+    email: "mwebb@summitdata.com",
+    company: "Summit Data Partners",
+    projectName: "Denver Colo Expansion",
+    type: "Change Order Review",
+    status: "In Review",
+    summary:
+      "GC submitted CO #07 for structural steel reinforcement at rooftop units. Need Owner's Rep recommendation before approval.",
+  },
+  {
+    id: "req-003",
+    submittedAt: "2026-02-18T09:05:00Z",
+    clientName: "Raj Patel",
+    email: "rpatel@catalinacompute.com",
+    company: "Catalina Compute",
+    projectName: "Phoenix AI Training Center",
+    type: "Schedule Update",
+    status: "Closed",
+    summary:
+      "Confirming revised preconstruction schedule after ESA results and geotech start; aligning with internal GPU deployment milestones.",
+  },
+];
+
 const SEED_USERS = [
   { id: "user-001", name: "Sarah Chen", email: "schen@meridianai.com", role: "Client Owner", company: "Meridian AI Systems", projectIds: ["proj-001"] },
   { id: "user-002", name: "Marcus Webb", email: "mwebb@summitdata.com", role: "Client Owner", company: "Summit Data Partners", projectIds: ["proj-002"] },
@@ -931,6 +1012,7 @@ function getDashboardStats() {
 let currentUser = null;
 let projectsCache = [];
 let documentsCache = [];
+let isAdmin = false;
 
 // ── Auth ───────────────────────────────────────────────────────
 document.getElementById('loginForm').addEventListener('submit', (e) => {
@@ -959,6 +1041,12 @@ function initApp() {
   document.getElementById('userName').textContent = currentUser.name;
   document.getElementById('userRole').textContent = currentUser.role;
 
+   isAdmin = currentUser.email.toLowerCase().endsWith('@nextgenmissioncritical.com');
+   if (isAdmin) {
+     const adminNav = document.getElementById('adminNav');
+     if (adminNav) adminNav.style.display = 'flex';
+   }
+
   loadDashboard();
 }
 
@@ -977,13 +1065,14 @@ function showView(viewName) {
   if (view) view.style.display = 'block';
 
   const navItems = document.querySelectorAll('.nav-item');
-  const navMap = { dashboard: 0, projects: 1, documents: 2, analytics: 3 };
+  const navMap = { dashboard: 0, projects: 1, documents: 2, analytics: 3, admin: 4 };
   if (navMap[viewName] !== undefined) navItems[navMap[viewName]].classList.add('active');
 
   if (viewName === 'dashboard') loadDashboard();
   if (viewName === 'projects') loadProjectsList();
   if (viewName === 'documents') loadDocuments();
   if (viewName === 'analytics') loadAnalytics();
+  if (viewName === 'admin' && isAdmin) loadAdminView();
 }
 
 // ── Dashboard ──────────────────────────────────────────────────
@@ -1390,6 +1479,80 @@ function loadAnalytics() {
   renderGanttChart(projectDetails);
   renderBudgetUtilization(projects);
   renderDocCategories(docs);
+}
+
+function loadAdminView() {
+  const stats = getDashboardStats();
+  const allUsers = SEED_USERS;
+  const requests = [...SEED_REQUESTS].sort(
+    (a, b) => new Date(b.submittedAt) - new Date(a.submittedAt)
+  );
+
+  // Admin KPIs (reuse dashboard stats with slightly different labels)
+  document.getElementById('adminStatsRow').innerHTML = `
+    <div class="stat-card fade-in">
+      <div class="label">Active Projects</div>
+      <div class="value">${stats.activeProjects}</div>
+      <div class="meta">${stats.totalCapacity} total capacity</div>
+    </div>
+    <div class="stat-card fade-in" style="animation-delay: 0.05s">
+      <div class="label">Portfolio Budget</div>
+      <div class="value">${formatCurrency(stats.totalBudget)}</div>
+      <div class="meta">${stats.budgetUtilization}% deployed</div>
+    </div>
+    <div class="stat-card fade-in" style="animation-delay: 0.1s">
+      <div class="label">Milestones</div>
+      <div class="value">${stats.completedMilestones}/${stats.totalMilestones}</div>
+      <div class="meta">${stats.inProgressMilestones} in progress</div>
+    </div>
+    <div class="stat-card fade-in" style="animation-delay: 0.15s">
+      <div class="label">Open Requests</div>
+      <div class="value">${requests.filter(r => r.status === 'Open').length}</div>
+      <div class="meta">${requests.length} total tracked</div>
+    </div>
+  `;
+
+  // Users table
+  const usersTbody = document.querySelector('#adminUsersTable tbody');
+  if (usersTbody) {
+    usersTbody.innerHTML = allUsers
+      .map(
+        (u) => `
+      <tr>
+        <td>${escapeHTML(u.name)}</td>
+        <td>${escapeHTML(u.company)}</td>
+        <td>${escapeHTML(u.email)}</td>
+        <td>${escapeHTML(u.role)}</td>
+        <td>${u.projectIds.length}</td>
+      </tr>
+    `
+      )
+      .join('');
+  }
+
+  // Requests list
+  const reqContainer = document.getElementById('adminRequestsList');
+  if (reqContainer) {
+    reqContainer.innerHTML = requests
+      .map(
+        (r) => `
+      <div class="update-card fade-in">
+        <div class="update-card-header">
+          <span class="author">${escapeHTML(r.clientName)} · ${escapeHTML(
+          r.company
+        )}</span>
+          <span class="date">${formatDate(r.submittedAt)}</span>
+        </div>
+        <p class="mb-2"><strong>${escapeHTML(r.projectName)}</strong></p>
+        <p class="mb-1 text-sm" style="color: var(--brand-primary); font-weight: 600;">
+          ${escapeHTML(r.type)} · ${escapeHTML(r.status)}
+        </p>
+        <p>${escapeHTML(r.summary)}</p>
+      </div>
+    `
+      )
+      .join('');
+  }
 }
 
 function renderAnalyticsKPIs(projects, stats) {
