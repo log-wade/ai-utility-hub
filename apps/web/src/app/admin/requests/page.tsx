@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { NextRequest } from "next/server";
+import { Suspense } from "react";
 import { buttonVariants } from "@nextgen/ui/button";
+import { AdminRequestTypeFilter } from "./AdminRequestTypeFilter";
 
 type ClientRequestSummary = {
   id: string;
@@ -14,14 +15,36 @@ type ClientRequestSummary = {
   summary: string;
 };
 
-async function fetchAdminRequests(): Promise<ClientRequestSummary[]> {
+const STATUS_OPTIONS = [
+  { value: "all", label: "All" },
+  { value: "open", label: "Open" },
+  { value: "in_review", label: "In Review" },
+  { value: "closed", label: "Closed" },
+] as const;
+
+
+function buildQueryString(params: {
+  status?: string;
+  type?: string;
+  dir?: string;
+}): string {
+  const sp = new URLSearchParams();
+  if (params.status && params.status !== "all") sp.set("status", params.status);
+  if (params.type && params.type !== "all") sp.set("type", params.type);
+  if (params.dir) sp.set("dir", params.dir);
+  const s = sp.toString();
+  return s ? `?${s}` : "";
+}
+
+async function fetchAdminRequests(queryString: string): Promise<ClientRequestSummary[]> {
   const headers: HeadersInit = {};
-  const secret = process.env.NEXTGEN_ADMIN_BROWSER_SECRET;
+  const secret = process.env.ADMIN_API_SHARED_SECRET;
   if (secret) {
     headers["x-nextgen-admin-secret"] = secret;
   }
 
-  const res = await fetch(`${process.env.NEXT_PUBLIC_SITE_URL || ""}/api/admin/client-requests`, {
+  const base = process.env.NEXT_PUBLIC_SITE_URL ?? "";
+  const res = await fetch(`${base}/api/admin/client-requests${queryString}`, {
     headers,
     cache: "no-store",
   });
@@ -34,8 +57,34 @@ async function fetchAdminRequests(): Promise<ClientRequestSummary[]> {
   return Array.isArray(data) ? data : [];
 }
 
-export default async function AdminRequestsPage() {
-  const requests = await fetchAdminRequests();
+function statusBadgeClass(status: string): string {
+  switch (status) {
+    case "Open":
+      return "bg-brand-primary/15 text-brand-primary";
+    case "In Review":
+      return "bg-amber-500/15 text-amber-600 dark:text-amber-400";
+    case "Closed":
+      return "bg-foreground-muted/15 text-foreground-muted";
+    default:
+      return "bg-background-surface text-foreground-secondary";
+  }
+}
+
+type SearchParams = { status?: string; type?: string; dir?: string };
+type PageProps = { searchParams?: Promise<SearchParams> };
+
+export default async function AdminRequestsPage(props: PageProps) {
+  const raw = await (props.searchParams ?? Promise.resolve({} as SearchParams));
+  const status = raw.status ?? "all";
+  const type = raw.type ?? "all";
+  const dir = raw.dir ?? "desc";
+
+  const queryString = buildQueryString({ status, type, dir });
+  const requests = await fetchAdminRequests(queryString);
+
+  const hasActiveFilters = status !== "all" || type !== "all";
+  const nextDir = dir === "desc" ? "asc" : "desc";
+  const sortLink = buildQueryString({ status, type, dir: nextDir });
 
   return (
     <div className="space-y-6">
@@ -49,6 +98,35 @@ export default async function AdminRequestsPage() {
             monitor and triage.
           </p>
         </div>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-3 rounded-lg border border-border bg-background-surface px-3 py-2">
+        <span className="text-xs font-medium uppercase tracking-wide text-foreground-muted">
+          Status
+        </span>
+        {STATUS_OPTIONS.map((opt) => {
+          const isActive = status === opt.value;
+          const qs = buildQueryString({ ...{ status: opt.value, type, dir } });
+          return (
+            <Link
+              key={opt.value}
+              href={`/admin/requests${qs}`}
+              className={
+                isActive
+                  ? "rounded-full bg-brand-primary/20 px-3 py-1 text-xs font-medium text-brand-primary"
+                  : "rounded-full bg-background-elevated px-3 py-1 text-xs font-medium text-foreground-secondary hover:bg-background-hover/60 hover:text-foreground-primary"
+              }
+            >
+              {opt.label}
+            </Link>
+          );
+        })}
+        <span className="ml-2 border-l border-border pl-2 text-xs font-medium uppercase tracking-wide text-foreground-muted">
+          Type
+        </span>
+        <Suspense fallback={<span className="text-foreground-muted">…</span>}>
+          <AdminRequestTypeFilter currentStatus={status} currentDir={dir} />
+        </Suspense>
       </div>
 
       <div className="overflow-x-auto rounded-lg border border-border bg-background-elevated">
@@ -68,7 +146,17 @@ export default async function AdminRequestsPage() {
                 Status
               </th>
               <th className="px-4 py-3 text-left font-medium text-foreground-muted">
-                Submitted
+                <Link
+                  href={`/admin/requests${sortLink}`}
+                  className="inline-flex items-center gap-1 hover:text-foreground-primary"
+                >
+                  Submitted
+                  {dir === "desc" ? (
+                    <span className="text-foreground-muted" aria-hidden>↓</span>
+                  ) : (
+                    <span className="text-foreground-muted" aria-hidden>↑</span>
+                  )}
+                </Link>
               </th>
               <th className="px-4 py-3 text-left font-medium text-foreground-muted">
                 Summary
@@ -82,11 +170,22 @@ export default async function AdminRequestsPage() {
             {requests.length === 0 ? (
               <tr>
                 <td
-                  className="px-4 py-6 text-center text-foreground-muted"
+                  className="px-4 py-8 text-center text-foreground-muted"
                   colSpan={7}
                 >
-                  No live client requests found. They will appear here once
-                  requests are created.
+                  {hasActiveFilters ? (
+                    <>
+                      No requests match these filters.{" "}
+                      <Link
+                        href="/admin/requests"
+                        className="font-medium text-brand-primary underline hover:no-underline"
+                      >
+                        Clear filters
+                      </Link>
+                    </>
+                  ) : (
+                    "No client requests yet. New contact form submissions will appear here."
+                  )}
                 </td>
               </tr>
             ) : (
@@ -110,7 +209,9 @@ export default async function AdminRequestsPage() {
                     {r.type}
                   </td>
                   <td className="px-4 py-3">
-                    <span className="inline-flex rounded-full bg-background-surface px-2.5 py-0.5 text-xs font-medium text-brand-primary">
+                    <span
+                      className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium ${statusBadgeClass(r.status)}`}
+                    >
                       {r.status}
                     </span>
                   </td>
@@ -124,7 +225,7 @@ export default async function AdminRequestsPage() {
                   </td>
                   <td className="px-4 py-3 text-right">
                     <Link
-                      href={`/admin/requests/${r.id}`}
+                      href={`/admin/requests/${r.id}${queryString ? `?list=${encodeURIComponent(queryString.slice(1))}` : ""}`}
                       className={buttonVariants({
                         size: "sm",
                         variant: "outline",

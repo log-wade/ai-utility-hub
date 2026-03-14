@@ -2,19 +2,40 @@ import { NextRequest, NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabaseAdmin";
 import { assertAdminRequest } from "@/lib/admin-auth";
 
+const VALID_STATUSES = ["open", "in_review", "closed"] as const;
+
 export async function GET(req: NextRequest) {
   const authError = assertAdminRequest(req);
   if (authError) return authError;
 
+  const { searchParams } = req.nextUrl;
+  const statusParam = searchParams.get("status");
+  const typeParam = searchParams.get("type");
+  const dir = searchParams.get("dir");
+  const ascending =
+    dir === "asc" || dir === "desc" ? dir === "asc" : false;
+
   const supabase = getSupabaseAdmin();
 
-  const { data, error } = await supabase
+  let query = supabase
     .from("client_requests")
     .select(
       "id, submitted_at, status, type, summary, external_email, external_name, company, project_id",
     )
-    .order("submitted_at", { ascending: false })
+    .order("submitted_at", { ascending })
     .limit(50);
+
+  if (
+    statusParam &&
+    VALID_STATUSES.includes(statusParam as (typeof VALID_STATUSES)[number])
+  ) {
+    query = query.eq("status", statusParam);
+  }
+  if (typeParam && typeParam !== "all") {
+    query = query.eq("type", typeParam);
+  }
+
+  const { data, error } = await query;
 
   if (error) {
     console.error("admin/client-requests: query error", error);
